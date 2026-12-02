@@ -38,6 +38,7 @@ export const FUTURE_TOOLS = [
   { name: "Pomodoro Timer", pillar: "ai-productivity", stage: "3", note: "Local timer." },
   { name: "Lorem Ipsum Generator", pillar: "creator-tools", stage: "2", note: "Local text generation." },
   { name: "Hashtag Generator (X/Twitter)", pillar: "creator-tools", stage: "3", note: "Template-based, labelled." },
+  { name: "Meta Ads Setup Checklist", pillar: "creator-tools", stage: "2", note: "Portfolio → Page → Instagram link → Ad account → Pixel → verification steps. Checklist only; no ad spend, no API." },
   { name: "LinkedIn Post Generator", pillar: "creator-tools", stage: "3", note: "Template-based, labelled." },
   { name: "Facebook Caption Generator", pillar: "creator-tools", stage: "3", note: "Template-based, labelled." },
   { name: "Pinterest Description Generator", pillar: "creator-tools", stage: "3", note: "Template-based, labelled." },
