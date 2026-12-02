@@ -89,7 +89,7 @@ export const TOOLS = [
     slug: "youtube-thumbnail-resizer", name: "YouTube Thumbnail Resizer", category: "youtube-tools",
     title: "Free YouTube Thumbnail Resizer (1280 × 720)",
     description: "Resize any image to 1280 × 720 pixels for a YouTube thumbnail. Choose fit or contain, then download — processed locally in your browser, nothing is uploaded.",
-    keywords: "youtube thumbnail resizer, 1280x720 thumbnail, resize thumbnail, youtube thumbnail size, youtube thumbnail size converter",
+    keywords: "youtube thumbnail resizer, 1280x720 thumbnail, resize thumbnail, youtube thumbnail size, youtube thumbnail size converter, youtube thumbnail resize",
     howTo: ["Upload an image (JPG, PNG or WebP).", "Choose fit (cover) or contain (letterboxed).", "Click Resize Thumbnail.", "Download the 1280 × 720 image."],
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG at exactly 1280 × 720 px. File size limit: 20 MB.",
     examples: ["A phone photo resized to a crisp 1280 × 720 thumbnail.", "A wide screenshot fitted to thumbnail size without stretching."],
@@ -99,7 +99,8 @@ export const TOOLS = [
       { q: "Will the image be stretched?", a: "No. Cover mode crops the edges to fill the frame; contain mode keeps the whole image with padding." },
       { q: "Is it free?", a: "Yes, free with no sign-up." },
       { q: "What is the maximum file size for a YouTube thumbnail?", a: "YouTube accepts thumbnails up to 2 MB, at least 640 pixels wide, in JPG, PNG, GIF or WebP. A 1280 × 720 JPG from this tool is usually well under that limit." },
-      { q: "What does a YouTube thumbnail size converter do?", a: "A YouTube thumbnail size converter resizes your image to the 1280 × 720 pixels YouTube recommends for thumbnails. Upload a JPG, PNG or WebP image (up to 20 MB) and this tool converts it to exactly 1280 × 720, free with no sign-up, processed locally in your browser." }
+      { q: "What does a YouTube thumbnail size converter do?", a: "A YouTube thumbnail size converter resizes your image to the 1280 × 720 pixels YouTube recommends for thumbnails. Upload a JPG, PNG or WebP image (up to 20 MB) and this tool converts it to exactly 1280 × 720, free with no sign-up, processed locally in your browser." },
+      { q: "How does YouTube thumbnail resize work here?", a: "Upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and the tool resizes it to exactly 1280 × 720 pixels — the size YouTube recommends for thumbnails. Resizing happens locally in your browser, free with no sign-up." }
     ],
     related: ["image-resizer", "image-compressor", "video-aspect-ratio-calculator", "jpg-to-png-converter"]
   },
@@ -350,7 +351,7 @@ export const TOOLS = [
     slug: "jpg-to-png-converter", name: "JPG to PNG Converter", category: "image-tools",
     title: "Free JPG to PNG Converter (No Upload)",
     description: "Convert JPG images to PNG in your browser. No upload, no sign-up — your file never leaves your device. JPG and JPEG are the same format, so both work here.",
-    keywords: "jpg to png converter, convert jpg to png, jpeg to png converter, convert jpeg to png",
+    keywords: "jpg to png converter, convert jpg to png, jpeg to png converter, convert jpeg to png, jpeg to png converter free",
     howTo: ["Upload a JPG image.", "Click Convert to PNG.", "Download the PNG file."],
     formats: "Input: JPG/JPEG. Output: PNG. Note: converting JPG to PNG does not restore quality lost in JPG compression, and PNG files are usually larger.",
     examples: ["A JPG photo converted to PNG for use in a design tool that needs PNG.", "A JPG logo converted to PNG before adding transparency in an editor."],
@@ -363,6 +364,7 @@ export const TOOLS = [
       { q: "How do I convert JPG to PNG?", a: "Upload a JPG image, click Convert to PNG, and download the PNG file." },
       { q: "Is this a JPEG to PNG converter?", a: "Yes. JPG and JPEG are the same format with a different file extension, so JPEG files work in this converter too." },
       { q: "Can I convert JPEG to PNG here?", a: "Yes. Upload a JPEG image, click Convert to PNG, and download the PNG file. The PNG is lossless from this point on, but it cannot add back detail lost when the JPG was compressed." },
+      { q: "Is this JPEG to PNG converter free?", a: "Yes — this JPEG to PNG converter is free with no sign-up. Upload a JPG or JPEG image, click Convert to PNG, and download the PNG file. Conversion runs locally in your browser, so your image is never uploaded." }
     ],
     related: ["image-compressor", "image-resizer", "youtube-thumbnail-resizer", "word-counter"]
   },
