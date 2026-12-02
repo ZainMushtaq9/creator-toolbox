@@ -266,16 +266,31 @@ claims a ranking, traffic or indexing outcome.
     current queries are non-question). **CLOSED 2026-11-15** —
     user approved, step 3a added to the daily-check cron
     (creator-toolbox-weekly-striking-distance).
-14. Agent readiness (reel 20) — llms.txt lists all 54 tools by
-    name but links only 4 tool pages (add per-tool URLs — small
-    edit, a recorded minor improvement since 2026-11-10); no
-    Markdown versions of tool pages exist (new build surface —
-    owner decision); WebMCP not applicable (no MCP server).
+14. Agent readiness (reel 20) — llms.txt per-tool URLs DONE 2026-12-02
+    (patch 057): all 54 tool pages linked, file 37 → 97 lines, tool
+    URLs 4 → 58, live on Cloudflare. No Markdown versions of tool
+    pages exist (new build surface — owner decision); WebMCP not
+    applicable (no MCP server).
 15. December 2026 core update watch (reel 21) — rollout not
     started yet (scheduled December 2026); freeze hard changes
     during rollout; after completion + 7 days, compare GSC week
-    vs pre-rollout week (baseline 26 Nov evening: 2 clicks, 73
-    impressions, avg pos 46.2) and record the outcome here.
+    vs pre-rollout week (baseline UPDATED 2 Dec 2026: 2 clicks, 141
+    impressions, avg pos 55.9, Indexed 15) and record the outcome here.
+16. Meta ads setup for creators (TikTok 01) — setup method
+    verified and recorded; Stage 2 candidate "Meta Ads Setup
+    Checklist" added to futureTools.js (checklist only, no ad
+    spend, no API). Owner: check own Meta ad accounts for
+    verification notices — deadlines are per-account, and
+    unverified accounts may have ads limited or paused.
+17. AI-scheduled daily blog (YouTube 01, 2026-12-02) — evaluated,
+    NOT adopted. The video's daily-post workflow needs Claude
+    Pro ($20/mo, scheduled tasks are paid-only) and publishes
+    autonomously, which conflicts with the AI-content gate
+    (item 8: no auto-publish; AI drafts stay pending approval)
+    and with the December freeze (item 15). Owner decision only:
+    revisit after the December rollout completes + 7 days, and
+    only with a paid Claude plan AND a human review step kept
+    in front of every post. No daily AI posting before then.
 
 ## How this document is maintained
 
@@ -392,6 +407,26 @@ Baseline, pre-December-update (26 Nov 2026 evening GSC snapshot, hidden_files/gs
 Site posture (recorded here; these are our rules, not Google's words): no hard or structural changes during the December rollout — no redesign, no slug or title overhaul, no mass FAQ rewrite. Routine daily striking-distance work (small FAQ additions from real GSC queries) continues — it is ordinary publishing, not a reaction to the rollout. After Google marks the rollout complete: wait at least a full week, then compare that week's GSC figures with the week before the rollout began, and only then decide whether any page needs a fix. Do not treat a mid-rollout dip as a penalty — a core update does not penalize a site; a drop means the page was reassessed against the updated systems.
 
 Honest caveats on the reel: "instantly Google ko signal jayega that person is panicking" is the creator's own framing — Google says nothing about a "panic signal". What Google's guidance actually implies runs the other way: changes made mid-rollout make it harder to tell what caused a later movement, so waiting keeps the measurement clean. "If you get penalize otherwise happy to go" is imprecise — a core update does not penalize a site. "Chaar din baaki hai" (26 Nov to December) is correct: 4 days of November remained. The video is talking-head only (frames r001–r007 carry one burned-in overlay, "Breaking: Dec 2026 Google update preanounced"); no dashboard, screenshot or data is shown on screen — the pre-announcement itself was verified from Google's own dashboard, not from the video. Nothing in this section claims a ranking, traffic or indexing outcome.
+
+## Meta Business setup — Business Portfolio vs Business Suite, verified (TikTok 01, 2026-11-30)
+
+Method (from the "How To Setup Meta Business Portfolio, Meta Business Suite & Ad Account" TikTok, @kashifaliceo, 2026-11-28): a 12-minute Urdu walkthrough of the Meta advertising stack — a diagram of Business Portfolio vs Business Suite, then live in Business Suite showing a Facebook Page, the ad-account verification alert, and Portfolio Settings (Pages, Datasets & pixels, Threads accounts). No subtitles exist on the video, so the content was reconstructed from 48 frames plus the caption — no transcript was available.
+
+Verified — Meta's own structure, checked 2026-11-30 against Meta Help Center pages as cited by current (November 2026) guides: Business Manager was renamed "business portfolio" in 2024. A business portfolio is the container — it holds Pages, Instagram accounts, Threads accounts, ad accounts, catalogs, pixels/datasets, domains, and the people and permissions for them, managed in Settings inside Meta Business Suite. Meta Business Suite is the day-to-day work tool — posting and scheduling, a unified inbox (Facebook, Messenger, Instagram, WhatsApp), insights, and simple ads — free to use, at business.facebook.com, and it needs a business portfolio before it can be used. The video's diagram matches this split: the Portfolio tree holds Page, Instagram, WhatsApp, Ad Account, Meta Pixel and website domain; the Suite tree holds Page, Instagram, WhatsApp, Post/Schedule, Inbox/Comments and Insights. The video's own Business Suite alert (28 Nov 2026) reads: "Verify your ad account to keep running ads. Starting soon, ad accounts will need to be verified in order to run new ads. Verification is free and takes just a few steps." That alert is real in substance — Meta has been rolling out advertiser + payer (beneficiary) verification since September 2026 with per-account deadlines, and unverified accounts may have ad performance limited or ads paused; Meta said it wants verified advertisers to drive 90% of its ad revenue by the end of 2026 (announced 11 March 2026). Datasets & pixels: Events Manager datasets receive events from the Meta Pixel and the Conversions API — the video shows a "Store Bundle Pixel" dataset receiving events through both.
+
+Honest caveats on the video: the diagram draws Business Suite as a parallel container with its own tree (Page / Instagram / WhatsApp under Suite) — that is misleading, because the Suite owns no assets; the portfolio owns them and the Suite is the work surface over the same assets. The video shows setup only — no ad campaign is created or run in Ads Manager in the sampled frames, so "Meta Ads chalana" (running ads) is the goal while the video covers the setup half. The "ClickCreative" mark in the corner is the creator's own brand, not Meta's. Nothing in this section claims a ranking, traffic or indexing outcome.
+
+Why this matters for this site: the audience is creators, and creators who promote their content run Meta ads — but the site has no Meta-ads content at all today. The setup method is recorded here, and the matching tool idea is recorded as a Stage 2 candidate (Meta Ads Setup Checklist, futureTools.js) — checklist only, no ad spend, no API. No tool page is built by this patch. Owner note: the verification alert is directly relevant to the owner's own Meta ad accounts — check them for verification notices, since deadlines are per-account.
+
+## AI-scheduled daily blog — personal-brand course, evaluated, not adopted (YouTube 01, 2026-12-02)
+
+Method (from "How to Build a Personal Brand Website With AI (Full Course)", Kunaal Naik | AI Agents, uploaded 22 Nov 2026, 41.3 min): a recording of a live "AI agent accelerator weekly flow" session. Collect everything about yourself — LinkedIn profile (Resources → Save to PDF), resume, and an extract of your own ChatGPT/Claude chat history — into an "about me" folder; give Claude Cowork the goal "create a personal brand website based on all the information available in about me folder" and ask it to extract and summarise what belongs on the site; then give it three sample personal-brand sites as reference (Dan Koe, Dan Martell, Seth Godin — few-shot prompting: "give it what good looks like"), let it screenshot them, pull the patterns, and build an index.html; create free Vercel and GitHub accounts; connect Vercel to Claude via Connectors and ask Claude to deploy — sandbox (private demo) first, production on request ("deploy this on Vercel to production"); make changes by dropping a new file (e.g. a photo) in the folder and asking for a redeploy; add a custom domain from the Vercel project dashboard (the domain itself must be purchased); finally delegate the blog — ask Claude to add a blog section and schedule daily 11 AM research that publishes one short post a day with title, content and sources.
+
+Verified — checked 2026-12-02 against the vendors' own docs: Vercel Hobby is $0 (100 GB Fast Data Transfer, 1M function invocations, 100 deployments/day, 50 domains per project, 1 concurrent build) BUT it is for personal, non-commercial projects only — a site that earns from AdSense or affiliates is commercial use, which Hobby forbids. The Vercel MCP server is real (mcp.vercel.com, OAuth; `deploy_to_vercel` since July 2026, verified from Vercel's changelog) and Claude connects to it as a custom connector — but custom connectors in claude.ai / Cowork need a Claude Pro, Max, Team or Enterprise plan, not the free plan. Claude scheduled tasks are real (Claude Cowork scheduled tasks and Claude Code cloud scheduled tasks, formerly "routines"; they run on Anthropic's cloud on the chosen cadence even with the laptop closed — Anthropic support, updated 2 Dec 2026) — but they are on paid plans only, starting at Claude Pro $20/month (5 routines/day on Pro), and are NOT on the Free plan. Attaching a custom domain in Vercel costs nothing on Hobby; the domain itself must be bought — the video says this on screen. GitHub Free is real (unlimited public repos, Pages) but GitHub plays almost no role in the shown workflow: no git push is shown anywhere; the site deploys from local files through Claude into Vercel's MCP, not through a GitHub → Vercel integration.
+
+Honest caveats on the video: the description's first line is a paid masterclass link (learn.datasciencemasterminds.com) and the close tells viewers to sell this exact service to executives and founders for $200–500 "so you recover the fees that you paid us" — the video is partly a lead magnet, not a neutral tutorial. The "$3,000–4,000 corporate training deal closed because ChatGPT surfaced my website" is an unverifiable anecdote, not evidence the method ranks a site. The daily blog loop is demonstrated once — one post is written live and a schedule is created — but no second day's autonomous publish is shown, so the loop is shown starting, not proven running. The auto-captions garble product names throughout (Vercel → "versal", Claude → "Cloud", Cowork → "co-work"); the method above was reconstructed from the captions plus the frames, which show the real screens (incognito Google search, the hand-drawn index.html → Cowork → Vercel diagram with sandbox/production stages, the Vercel project dashboard with its custom-domain card, and Claude Cowork with the deployed site). The video had 357 views and 4 likes at download — a small audience for a "Full Course". Nothing in this section claims a ranking, traffic or indexing outcome.
+
+Why this is not adopted for this site: (1) It is not free — the daily-post step needs Claude Pro at $20/month, and this project is free-only unless the owner approves a budget. (2) Autonomous publishing conflicts with this site's own AI-content gate (patch 035, open item 8) and the Phase 5 rule that AI drafts save as "pending approval" and are never auto-published. (3) The December core-update freeze (open item 15) allows routine FAQ work only — daily AI-generated posts during a core-update rollout are the opposite of that posture, and a new article would also add a sitemap URL (89 → 90), which is beyond FAQ-only work. (4) Vercel is not in this site's stack (GitHub Pages canonical + Cloudflare Pages, final stack), and Vercel Hobby's non-commercial term would be breached by an AdSense-earning site anyway. (5) The custom-domain chapter adds nothing new — it is already an owner decision (patch 042 item 5), and on this stack a domain attaches in Cloudflare/Pages settings, not in Vercel. (6) The "Google your name" presence check is already covered by the daily GSC check, which tracks the brand query "creatortoolbox" (position 10.0 on 2 Dec 2026); turning it into a tool would need a search API, and SERP scraping is forbidden by the roadmap. Recorded as open item 17: revisit only after the December rollout completes + 7 days, only with a paid Claude plan, and only with a human review step kept in front of every post.
 
 ## Patch 050 — PDF toolkit (2026-11-23)
 
