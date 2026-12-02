@@ -25,7 +25,7 @@ spec, checklist and acceptance criteria. Test each phase before starting the nex
 ## Stage plan (from the adopted strategy)
 
 - **Stage 1 (this build)**: 21 tools + workflows (YouTube full), workspaces (localStorage), collections (8), blog (7 articles), SEO basics, AdSense/GA4 placeholders.
-- **Stage 2**: more image + developer tools, SEO Intelligence MVP, Search Console, AEO/GSO, 51 future tools prioritised (SEO + developer first — see `frontend/src/config/futureTools.js` and `docs/ROADMAP.md`).
+- **Stage 2**: more image + developer tools, SEO Intelligence MVP, Search Console, AEO/GSO, 43 future tools prioritised (SEO + developer first — see `frontend/src/config/futureTools.js` and `docs/ROADMAP.md`).
 - **Stage 3**: 50–100 quality tools, more workflows, project saving/export, experiments, affiliates, optional premium much later.
 
 ## The 8 development rules
@@ -134,7 +134,7 @@ Honest caveats: "less competition" is the creator's claim, not a measured fact f
 
 Method (from the "How to Make Tools Website" video, Ghulam Ali SEO, 2026-02-12): a tool can be prototyped fast with an AI coding tool — the video builds a sun/moon/rising-sign calculator in Replit in about 7–14 minutes by prompting in natural language and giving a competitor URL, then the tool tests itself in the browser and publishes to a URL that can be embedded on a page.
 
-Rule for this site: AI tools may be used to prototype a future-tool candidate (the 51 candidates in frontend/src/config/futureTools.js), but a prototype is not a shipped tool. Anything that ships must be rebuilt to this repo's standards — browser-local, no backend, validated inputs, tests, SEO metadata and prerendered routes — and pass the same gates as a hand-built tool. No prototype is published as a live tool page, and no Replit or other hosted URL is embedded on this site. The video's build-time figures (7–14 minutes) are the creator's demo, not a commitment for this codebase.
+Rule for this site: AI tools may be used to prototype a future-tool candidate (the 43 candidates in frontend/src/config/futureTools.js), but a prototype is not a shipped tool. Anything that ships must be rebuilt to this repo's standards — browser-local, no backend, validated inputs, tests, SEO metadata and prerendered routes — and pass the same gates as a hand-built tool. No prototype is published as a live tool page, and no Replit or other hosted URL is embedded on this site. The video's build-time figures (7–14 minutes) are the creator's demo, not a commitment for this codebase.
 
 Honest caveats: the video's earnings figures are the creator's claims, unverified by us (see docs/SEO_AUDIT.md, "Tool-site keyword mining + semantic terms"). Nothing in this section promises a ranking, traffic or indexing outcome.
 
