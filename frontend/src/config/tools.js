@@ -89,7 +89,7 @@ export const TOOLS = [
     slug: "youtube-thumbnail-resizer", name: "YouTube Thumbnail Resizer", category: "youtube-tools",
     title: "Free YouTube Thumbnail Resizer (1280 × 720)",
     description: "Resize any image to 1280 × 720 pixels for a YouTube thumbnail. Choose fit or contain, then download — processed locally in your browser, nothing is uploaded.",
-    keywords: "youtube thumbnail resizer, 1280x720 thumbnail, resize thumbnail, youtube thumbnail size, youtube thumbnail size converter, youtube thumbnail resize",
+    keywords: "youtube thumbnail resizer, 1280x720 thumbnail, resize thumbnail, youtube thumbnail size, youtube thumbnail size converter, youtube thumbnail resize, youtube thumbnail size in px",
     howTo: ["Upload an image (JPG, PNG or WebP).", "Choose fit (cover) or contain (letterboxed).", "Click Resize Thumbnail.", "Download the 1280 × 720 image."],
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG at exactly 1280 × 720 px. File size limit: 20 MB.",
     examples: ["A phone photo resized to a crisp 1280 × 720 thumbnail.", "A wide screenshot fitted to thumbnail size without stretching."],
@@ -100,7 +100,8 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up." },
       { q: "What is the maximum file size for a YouTube thumbnail?", a: "YouTube accepts thumbnails up to 2 MB, at least 640 pixels wide, in JPG, PNG, GIF or WebP. A 1280 × 720 JPG from this tool is usually well under that limit." },
       { q: "What does a YouTube thumbnail size converter do?", a: "A YouTube thumbnail size converter resizes your image to the 1280 × 720 pixels YouTube recommends for thumbnails. Upload a JPG, PNG or WebP image (up to 20 MB) and this tool converts it to exactly 1280 × 720, free with no sign-up, processed locally in your browser." },
-      { q: "How does YouTube thumbnail resize work here?", a: "Upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and the tool resizes it to exactly 1280 × 720 pixels — the size YouTube recommends for thumbnails. Resizing happens locally in your browser, free with no sign-up." }
+      { q: "How does YouTube thumbnail resize work here?", a: "Upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and the tool resizes it to exactly 1280 × 720 pixels — the size YouTube recommends for thumbnails. Resizing happens locally in your browser, free with no sign-up." },
+      { q: "What is the YouTube thumbnail size in px?", a: "The YouTube thumbnail size in px is 1280 × 720 pixels (16:9). This tool resizes your image to exactly 1280 × 720 — upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and download the resized thumbnail. Resizing happens locally in your browser, free with no sign-up." }
     ],
     related: ["image-resizer", "image-compressor", "video-aspect-ratio-calculator", "jpg-to-png-converter"]
   },
@@ -307,7 +308,7 @@ export const TOOLS = [
     slug: "image-compressor", name: "Image Compressor", category: "image-tools",
     title: "Free Image Compressor Online (No Upload)",
     description: "Compress JPG, PNG and WebP images in your browser. Adjust quality and download smaller files — no upload. Photos often shrink 50–80% at 70–80% quality.",
-    keywords: "image compressor, compress jpg, compress png, reduce image size, photo compressor, compress image online, compress image online free, compress image free",
+    keywords: "image compressor, compress jpg, compress png, reduce image size, photo compressor, compress image online, compress image online free, compress image free, free image compressor, online image compressor, image compressor online free",
     howTo: ["Upload an image (JPG, PNG or WebP, up to 20 MB).", "Choose a quality level.", "Click Compress Image.", "Download the compressed file and compare sizes."],
     formats: "Input: JPG, PNG, WebP. Output: same format where possible; PNG transparency is preserved when output is PNG/WebP. JPG has no transparency.",
     examples: ["A 4 MB phone photo compressed to under 800 KB at 80% quality.", "A PNG screenshot with transparency kept as PNG so the transparent areas survive."],
@@ -323,6 +324,7 @@ export const TOOLS = [
       { q: "Can I compress image online without uploading it?", a: "Yes. The tool runs entirely in your browser, so there is no upload and no sign-up." },
       { q: "Can I compress image online free?", a: "Yes — this tool is free with no sign-up. Upload a JPG, PNG or WebP image (up to 20 MB), choose a quality level and download the smaller file. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Can I compress image free?", a: "Yes — this tool is free with no sign-up. Upload a JPG, PNG or WebP image (up to 20 MB), choose a quality level and download the smaller file. Compression runs entirely in your browser, so your image is never uploaded." },
+      { q: "Is this a free image compressor?", a: "Yes — this tool is a free image compressor with no sign-up. Upload a JPG, PNG or WebP image (up to 20 MB), choose a quality level and download the smaller file. Compression runs entirely in your browser, so your image is never uploaded. Photos often shrink 50–80% at 70–80% quality." },
     ],
     related: ["image-resizer", "jpg-to-png-converter", "youtube-thumbnail-resizer", "instagram-post-size-calculator"]
   },
@@ -372,12 +374,13 @@ export const TOOLS = [
     slug: "word-counter", name: "Word Counter", category: "text-tools",
     title: "Free Online Word Counter",
     description: "Count words, characters, sentences, paragraphs and reading time in any text — free, instant, and private. Counts update live as you type, and nothing is stored.",
-    keywords: "word counter, character counter, count words online, sentence counter, paragraph counter, reading time calculator",
+    keywords: "word counter, character counter, count words online, sentence counter, paragraph counter, reading time calculator, word counter online",
     howTo: ["Paste or type your text in the box.", "Counts update live as you type.", "Use Copy or Reset to start again."],
     formats: "Plain text input. No file upload. Text is never sent to a server.",
     examples: ["A 500-word essay → about 2–3 minutes reading time.", "A tweet draft checked against character limits before posting."],
     faqs: [
       { q: "What is a word counter?", a: "A tool that counts the words, characters, sentences and paragraphs in a piece of text, and estimates how long it takes to read." },
+      { q: "Can I use this word counter online?", a: "Yes. Paste or type your text in the box and the counts update live as you type — words, characters, sentences, paragraphs and reading time. It is free, instant and private, and your text is never sent to a server." },
       { q: "Does the word count include punctuation?", a: "Punctuation attached to a word does not create an extra word. Numbers count as words; standalone symbols usually do not." },
       { q: "What is the difference between words and characters?", a: "Words are separated by spaces; characters include every letter, space and punctuation mark. Character counts include spaces unless stated otherwise — this tool shows both." },
       { q: "Is my text uploaded to a server?", a: "No. Counting runs locally in your browser and your text is never stored or sent anywhere." },
