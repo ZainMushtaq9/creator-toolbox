@@ -125,3 +125,9 @@ creator-toolbox/
 
 See `docs/ROADMAP.md` for the phase table and the 8 development rules,
 and `docs/phase-reports/phase-N.md` for the per-phase reports.
+
+---
+
+**Author:** Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist, Multan, Pakistan
+
+**Portfolio:** [zainmushtaq9.github.io](https://zainmushtaq9.github.io/) · **LinkedIn:** [Muhammad Zain Mushtaq](https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2)
