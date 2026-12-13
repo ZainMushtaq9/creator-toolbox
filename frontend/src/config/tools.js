@@ -8,7 +8,8 @@ export const CATEGORIES = [
   { slug: "image-tools", path: "/image-tools", name: "Image Tools", icon: "Image", description: "Compress, resize and convert images right in your browser — no upload needed." },
   { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Count words and characters, and convert text case in seconds." },
   { slug: "calculator-tools", path: "/calculator-tools", name: "Calculator Tools", icon: "Calculator", description: "Free everyday calculators — percentages, age, BMI, loan EMI and unit conversion — that run in your browser with the formula shown." },
-  { slug: "pdf-tools", path: "/pdf-tools", name: "PDF Tools", icon: "FileText", description: "Merge, split, compress, rotate, watermark, sign and convert PDF files in your browser — free, no sign-up, and nothing is ever uploaded to a server." }
+  { slug: "pdf-tools", path: "/pdf-tools", name: "PDF Tools", icon: "FileText", description: "Merge, split, compress, rotate, watermark, sign and convert PDF files in your browser — free, no sign-up, and nothing is ever uploaded to a server." },
+  { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO checks for your website — audit a page, find what is missing and fix what matters, right in your browser." }
 ];
 
 export const TOOLS = [
@@ -1034,6 +1035,123 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up." }
     ],
     related: ["images-to-pdf", "pdf-to-images", "merge-pdf", "word-counter"]
+  },
+  {
+    slug: "site-check", name: "Website Audit Tool (SiteCheck)", category: "seo-tools",
+    title: "Free Website Audit Tool Online — Check Your Page SEO",
+    description: "Audit a page's on-page SEO in your browser: paste the page HTML, get a score out of 70 across 10 checks, and a plain-English fix for each issue. Free, no sign-up, nothing uploaded.",
+    keywords: "website audit tool, free website audit, seo audit tool, free seo audit, website seo checker, site audit tool, on-page seo checker",
+    howTo: ["Open the page you want to check and choose View Source in your browser.", "Select all, copy, and paste the HTML into the box on this page.", "Click Audit this HTML.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-audit the updated HTML."],
+    formats: "Paste HTML input (up to about 2 MB). Output: a score out of 70 for the 10 checks that can run in a browser, plus a results table with a fix for each issue. The 3 live checks (HTTPS, page status, load time — 30 points) are not measured in the browser and are listed separately, never guessed.",
+    examples: ["A small business homepage pasted in → 65/70, with only the word-count check to fix.", "A page with no title, no meta description and no H1 → 0/70, with a fix listed for every failed check."],
+    faqs: [
+      { q: "What does this tool check?", a: "Ten checks that can run on pasted HTML: title, meta description, H1, image alt text, links, mobile viewport, page language, canonical link, Open Graph tags and word count. Three more — HTTPS, page status and load time — need a live fetch and are listed as not measured." },
+      { q: "Why is the score out of 70, not 100?", a: "The full audit is 100 points. A browser page cannot fetch other websites, so the 30 points for HTTPS, page status and load time cannot be measured here. They are shown separately instead of being guessed. The full 100-point audit runs in the free live demo linked on this page." },
+      { q: "Why can I not just paste a URL?", a: "Browsers block a web page from downloading other websites (CORS), and most sites do not allow it. That is why this tool audits HTML you paste in. A server-side fetch is the only honest way to audit a URL, and that is what the live demo does." },
+      { q: "Does this tool check backlinks, rankings or traffic?", a: "No. It never claims to. Backlinks, keyword volume, Google rankings and traffic estimates need data sources this tool does not have, so it does not invent them." },
+      { q: "Is my HTML uploaded to a server?", a: "No. The audit runs entirely in your browser. Your pasted HTML never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." },
+      { q: "How do I get the full 100-point live audit?", a: "Use the live demo link in the 'Full live audit by URL' section below, or run the free Python prototype on your own computer with python3 app.py. Both fetch the page server-side, so they can measure HTTPS, status and load time." },
+      { q: "What is a good score?", a: "There is no pass mark that guarantees search rankings. Treat 60/70 or above as a solid page, fix every failed check first, and remember that useful content matters more than any single score." }
+    ],
+    related: ["word-counter", "youtube-title-generator", "youtube-description-generator", "instagram-engagement-calculator"]
+  },
+  {
+    slug: "access-check", name: "Website Accessibility Checker (AccessCheck)", category: "seo-tools",
+    title: "Free Website Accessibility Checker Online — Check WCAG Basics",
+    description: "Check a page's accessibility in your browser: paste the page HTML, get a score out of 100 across 14 checks — alt text, form labels, button names, link text, heading order, colour contrast, zoom, landmarks and more — with a plain-English fix for each issue. Free, no sign-up, nothing uploaded.",
+    keywords: "website accessibility checker, free accessibility checker, wcag checker, accessibility audit tool, alt text checker, colour contrast checker, website accessibility audit",
+    howTo: ["Open the page you want to check and choose View Source in your browser.", "Select all, copy, and paste the HTML into the box on this page.", "Click Audit this HTML.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-audit the updated HTML."],
+    formats: "Paste HTML input (up to about 2 MB). Output: a score out of 100 for 14 accessibility checks, plus a results table with a fix for each issue. All 14 checks run on pasted HTML, so the browser score is the full 100 points. HTTPS, page status and load time are not part of this tool and are never shown.",
+    examples: ["A well-built page pasted in → 100/100, with every check passing.", "A page with no lang attribute, no title, missing alt text and disabled zoom → 0/100, with a fix listed for every failed check."],
+    faqs: [
+      { q: "What does this tool check?", a: "Fourteen checks that can run on pasted HTML: page language, page title, image alt text, form labels, button names, link text, heading order, colour contrast, zoom, landmarks, duplicate IDs, tab order, media captions and a skip link." },
+      { q: "Why is the score out of 100, when SiteCheck is out of 70?", a: "SiteCheck needs a live fetch for 3 of its checks, which a browser page cannot do. AccessCheck's 14 checks all read the pasted HTML, so the browser score is the full 100 points. No check is guessed." },
+      { q: "Does a 100/100 score mean my site is WCAG compliant?", a: "No. This is an automated audit aid, not legal advice and not proof of WCAG compliance. Automated checks cover only part of WCAG. Keyboard use, screen-reader announcements and whether alt text is accurate still need a person to check." },
+      { q: "Why is colour contrast sometimes not measured?", a: "Contrast is measured only from colour pairs in inline styles and <style> blocks. If your text colour comes from an external stylesheet, the tool says so and gives half points instead of inventing a result. Check external CSS colours with a browser contrast tool." },
+      { q: "Is my HTML uploaded to a server?", a: "No. The audit runs entirely in your browser. Your pasted HTML never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." },
+      { q: "How do I audit a URL directly?", a: "Use the free Python prototype (audit.py + app.py) on your own computer with python3 app.py, or the live demo link on the tool page once it exists. Both fetch the page server-side." },
+      { q: "What is a good score?", a: "There is no pass mark that proves a site is accessible. Treat 90/100 or above as a solid page, fix every failed check first, and test the page with a keyboard and a screen reader." }
+    ],
+    related: ["site-check", "word-counter", "youtube-title-generator"]
+  },
+  {
+    slug: "resume-ats-checker", name: "Resume ATS Checker", category: "text-tools",
+    title: "Free Resume ATS Checker Online — Check Your CV",
+    description: "Check your CV against a job description in your browser: paste your CV text and the job post, get a score out of 100 across 8 checks — contact details, sections, keyword match, action verbs, measurable results, length, dates and formatting — with a plain fix for each issue. Free, no sign-up, nothing uploaded.",
+    keywords: "resume ats checker, free ats checker, cv checker, ats resume checker, resume score checker, cv keyword checker",
+    howTo: ["Copy the text from your CV document and paste it into the first box.", "Paste the full job description into the second box.", "Click Check my CV.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-check with the same job description."],
+    formats: "Paste text input: CV text and a job description. Output: a score out of 100 for 8 checks, plus a results table with a fix for each issue. Text only — the tool cannot parse a PDF or Word file, and it cannot see tables, graphics or layout in the file.",
+    examples: ["A complete CV with contact details, sections, numbers and the job's keywords → 100/100.", "A short CV with no contact details, no sections and no numbers → 5/100, with a fix listed for every failed check."],
+    faqs: [
+      { q: "What does this tool check?", a: "Eight checks: contact details, sections (Experience, Education, Skills), keyword match against the job description, action verbs, measurable results, length, dates and formatting." },
+      { q: "Is this the score an employer's ATS gives?", a: "No. This score is this tool's own check. It is not the score an employer's applicant tracking system gives, and it does not predict hiring. No text check can know how a real ATS parses a file." },
+      { q: "Why do I need to paste a job description?", a: "The keyword check compares your CV with the top 20 keywords from the job description. Without it, that check (25 points) cannot be measured, and the tool says so instead of guessing." },
+      { q: "Should I add keywords I do not have?", a: "No. Add missing keywords only where you really have that skill or experience. A keyword match is not a qualification, and a recruiter will check." },
+      { q: "Can it read my PDF CV?", a: "No. This version reads pasted text only. Copy the text from your CV document and paste it here." },
+      { q: "Is my CV uploaded to a server?", a: "No. The check runs entirely in your browser. Your CV text never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." },
+      { q: "What is a good score?", a: "There is no score that guarantees an interview. Treat 80/100 or above as a solid CV for that job, fix every failed check first, and tailor the CV to each job you apply for." }
+    ],
+    related: ["word-counter", "text-case-converter", "site-check"]
+  },
+  {
+    slug: "csv-data-cleaner", name: "CSV Data Cleaner and Analyzer", category: "text-tools",
+    title: "Free CSV Data Cleaner Online — Remove Duplicates and Empty Rows",
+    description: "Clean a messy CSV in your browser: paste CSV text or open a file, remove empty rows, duplicate rows and empty columns, trim spaces, and see column-by-column counts of blanks, unique values and number stats. Free, no sign-up, nothing uploaded.",
+    keywords: "csv cleaner, free csv cleaner, clean csv online, remove duplicate rows csv, csv analyzer, csv data cleaner",
+    howTo: ["Paste your CSV text, or click Open a CSV file and choose the file.", "Click Clean this CSV.", "Read the report: how many empty rows, duplicate rows and empty columns were removed, and how many cells were trimmed.", "Check the column table and the cleaned CSV, then copy or download it."],
+    formats: "Input: pasted CSV text or a CSV file opened in the browser. Output: a cleaned CSV to copy or download, a plain-English report, and column stats (blank, unique, and min/max/average for number columns). No row limit is set by the tool, but a very large file may be slow in the browser.",
+    examples: ["A messy export with duplicate rows, a blank row and an empty column → 8 rows in, 4 rows out, with every change counted.", "An already clean CSV → 4 rows in, 4 rows out, with 0 rows removed."],
+    faqs: [
+      { q: "What does this tool change in my CSV?", a: "Only four things: it trims spaces from cells, removes rows that are entirely empty, removes exact duplicate rows, and removes columns that are entirely empty. Every change is counted and reported." },
+      { q: "Does it fill in blank cells?", a: "No. It never invents values for blank cells, and it never changes date formats or numbers. Blank cells that remain are reported, so you can fill them in yourself." },
+      { q: "Is my data uploaded to a server?", a: "No. The file is read in your browser and never leaves your device. Nothing is stored." },
+      { q: "What do the column stats mean?", a: "For each column: how many values are blank, how many are unique, and — for columns of numbers — the minimum, maximum and average. Use them to spot a column that is mostly blank or mostly the same value." },
+      { q: "Does it handle quoted fields with commas?", a: "Yes. Fields in double quotes, including commas and escaped quotes inside them, are parsed as one field." },
+      { q: "Is it free?", a: "Yes, free with no sign-up, and no row limit is set by the tool." },
+      { q: "Should I trust the cleaned file without checking?", a: "No. Check the cleaned file before you use it for anything important — especially if it contains other people's personal data." }
+    ],
+    related: ["word-counter", "text-case-converter", "site-check"]
+  },
+  {
+    slug: "youtube-title-description-analyzer", name: "YouTube Title and Description Analyzer", category: "youtube-tools",
+    title: "Free YouTube Title and Description Analyzer Online",
+    description: "Analyse a YouTube title and description in your browser: paste both, add your main keyword and tags, and get a score out of 100 across 8 checks — length, clarity, keyword use, structure and tags — with a plain fix for each issue. Free, no sign-up, no channel connection.",
+    keywords: "youtube title analyzer, youtube description analyzer, youtube title checker, video title analyzer, youtube seo checker, youtube title score",
+    howTo: ["Paste your video title.", "Type your main keyword — the phrase a viewer would search for.", "Paste your video description and your tags (comma-separated).", "Click Analyse title and description.", "Read the score and the table: each check shows what is wrong and how to fix it."],
+    formats: "Paste text input: title, description, main keyword and tags. Output: a score out of 100 for 8 checks, plus a results table with a fix for each issue. Text only — the tool does not connect to your channel and does not read your video.",
+    examples: ["A 53-character title with the keyword near the start, a 500+ character description with timestamps, a link and a call to action, and 8 tags → 100/100.", "A short all-caps title with spam words and a 14-character description → 17/100, with a fix listed for every failed check."],
+    faqs: [
+      { q: "What does this tool check?", a: "Eight checks: title length, title clarity, keyword in the title, keyword in the description, description length, description structure (timestamps, links, call to action), tags and word repetition." },
+      { q: "Will a high score get me more views?", a: "No score can guarantee views. A good title improves the chance of being clicked, it cannot guarantee it. The video itself has to deliver on the promise." },
+      { q: "Does it connect to my YouTube channel?", a: "No. It reads only the text you paste. It does not access your account, your videos or YouTube's data." },
+      { q: "Why do I need to type a keyword?", a: "The keyword checks compare your title and description with the phrase a viewer would search for. Without it, those checks cannot be measured, and the tool says so instead of guessing." },
+      { q: "How long should a title be?", a: "YouTube allows 100 characters, but about 40-70 characters shows well in search. Longer titles are cut off." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." },
+      { q: "What is a good score?", a: "Treat 80/100 or above as a solid title and description. Fix every failed check first — especially a missing keyword and a description under 200 characters." }
+    ],
+    related: ["youtube-title-generator", "youtube-description-generator", "youtube-hashtag-generator", "youtube-tag-generator"]
+  },
+  {
+    slug: "privacy-policy-terms-generator", name: "Privacy Policy and Terms Generator", category: "text-tools",
+    title: "Free Privacy Policy and Terms Generator Online",
+    description: "Generate a privacy policy, terms of use, cookie policy and disclaimer for your site in your browser: fill in your site name, contact and what data you collect, and copy four plain-English template documents. Free, no sign-up, nothing uploaded. Templates, not legal advice.",
+    keywords: "privacy policy generator, free privacy policy generator, terms of use generator, cookie policy generator, website legal pages generator, disclaimer generator",
+    howTo: ["Enter your site name and a contact email address.", "Fill in the optional details: site URL, owner, country, effective date, third-party services.", "Tick the data your site collects and choose which cookies it uses.", "Click Generate the 4 documents.", "Read each document, fix anything that does not fit your site, then copy or download it."],
+    formats: "Form input: site name, contact email, and optional details. Output: four plain-text documents (Privacy Policy, Terms of Use, Cookie Policy, Disclaimer) to copy or download, together or one at a time.",
+    examples: ["A small bakery site with a contact form and analytics cookies → 4 documents, each filled in with the site name, email and cookie choice.", "A site that collects nothing → a privacy policy that says so plainly, instead of inventing data collection."],
+    faqs: [
+      { q: "Are these documents legal advice?", a: "No. They are general templates, not legal advice. They do not claim compliance with GDPR, CCPA or any other law, and they do not update when laws change. Have a lawyer review them before you rely on them." },
+      { q: "What does the generator put in the documents?", a: "Only the facts you enter: your site name, contact email, what data you collect, which cookies you use, and any third-party services you name. Nothing else is invented." },
+      { q: "What if my site collects payments or children's data?", a: "Do not rely on a template. A site that collects payments, health data or children's data needs a lawyer." },
+      { q: "Does it cover GDPR or CCPA?", a: "No. It does not claim compliance with any law. If your site serves visitors in the EU or California, get proper legal advice." },
+      { q: "Is my business information uploaded?", a: "No. The documents are generated in your browser. Your details never leave your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." },
+      { q: "Do I need all four documents?", a: "Most small sites need at least a privacy policy and terms of use before running ads or collecting emails. The cookie policy matters if your site sets cookies, and the disclaimer matters if your site gives advice or information people might rely on." }
+    ],
+    related: ["word-counter", "text-case-converter", "site-check"]
   }
 ];
 

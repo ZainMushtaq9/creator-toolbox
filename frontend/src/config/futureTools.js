@@ -5,6 +5,13 @@
 // Age Calculator, BMI Calculator, Loan/EMI Calculator, Unit Converter.
 // Built 2026-11-23 (patch 050) and removed from this list: PDF Merger,
 // PDF Splitter, PDF to Text (plus 10 more PDF tools built the same day).
+// Built 2026-12-05 and removed from this list: Website Audit (SiteCheck) —
+// now a public tool at /tools/site-check (see frontend/src/tools/seo/).
+// Built 2026-12-05 and added as public tools (Cycle 3 Top 5): AccessCheck
+// (/tools/access-check), Resume ATS Checker (/tools/resume-ats-checker),
+// CSV Data Cleaner (/tools/csv-data-cleaner), YouTube Title and Description
+// Analyzer (/tools/youtube-title-description-analyzer), Privacy Policy and
+// Terms Generator (/tools/privacy-policy-terms-generator).
 // Each entry: name, pillar, stage ("2" or "3"), note.
 export const FUTURE_TOOLS = [
   // SEO tools (priority)
@@ -16,7 +23,6 @@ export const FUTURE_TOOLS = [
   { name: "Backlink Checker (basic)", pillar: "seo-intelligence", stage: "3", note: "Depends on a free data source; do not invent links." },
   { name: "SERP Preview Tool", pillar: "seo-intelligence", stage: "2", note: "Google result preview." },
   { name: "Schema Markup Generator", pillar: "seo-intelligence", stage: "2", note: "JSON-LD builder, validated output." },
-  { name: "Website Audit (basic)", pillar: "seo-intelligence", stage: "3", note: "Backend audit engine (Phase 5)." },
   { name: "Keyword Density Checker", pillar: "seo-intelligence", stage: "2", note: "Local text analysis." },
   // Developer tools (priority)
   { name: "JSON Formatter", pillar: "productivity-developer-tools", stage: "2", note: "Validate + pretty-print, local only." },

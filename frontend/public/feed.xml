@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>CreatorToolbox Blog</title>
+    <link>https://zainmushtaq9.github.io/creator-toolbox/blog</link>
+    <description>Practical guides for creators on titles, thumbnails, hashtags and growth — from CreatorToolbox, free online tools that run in your browser.</description>
+    <language>en</language>
+    <atom:link href="https://zainmushtaq9.github.io/creator-toolbox/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Compress Images Without Losing Too Much Quality</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/compress-images-without-losing-quality</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/compress-images-without-losing-quality</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Practical steps for shrinking JPG, PNG and WebP files while keeping them looking good — quality settings, formats and common mistakes.</description>
+    </item>
+    <item>
+      <title>Best YouTube Title Writing Practices</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/youtube-title-writing-practices</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/youtube-title-writing-practices</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>What makes a title get clicked — and what makes viewers feel misled. Specificity, front-loaded keywords and honest promises.</description>
+    </item>
+    <item>
+      <title>How to Calculate YouTube Earnings</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-youtube-earnings</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-youtube-earnings</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>RPM, CPM and the YouTube revenue share explained — plus why two channels with the same views can earn very different amounts.</description>
+    </item>
+    <item>
+      <title>Instagram Bio Writing Examples</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/instagram-bio-writing-examples</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/instagram-bio-writing-examples</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How to write a 150-character bio that says who you are, who it is for, and what to do next — with examples for creators, shops and coaches.</description>
+    </item>
+    <item>
+      <title>How to Calculate Instagram Engagement</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-instagram-engagement</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-instagram-engagement</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The engagement-rate formula, what counts as good, and why follower count alone tells you almost nothing.</description>
+    </item>
+    <item>
+      <title>How to Resize Images for Social Media</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-resize-images-for-social-media</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-resize-images-for-social-media</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The right pixel sizes for YouTube, Instagram and TikTok, and how to resize without stretching or blurring.</description>
+    </item>
+    <item>
+      <title>Word Count and Character Count Explained</title>
+      <link>https://zainmushtaq9.github.io/creator-toolbox/blog/word-count-and-character-count-explained</link>
+      <guid isPermaLink="true">https://zainmushtaq9.github.io/creator-toolbox/blog/word-count-and-character-count-explained</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Words vs characters, with and without spaces, reading time, and the limits that actually matter for essays, posts and bios.</description>
+    </item>
+  </channel>
+</rss>

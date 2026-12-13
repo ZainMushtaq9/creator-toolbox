@@ -58,7 +58,13 @@ const MAP = {
   "sign-pdf": lazy(() => import("../tools/pdf/SignPdf.jsx")),
   "pdf-to-word": lazy(() => import("../tools/pdf/PdfToWord.jsx")),
   "ocr-pdf": lazy(() => import("../tools/pdf/OcrPdf.jsx")),
-  "html-to-pdf": lazy(() => import("../tools/pdf/HtmlToPdf.jsx"))
+  "html-to-pdf": lazy(() => import("../tools/pdf/HtmlToPdf.jsx")),
+  "site-check": lazy(() => import("../tools/seo/SiteCheck.jsx")),
+  "access-check": lazy(() => import("../tools/seo/AccessCheck.jsx")),
+  "resume-ats-checker": lazy(() => import("../tools/text/ResumeAtsChecker.jsx")),
+  "csv-data-cleaner": lazy(() => import("../tools/text/CsvDataCleaner.jsx")),
+  "youtube-title-description-analyzer": lazy(() => import("../tools/youtube/YoutubeTitleDescriptionAnalyzer.jsx")),
+  "privacy-policy-terms-generator": lazy(() => import("../tools/text/PrivacyPolicyTermsGenerator.jsx"))
 };
 
 export default function ToolPage() {
@@ -72,7 +78,7 @@ export default function ToolPage() {
     return (
       <div className="container section">
         <h1>Tool not found</h1>
-        <p>There is no tool at this address. <Link to="/tools">Browse all 54 tools</Link>.</p>
+        <p>There is no tool at this address. <Link to="/tools">Browse all 60 tools</Link>.</p>
       </div>
     );
   }

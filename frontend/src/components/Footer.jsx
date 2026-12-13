@@ -22,7 +22,8 @@ export default function Footer() {
           <p><Link to="/privacy-policy">Privacy Policy</Link><br /><Link to="/terms">Terms</Link><br /><Link to="/disclaimer">Disclaimer</Link><br /><Link to="/cookie-policy">Cookie Policy</Link></p>
         </div>
       </div>
-      <div className="container"><p style={{ marginTop: 24 }}>© 2026 CreatorToolbox. Free tools — calculators give estimates, template generators use templates, not AI.</p></div>
+      <div className="container"><p style={{ marginTop: 24 }}>© 2026 CreatorToolbox. Free tools — calculators give estimates, template generators use templates, not AI.</p>
+      <p style={{ marginTop: 8 }}>Built by <a href="https://zainmushtaq9.github.io/" rel="me noopener" target="_blank">Muhammad Zain Mushtaq</a> · <a href="https://github.com/ZainMushtaq9/creator-toolbox" rel="me noopener" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2" rel="me noopener" target="_blank">LinkedIn</a></p></div>
     </footer>
   );
 }

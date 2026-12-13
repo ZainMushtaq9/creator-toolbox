@@ -47,6 +47,7 @@ export default function Router() {
         <Route path="/text-tools" element={<Category slug="text-tools" />} />
         <Route path="/calculator-tools" element={<Category slug="calculator-tools" />} />
         <Route path="/pdf-tools" element={<Category slug="pdf-tools" />} />
+        <Route path="/seo-tools" element={<Category slug="seo-tools" />} />
         <Route path="/workflows" element={<Workflows />} />
         <Route path="/workflows/youtube-creator" element={<YoutubeWorkflow />} />
         <Route path="/workspaces" element={<Workspaces />} />

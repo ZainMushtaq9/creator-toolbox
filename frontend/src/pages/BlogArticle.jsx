@@ -3,6 +3,7 @@ import SeoHead from "../components/SeoHead.jsx";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import { getArticle } from "../config/blog.js";
 import { getTool } from "../config/tools.js";
+import { blogPostingJsonLd } from "../config/seo.js";
 
 export default function BlogArticle() {
   const { slug } = useParams();
@@ -11,7 +12,7 @@ export default function BlogArticle() {
   const tool = getTool(article.tool);
   return (
     <div className="container section">
-      <SeoHead title={article.title} description={article.description} path={`/blog/${article.slug}`} />
+      <SeoHead title={article.title} description={article.description} path={`/blog/${article.slug}`} jsonLd={blogPostingJsonLd(article)} />
       <Breadcrumb items={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: article.title, path: null }]} />
       <article style={{ maxWidth: 760 }}>
         <h1>{article.title}</h1>

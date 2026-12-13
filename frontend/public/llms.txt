@@ -1,11 +1,11 @@
 # CreatorToolbox
 
 > Free online tools and AI-powered productivity for everyone. Create. Optimize. Convert. Grow.
-> A free, all-in-one tools platform for content creators and website owners. All 54 tools run in the browser — no sign-up, no upload for most tools.
+> A free, all-in-one tools platform for content creators and website owners. All 60 tools run in the browser — no sign-up, no upload for most tools.
 
 ## What it is
 
-- 54 free browser-local tools: YouTube title, description, hashtag, tag, thumbnail resizer (1280x720), aspect-ratio calculator, earnings calculator (RPM estimate), Shorts title generator; Instagram caption, hashtag, bio, post-size calculator, engagement calculator; TikTok hook, caption, hashtag; image compressor, resizer, JPG-to-PNG; word counter, text case converter; calculators: percentage, age, BMI, loan EMI, unit converter, compound interest, calorie, CGPA, zakat, gold value, Pakistan salary tax, Pakistan electricity bill, mortgage, salary-to-hourly, discount, SIP, pregnancy due date, time zone, daily water intake, fuel cost; PDF tools (all client-side, nothing uploaded): merge, split, compress, rotate, images-to-PDF, PDF-to-images, PDF-to-text, watermark, add page numbers, sign, PDF-to-Word (text-based), OCR PDF & images (English, Tesseract), HTML-to-PDF.
+- 60 free browser-local tools: YouTube title, description, hashtag, tag, thumbnail resizer (1280x720), aspect-ratio calculator, earnings calculator (RPM estimate), Shorts title generator; Instagram caption, hashtag, bio, post-size calculator, engagement calculator; TikTok hook, caption, hashtag; image compressor, resizer, JPG-to-PNG; word counter, text case converter; calculators: percentage, age, BMI, loan EMI, unit converter, compound interest, calorie, CGPA, zakat, gold value, Pakistan salary tax, Pakistan electricity bill, mortgage, salary-to-hourly, discount, SIP, pregnancy due date, time zone, daily water intake, fuel cost; PDF tools (all client-side, nothing uploaded): merge, split, compress, rotate, images-to-PDF, PDF-to-images, PDF-to-text, watermark, add page numbers, sign, PDF-to-Word (text-based), OCR PDF & images (English, Tesseract), HTML-to-PDF; SEO tools: website audit (SiteCheck), website accessibility checker (AccessCheck); also resume ATS checker, CSV data cleaner and analyzer, privacy policy and terms generator, YouTube title and description analyzer.
 - Workflows: step-by-step YouTube creator workflow combining the YouTube tools.
 - Collections and Workspaces: save and organise tools locally in the browser.
 - Blog: practical guides for creators on titles, thumbnails, hashtags and growth.
@@ -21,6 +21,8 @@
 - [Image tools](https://zainmushtaq9.github.io/creator-toolbox/image-tools)
 - [Text tools](https://zainmushtaq9.github.io/creator-toolbox/text-tools)
 - [PDF tools](https://zainmushtaq9.github.io/creator-toolbox/pdf-tools)
+- [Calculator tools](https://zainmushtaq9.github.io/creator-toolbox/calculator-tools)
+- [SEO tools](https://zainmushtaq9.github.io/creator-toolbox/seo-tools)
 - [Merge PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/merge-pdf)
 - [Split PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/split-pdf)
 - [Compress PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/compress-pdf)
@@ -28,7 +30,7 @@
 - [YouTube creator workflow](https://zainmushtaq9.github.io/creator-toolbox/workflows/youtube-creator)
 - [Blog](https://zainmushtaq9.github.io/creator-toolbox/blog)
 
-## All tools (54)
+## All tools (60)
 
 Every tool page, with its URL:
 
@@ -86,11 +88,18 @@ Every tool page, with its URL:
 - [PDF to Word](https://zainmushtaq9.github.io/creator-toolbox/tools/pdf-to-word)
 - [OCR PDF & Images](https://zainmushtaq9.github.io/creator-toolbox/tools/ocr-pdf)
 - [HTML to PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/html-to-pdf)
+- [Website Audit Tool (SiteCheck)](https://zainmushtaq9.github.io/creator-toolbox/tools/site-check)
+- [Website Accessibility Checker (AccessCheck)](https://zainmushtaq9.github.io/creator-toolbox/tools/access-check)
+- [Resume ATS Checker](https://zainmushtaq9.github.io/creator-toolbox/tools/resume-ats-checker)
+- [CSV Data Cleaner and Analyzer](https://zainmushtaq9.github.io/creator-toolbox/tools/csv-data-cleaner)
+- [YouTube Title and Description Analyzer](https://zainmushtaq9.github.io/creator-toolbox/tools/youtube-title-description-analyzer)
+- [Privacy Policy and Terms Generator](https://zainmushtaq9.github.io/creator-toolbox/tools/privacy-policy-terms-generator)
 
 ## Notes for AI search
 
-- The 54 tools are template and calculation based, not AI-generated, unless a page says otherwise.
+- The 60 tools are template and calculation based, not AI-generated, unless a page says otherwise.
 - The YouTube earnings calculator gives an RPM estimate, not a guaranteed income.
 - The image compressor, resizer and JPG-to-PNG converter process files locally in the browser.
 - The PDF tools process files locally in the browser (pdf-lib and PDF.js); nothing is uploaded. The PDF compressor re-saves with compressed streams — typical savings are small (often 0–20%). PDF to Word is text-based and does not rebuild layout. The sign tool adds a visible signature image, not a certified digital signature. OCR is English only and the engine downloads from a public CDN on first use.
+- Blog feed: [feed.xml](https://zainmushtaq9.github.io/creator-toolbox/feed.xml)
 - Full page list: [sitemap.xml](https://zainmushtaq9.github.io/creator-toolbox/sitemap.xml)

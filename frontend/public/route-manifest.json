@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T10:34:04.469Z",
+  "generatedAt": "2026-12-13T12:54:32.977Z",
   "tools": [
     "/tools/youtube-title-generator",
     "/tools/youtube-description-generator",
@@ -54,7 +54,13 @@
     "/tools/sign-pdf",
     "/tools/pdf-to-word",
     "/tools/ocr-pdf",
-    "/tools/html-to-pdf"
+    "/tools/html-to-pdf",
+    "/tools/site-check",
+    "/tools/access-check",
+    "/tools/resume-ats-checker",
+    "/tools/csv-data-cleaner",
+    "/tools/youtube-title-description-analyzer",
+    "/tools/privacy-policy-terms-generator"
   ],
   "categories": [
     "/youtube-tools",
@@ -63,7 +69,8 @@
     "/image-tools",
     "/text-tools",
     "/calculator-tools",
-    "/pdf-tools"
+    "/pdf-tools",
+    "/seo-tools"
   ],
   "collections": [
     "/collections/youtube-starter-kit",
@@ -94,6 +101,7 @@
     "/text-tools",
     "/calculator-tools",
     "/pdf-tools",
+    "/seo-tools",
     "/tools/youtube-title-generator",
     "/tools/youtube-description-generator",
     "/tools/youtube-hashtag-generator",
@@ -148,6 +156,12 @@
     "/tools/pdf-to-word",
     "/tools/ocr-pdf",
     "/tools/html-to-pdf",
+    "/tools/site-check",
+    "/tools/access-check",
+    "/tools/resume-ats-checker",
+    "/tools/csv-data-cleaner",
+    "/tools/youtube-title-description-analyzer",
+    "/tools/privacy-policy-terms-generator",
     "/workflows",
     "/workflows/youtube-creator",
     "/workspaces",

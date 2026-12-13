@@ -7,4 +7,22 @@ Disallow: /api/
 Disallow: /login/
 Disallow: /auth/
 
+# AI search/answer crawlers are explicitly welcome on public pages.
+# The same private paths stay closed for them.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+Allow: /
+Disallow: /seo/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login/
+Disallow: /auth/
+
 Sitemap: https://zainmushtaq9.github.io/creator-toolbox/sitemap.xml

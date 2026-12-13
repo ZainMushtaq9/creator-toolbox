@@ -29,21 +29,21 @@ export default function Home() {
   const submitSearch = (e) => { e.preventDefault(); navigate(query.trim() ? `/tools?q=${encodeURIComponent(query.trim())}` : "/tools"); };
   return (
     <div>
-      <SeoHead title="Free Online Tools" description="Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF and calculator tools." path="/" jsonLd={faqJsonLd(HOME_FAQS)} />
+      <SeoHead title="Free Online Tools" description="Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools." path="/" jsonLd={faqJsonLd(HOME_FAQS)} />
       {/* NOTE: WebSite + Organization JSON-LD now live statically in
           index.html so crawlers see them without JavaScript. */}
       {/* Hero — strategy tagline */}
       <section className="hero">
         <div className="container">
-          <p className="hero-badge">✦ 54 free tools · No sign-up · Privacy-first</p>
+          <p className="hero-badge">✦ 60 free tools · No sign-up · Privacy-first</p>
           <h1>Create. Optimize. Convert. <span className="accent">Grow.</span></h1>
-          <p>CreatorToolbox is a free collection of 54 online tools for YouTube, Instagram, TikTok, images, text, PDFs and calculators — free with no sign-up, running in your browser so nothing is uploaded.</p>
+          <p>CreatorToolbox is a free collection of 60 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.</p>
           <form onSubmit={submitSearch}><SearchBar value={query} onChange={goSearch} /></form>
-          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn" style={{ background: "var(--accent)", color: "#102A43" }}>Browse all 54 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
+          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn" style={{ background: "var(--accent)", color: "#102A43" }}>Browse all 60 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
           <p style={{ fontSize: ".95rem", opacity: .85 }}>No sign-up for the core tools. Most tools run in your browser — nothing is uploaded.</p>
           <div className="hero-stats">
-            <div><b>54</b><span>free tools</span></div>
-            <div><b>7</b><span>categories</span></div>
+            <div><b>60</b><span>free tools</span></div>
+            <div><b>8</b><span>categories</span></div>
             <div><b>0</b><span>sign-up needed</span></div>
             <div><b>100%</b><span>browser-local</span></div>
           </div>
@@ -105,8 +105,8 @@ export default function Home() {
       {/* All tools */}
       <section className="section container">
         <p className="kicker">Directory</p>
-        <h2>All 54 free online tools</h2>
-        <p className="lede">Searchable directory of all 54 free tools.</p>
+        <h2>All 60 free online tools</h2>
+        <p className="lede">Searchable directory of all 60 free tools.</p>
         <div className="grid">{TOOLS.map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         <p style={{ marginTop: 16 }}><Link to="/tools">Open the searchable tool directory →</Link> · <Link to="/collections">Browse tool collections →</Link></p>
       </section>

@@ -46,6 +46,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
+    alternateName: "Creator Toolbox",
     url: SITE_URL,
     description: "Free online tools for content creators, developers, designers, students and digital marketers."
   };
@@ -56,6 +57,37 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    description: "CreatorToolbox — free online tools for creators."
+    description: "CreatorToolbox — free online tools for creators.",
+    sameAs: [
+      "https://github.com/ZainMushtaq9/creator-toolbox",
+      "https://zainmushtaq9.github.io/",
+      "https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2"
+    ],
+    founder: {
+      "@type": "Person",
+      name: "Muhammad Zain Mushtaq",
+      url: "https://zainmushtaq9.github.io/"
+    }
+  };
+}
+export function blogPostingJsonLd(article) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    inLanguage: "en",
+    mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+    author: {
+      "@type": "Person",
+      name: "Muhammad Zain Mushtaq",
+      url: "https://zainmushtaq9.github.io/"
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL
+    }
   };
 }

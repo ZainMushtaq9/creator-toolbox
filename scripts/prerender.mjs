@@ -49,6 +49,7 @@ import {
   pageMeta,
   webAppJsonLd,
   breadcrumbJsonLd,
+  blogPostingJsonLd,
   faqJsonLd,
 } from "../frontend/src/config/seo.js";
 
@@ -61,16 +62,16 @@ const STATIC_PAGES = {
   "/": {
     title: "Free Online Tools",
     description:
-      "Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF and calculator tools.",
+      "Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools.",
     h1: "Create. Optimize. Convert. Grow.",
-    lede: "CreatorToolbox is a free collection of 54 online tools for YouTube, Instagram, TikTok, images, text, PDFs and calculators — free with no sign-up, running in your browser so nothing is uploaded.",
+    lede: "CreatorToolbox is a free collection of 60 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
   },
   "/tools": {
     title: "All Free Tools",
     description:
-      "Browse all 54 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF and calculator tools that run in your browser, free with no sign-up.",
+      "Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
     h1: "All Tools",
-    lede: "Browse all 54 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF and calculator tools that run in your browser, free with no sign-up.",
+    lede: "Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
   },
   "/workflows": {
     title: "Workflows — Connected Tool Sequences",
@@ -282,6 +283,7 @@ function routeMeta(path) {
             [article.title, null],
           ]).filter((c) => c.path),
         ),
+        blogPostingJsonLd(article),
       ],
       links: [
         { href: "/blog", label: "Blog" },
@@ -293,7 +295,7 @@ function routeMeta(path) {
   const page = STATIC_PAGES[path];
   if (!page) throw new Error(`no metadata for route: ${path}`);
   let links;
-  if (path === "/") links = [{ href: "/tools", label: "Browse all 54 free tools" }, { href: "/workflows", label: "See workflows" }];
+  if (path === "/") links = [{ href: "/tools", label: "Browse all 60 free tools" }, { href: "/workflows", label: "See workflows" }];
   else if (path === "/tools") links = [
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
     ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
@@ -301,7 +303,7 @@ function routeMeta(path) {
   else if (path === "/workflows") links = [{ href: "/workflows/youtube-creator", label: "YouTube Creator Workflow" }];
   else if (path === "/collections") links = COLLECTIONS.map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
   else if (path === "/blog") links = ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title }));
-  else links = [{ href: "/tools", label: "Browse all 54 free tools" }];
+  else links = [{ href: "/tools", label: "Browse all 60 free tools" }];
   // Homepage keeps the WebSite + Organization JSON-LD already in the
   // shell; the FAQPage block is added client-side by Home.jsx.
   const jsonLd =
@@ -405,7 +407,7 @@ function main() {
     const headBlock =
       `<!-- prerendered: route ${path} -->\n` +
       `<link rel="canonical" href="${esc(seo.canonical)}" />\n` +
-      `<meta name="robots" content="index,follow" />\n` +
+      `<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />\n` +
       `<meta property="og:type" content="website" />\n` +
       `<meta property="og:title" content="${esc(meta.title)}" />\n` +
       `<meta property="og:description" content="${esc(meta.description)}" />\n` +
