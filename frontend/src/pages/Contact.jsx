@@ -18,7 +18,7 @@ export default function Contact() {
     <div className="container section">
       <SeoHead title="Contact CreatorToolbox" description="Contact the CreatorToolbox publisher with feedback, corrections or tool requests." path="/contact" />
       <h1>Contact</h1>
-      <p>Questions, corrections or a tool request? Send a message — it opens in your own email app. Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (replace with the real address before launch).</p>
+      <p>Questions, corrections or a tool request? Send a message — it opens in your own email app. Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       <form onSubmit={submit} style={{ maxWidth: 560 }}>
         <label htmlFor="c-name">Your name</label>
         <input id="c-name" className="input" value={name} onChange={(e) => setName(e.target.value)} required />

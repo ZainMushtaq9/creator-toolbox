@@ -29,12 +29,14 @@ marked as such.
 | Google AI Studio key (optional, long-context overflow only) | `GEMINI_API_KEY` (Worker secret) | **Not supplied** |
 | AI fallback keys (optional, all fallbacks) | `HF_API_TOKEN`, `ANYROUTER_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY` | **Not supplied** — none required for the default |
 | GA4 measurement ID (optional) | `frontend/src/config/analytics.js` + `enabled: true` | **Not created** — currently `G-XXXXXXXXXX`, OFF |
-| AdSense publisher ID + approval (optional) | `frontend/src/config/ads.js` + `frontend/public/ads.txt` | **Not created** — currently `pub-YOUR-PUBLISHER-ID`, OFF |
-| Contact email | `frontend/src/config/site.js` (`CONTACT_EMAIL`) | **Not chosen** — currently `contact@YOUR-DOMAIN` |
+| AdSense publisher ID + approval (optional) | `frontend/src/config/ads.js` + `frontend/public/ads.txt` | **Not created** — ads OFF; placeholder `ads.txt` removed 14 Dec 2026 (patch 066), file stays absent until approval |
+| Contact email | `frontend/src/config/site.js` (`CONTACT_EMAIL`) | **Set 14 Dec 2026** (patch 066) — zainmushtaq5439@gmail.com |
 
-**Never deploy the placeholder `ads.txt`.** Replace it with the exact
-line from the owner's AdSense account (Sites → your site → ads.txt)
-before any deployment that serves it. AdSense approval is not guaranteed.
+**No `ads.txt` until AdSense approval.** The placeholder file was
+deleted on 14 Dec 2026 (patch 066) so the live site never serves an
+invalid publisher ID. After approval, create `frontend/public/ads.txt`
+with the exact line from the owner's AdSense account
+(Sites → your site → ads.txt). AdSense approval is not guaranteed.
 
 ## 1. Pre-deploy checks (local — all currently passing)
 

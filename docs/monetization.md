@@ -5,8 +5,9 @@
 1. **Google AdSense — first.** Free tools + organic traffic + display ads.
    Status in Stage 1: placeholders only. `frontend/src/config/ads.js` has
    `enabled: false` and a placeholder publisher ID (`pub-YOUR-PUBLISHER-ID`).
-   `public/ads.txt` contains the same placeholder and must be replaced with
-   the exact line from your own AdSense account before deployment.
+   There is no `public/ads.txt` until approval — the placeholder file was
+   deleted on 14 Dec 2026 (patch 066); after approval, create it with
+   the exact line from your own AdSense account.
    No ad script is loaded while disabled. Ad slots render as labelled
    placeholders BELOW the main tool interaction, never above it and never
    styled like tool buttons.
