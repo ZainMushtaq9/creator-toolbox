@@ -4,9 +4,9 @@
 export const CATEGORIES = [
   { slug: "youtube-tools", path: "/youtube-tools", name: "YouTube Tools", icon: "Youtube", description: "Titles, descriptions, hashtags, tags, thumbnails and earnings estimates for YouTube creators." },
   { slug: "instagram-tools", path: "/instagram-tools", name: "Instagram Tools", icon: "Instagram", description: "Captions, hashtags, bios and calculators for Instagram posts and profiles." },
-  { slug: "tiktok-tools", path: "/tiktok-tools", name: "TikTok Tools", icon: "Music2", description: "Hooks, captions and hashtags for TikTok videos." },
+  { slug: "tiktok-tools", path: "/tiktok-tools", name: "TikTok Tools", icon: "Music2", description: "Free TikTok tools in your browser: hook ideas, captions and hashtags for your videos — copy-ready, no sign-up, nothing uploaded." },
   { slug: "image-tools", path: "/image-tools", name: "Image Tools", icon: "Image", description: "Compress, resize and convert images right in your browser — no upload needed." },
-  { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Count words and characters, and convert text case in seconds." },
+  { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Free text tools in your browser: count words and characters, convert text case, clean CSV data and check a CV. No sign-up, nothing uploaded." },
   { slug: "calculator-tools", path: "/calculator-tools", name: "Calculator Tools", icon: "Calculator", description: "Free everyday calculators — percentages, age, BMI, loan EMI and unit conversion — that run in your browser with the formula shown." },
   { slug: "pdf-tools", path: "/pdf-tools", name: "PDF Tools", icon: "FileText", description: "Merge, split, compress, rotate, watermark, sign and convert PDF files in your browser — free, no sign-up, and nothing is ever uploaded to a server." },
   { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO checks for your website — audit a page, find what is missing and fix what matters, right in your browser." }
@@ -1039,7 +1039,7 @@ export const TOOLS = [
   {
     slug: "site-check", name: "Website Audit Tool (SiteCheck)", category: "seo-tools",
     title: "Free Website Audit Tool Online — Check Your Page SEO",
-    description: "Audit a page's on-page SEO in your browser: paste the page HTML, get a score out of 70 across 10 checks, and a plain-English fix for each issue. Free, no sign-up, nothing uploaded.",
+    description: "Audit a page's on-page SEO in your browser: paste the HTML, get a score out of 70 across 10 checks, with a plain fix for each issue. Free, no sign-up.",
     keywords: "website audit tool, free website audit, seo audit tool, free seo audit, website seo checker, site audit tool, on-page seo checker",
     howTo: ["Open the page you want to check and choose View Source in your browser.", "Select all, copy, and paste the HTML into the box on this page.", "Click Audit this HTML.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-audit the updated HTML."],
     formats: "Paste HTML input (up to about 2 MB). Output: a score out of 70 for the 10 checks that can run in a browser, plus a results table with a fix for each issue. The 3 live checks (HTTPS, page status, load time — 30 points) are not measured in the browser and are listed separately, never guessed.",
@@ -1059,7 +1059,7 @@ export const TOOLS = [
   {
     slug: "access-check", name: "Website Accessibility Checker (AccessCheck)", category: "seo-tools",
     title: "Free Website Accessibility Checker Online — Check WCAG Basics",
-    description: "Check a page's accessibility in your browser: paste the page HTML, get a score out of 100 across 14 checks — alt text, form labels, button names, link text, heading order, colour contrast, zoom, landmarks and more — with a plain-English fix for each issue. Free, no sign-up, nothing uploaded.",
+    description: "Check a page's accessibility in your browser: paste the HTML, get a score out of 100 across 14 checks, with a plain fix for each issue. Free, no sign-up.",
     keywords: "website accessibility checker, free accessibility checker, wcag checker, accessibility audit tool, alt text checker, colour contrast checker, website accessibility audit",
     howTo: ["Open the page you want to check and choose View Source in your browser.", "Select all, copy, and paste the HTML into the box on this page.", "Click Audit this HTML.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-audit the updated HTML."],
     formats: "Paste HTML input (up to about 2 MB). Output: a score out of 100 for 14 accessibility checks, plus a results table with a fix for each issue. All 14 checks run on pasted HTML, so the browser score is the full 100 points. HTTPS, page status and load time are not part of this tool and are never shown.",
@@ -1079,7 +1079,7 @@ export const TOOLS = [
   {
     slug: "resume-ats-checker", name: "Resume ATS Checker", category: "text-tools",
     title: "Free Resume ATS Checker Online — Check Your CV",
-    description: "Check your CV against a job description in your browser: paste your CV text and the job post, get a score out of 100 across 8 checks — contact details, sections, keyword match, action verbs, measurable results, length, dates and formatting — with a plain fix for each issue. Free, no sign-up, nothing uploaded.",
+    description: "Check your CV against a job description in your browser: paste both texts, get a score out of 100 across 8 checks, with a plain fix for each. Free, no sign-up.",
     keywords: "resume ats checker, free ats checker, cv checker, ats resume checker, resume score checker, cv keyword checker",
     howTo: ["Copy the text from your CV document and paste it into the first box.", "Paste the full job description into the second box.", "Click Check my CV.", "Read the score and the table: each check shows what is wrong and how to fix it.", "Fix the failed checks first, then re-check with the same job description."],
     formats: "Paste text input: CV text and a job description. Output: a score out of 100 for 8 checks, plus a results table with a fix for each issue. Text only — the tool cannot parse a PDF or Word file, and it cannot see tables, graphics or layout in the file.",
@@ -1099,7 +1099,7 @@ export const TOOLS = [
   {
     slug: "csv-data-cleaner", name: "CSV Data Cleaner and Analyzer", category: "text-tools",
     title: "Free CSV Data Cleaner Online — Remove Duplicates and Empty Rows",
-    description: "Clean a messy CSV in your browser: paste CSV text or open a file, remove empty rows, duplicate rows and empty columns, trim spaces, and see column-by-column counts of blanks, unique values and number stats. Free, no sign-up, nothing uploaded.",
+    description: "Clean a messy CSV in your browser: remove empty and duplicate rows and empty columns, trim spaces, and see column stats. Free, no sign-up, nothing uploaded.",
     keywords: "csv cleaner, free csv cleaner, clean csv online, remove duplicate rows csv, csv analyzer, csv data cleaner",
     howTo: ["Paste your CSV text, or click Open a CSV file and choose the file.", "Click Clean this CSV.", "Read the report: how many empty rows, duplicate rows and empty columns were removed, and how many cells were trimmed.", "Check the column table and the cleaned CSV, then copy or download it."],
     formats: "Input: pasted CSV text or a CSV file opened in the browser. Output: a cleaned CSV to copy or download, a plain-English report, and column stats (blank, unique, and min/max/average for number columns). No row limit is set by the tool, but a very large file may be slow in the browser.",
@@ -1118,7 +1118,7 @@ export const TOOLS = [
   {
     slug: "youtube-title-description-analyzer", name: "YouTube Title and Description Analyzer", category: "youtube-tools",
     title: "Free YouTube Title and Description Analyzer Online",
-    description: "Analyse a YouTube title and description in your browser: paste both, add your main keyword and tags, and get a score out of 100 across 8 checks — length, clarity, keyword use, structure and tags — with a plain fix for each issue. Free, no sign-up, no channel connection.",
+    description: "Analyse a YouTube title and description in your browser: add your keyword and tags, get a score out of 100 across 8 checks, with a plain fix for each issue.",
     keywords: "youtube title analyzer, youtube description analyzer, youtube title checker, video title analyzer, youtube seo checker, youtube title score",
     howTo: ["Paste your video title.", "Type your main keyword — the phrase a viewer would search for.", "Paste your video description and your tags (comma-separated).", "Click Analyse title and description.", "Read the score and the table: each check shows what is wrong and how to fix it."],
     formats: "Paste text input: title, description, main keyword and tags. Output: a score out of 100 for 8 checks, plus a results table with a fix for each issue. Text only — the tool does not connect to your channel and does not read your video.",
@@ -1137,7 +1137,7 @@ export const TOOLS = [
   {
     slug: "privacy-policy-terms-generator", name: "Privacy Policy and Terms Generator", category: "text-tools",
     title: "Free Privacy Policy and Terms Generator Online",
-    description: "Generate a privacy policy, terms of use, cookie policy and disclaimer for your site in your browser: fill in your site name, contact and what data you collect, and copy four plain-English template documents. Free, no sign-up, nothing uploaded. Templates, not legal advice.",
+    description: "Generate a privacy policy, terms, cookie policy and disclaimer for your site in your browser from your own details. Free templates, not legal advice.",
     keywords: "privacy policy generator, free privacy policy generator, terms of use generator, cookie policy generator, website legal pages generator, disclaimer generator",
     howTo: ["Enter your site name and a contact email address.", "Fill in the optional details: site URL, owner, country, effective date, third-party services.", "Tick the data your site collects and choose which cookies it uses.", "Click Generate the 4 documents.", "Read each document, fix anything that does not fit your site, then copy or download it."],
     formats: "Form input: site name, contact email, and optional details. Output: four plain-text documents (Privacy Policy, Terms of Use, Cookie Policy, Disclaimer) to copy or download, together or one at a time.",

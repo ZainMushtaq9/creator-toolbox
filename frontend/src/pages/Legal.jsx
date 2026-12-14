@@ -28,7 +28,7 @@ const PAGES = {
   },
   disclaimer: {
     title: "Disclaimer", path: "/disclaimer",
-    intro: "CreatorToolbox tools are helpers, not professional advice.",
+    intro: "CreatorToolbox tools are helpers, not professional advice. Calculators give estimates and template generators give suggestions — check output before you rely on it.",
     sections: [
       ["Calculators are estimates", "The calculators on this site (YouTube earnings, Instagram engagement, percentage, age, BMI, loan/EMI and unit conversion) use the formulas shown on their pages. Real earnings, engagement, loan payments and health measures depend on factors no calculator can know."],
       ["Template generators are not AI", "Title, caption, bio, hook and hashtag generators use hand-written templates. They do not understand your content and may produce generic or unsuitable suggestions — review before using."],
@@ -40,7 +40,7 @@ const PAGES = {
   },
   cookie: {
     title: "Cookie Policy", path: "/cookie-policy",
-    intro: "This site uses as few cookies as possible.",
+    intro: "This site uses as few cookies as possible. Tools work without cookies; analytics and advertising cookies are off unless enabled and explained here.",
     sections: [
       ["Essential / local storage", "Your browser's local storage may hold workspace projects and SEO experiment notes you save yourself. This data stays on your device and is not sent to us."],
       ["Analytics cookies", "Google Analytics 4 (when enabled) uses cookies to count visits and understand which tools are popular. It is disabled by default in Stage 1."],

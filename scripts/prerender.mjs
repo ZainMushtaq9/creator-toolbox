@@ -140,15 +140,15 @@ const STATIC_PAGES = {
   },
   "/disclaimer": {
     title: "Disclaimer",
-    description: "CreatorToolbox tools are helpers, not professional advice.",
+    description: "CreatorToolbox tools are helpers, not professional advice. Calculators give estimates and template generators give suggestions — check output before you rely on it.",
     h1: "Disclaimer",
-    lede: "CreatorToolbox tools are helpers, not professional advice.",
+    lede: "CreatorToolbox tools are helpers, not professional advice. Calculators give estimates and template generators give suggestions — check output before you rely on it.",
   },
   "/cookie-policy": {
     title: "Cookie Policy",
-    description: "This site uses as few cookies as possible.",
+    description: "This site uses as few cookies as possible. Tools work without cookies; analytics and advertising cookies are off unless enabled and explained here.",
     h1: "Cookie Policy",
-    lede: "This site uses as few cookies as possible.",
+    lede: "This site uses as few cookies as possible. Tools work without cookies; analytics and advertising cookies are off unless enabled and explained here.",
   },
 };
 
@@ -187,6 +187,16 @@ const NAV_LINKS = [
   { href: "/terms", label: "Terms of Use" },
   { href: "/disclaimer", label: "Disclaimer" },
   { href: "/cookie-policy", label: "Cookie Policy" },
+];
+
+// Mirror of HOME_FAQS in frontend/src/pages/Home.jsx (visible homepage
+// FAQ section) for the prerendered FAQPage block. Keep in sync.
+const HOME_FAQS = [
+  { q: "Are the tools really free?", a: "Yes — the core tools are free with no subscription required. Some have transparent limits (for example a 20 MB file limit), shown on each tool page." },
+  { q: "Do I need an account?", a: "No. There is no signup for the core tools. Workspaces save to your browser's local storage on your own device." },
+  { q: "Are my files uploaded?", a: "No, for the image, text and PDF tools. They run locally in your browser. AI features in later stages will say clearly what is sent and where." },
+  { q: "Do the generators use AI?", a: "Not in Stage 1. Title, caption, bio, hook and hashtag generators use hand-written templates, and each tool page says so. AI features will be labelled AI when they arrive." },
+  { q: "What is SEO Intelligence?", a: "It is the later advanced product — keyword research, audits, competitor analysis and Search Console, for the site owner. It is not part of the Stage 1 launch." }
 ];
 
 // Returns { title, description, h1, lede, jsonLd, links } for a route,
@@ -317,7 +327,12 @@ function routeMeta(path) {
   const page = STATIC_PAGES[path];
   if (!page) throw new Error(`no metadata for route: ${path}`);
   let links;
-  if (path === "/") links = [{ href: "/tools", label: "Browse all 60 free tools" }, { href: "/workflows", label: "See workflows" }];
+  if (path === "/") links = [
+    { href: "/tools", label: "Browse all 60 free tools" },
+    { href: "/workflows", label: "See workflows" },
+    ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
+    ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+  ];
   else if (path === "/tools") links = [
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
     ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
@@ -327,10 +342,12 @@ function routeMeta(path) {
   else if (path === "/blog") links = ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title }));
   else links = [{ href: "/tools", label: "Browse all 60 free tools" }];
   // Homepage keeps the WebSite + Organization JSON-LD already in the
-  // shell; the FAQPage block is added client-side by Home.jsx.
+  // shell. FAQPage is prerendered too (patch 067 audit: it was
+  // client-only, so no-JS crawlers/AI answers never saw it) using the
+  // same HOME_FAQS copy as Home.jsx — keep the two in sync.
   const jsonLd =
     path === "/"
-      ? []
+      ? [faqJsonLd(HOME_FAQS)]
       : [
           breadcrumbJsonLd(
             crumbsFor([[page.h1, null]]).filter((c) => c.path),
@@ -467,6 +484,7 @@ function main() {
       `<meta property="og:description" content="${esc(meta.description)}" />\n` +
       `<meta property="og:url" content="${esc(seo.canonical)}" />\n` +
       `<meta property="og:site_name" content="${esc(SITE_NAME)}" />\n` +
+      `<meta property="og:locale" content="en_US" />\n` +
       `<meta property="og:image" content="${esc(OG_IMAGE)}" />\n` +
       `<meta property="og:image:width" content="1200" />\n` +
       `<meta property="og:image:height" content="630" />\n` +

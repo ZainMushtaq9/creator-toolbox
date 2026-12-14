@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME } from "./site.js";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "./site.js";
 export function pageMeta({ title, description, path, type = "website" }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -100,7 +100,16 @@ export function websiteJsonLd() {
     alternateName: "Creator Toolbox",
     url: SITE_URL,
     description: "Free online tools for content creators, developers, designers, students and digital marketers.",
-    publisher: { "@id": ORGANIZATION_ID }
+    publisher: { "@id": ORGANIZATION_ID },
+    // Real site search: /tools reads the q parameter (AllTools.jsx).
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/tools?q={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    }
   };
 }
 export function organizationJsonLd() {
@@ -111,6 +120,14 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: "CreatorToolbox — free online tools for creators.",
+    logo: `${SITE_URL}/favicon-192.png`,
+    // Same address shown on the contact page (patch 066).
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: CONTACT_EMAIL,
+      contactType: "customer support",
+      url: `${SITE_URL}/contact`
+    },
     sameAs: [
       "https://github.com/ZainMushtaq9/creator-toolbox",
       "https://zainmushtaq9.github.io/",
@@ -138,7 +155,8 @@ export function blogPostingJsonLd(article) {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
-      url: SITE_URL
+      url: SITE_URL,
+      logo: `${SITE_URL}/favicon-192.png`
     }
   };
 }

@@ -24,6 +24,7 @@ export default function SeoHead({ title, description, path, jsonLd, article }) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={meta.canonical} />
       <meta property="og:site_name" content="CreatorToolbox" />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:image" content={OG_IMAGE} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />

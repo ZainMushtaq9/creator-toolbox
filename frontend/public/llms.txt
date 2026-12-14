@@ -1,6 +1,6 @@
 # CreatorToolbox
 
-> Free online tools and AI-powered productivity for everyone. Create. Optimize. Convert. Grow.
+> Free online tools for everyone. Create. Optimize. Convert. Grow.
 > A free, all-in-one tools platform for content creators and website owners. All 60 tools run in the browser — no sign-up, no upload for most tools.
 
 ## What it is
@@ -9,7 +9,6 @@
 - Workflows: step-by-step YouTube creator workflow combining the YouTube tools.
 - Collections and Workspaces: save and organise tools locally in the browser.
 - Blog: practical guides for creators on titles, thumbnails, hashtags and growth.
-- SEO Intelligence (owner-only, at /seo): keyword research, page audit, competitor analysis, keyword gap, AEO and GSO analysis, AI recommendations, reports. Not public.
 
 ## Key pages
 
