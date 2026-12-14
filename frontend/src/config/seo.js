@@ -57,20 +57,57 @@ export function faqJsonLd(faqs) {
     }))
   };
 }
+// Stable entity identifiers (patch 065, same trick as the portfolio
+// site): one @id per entity, identical in index.html static JSON-LD
+// and here, so search/AI systems resolve one Organization, one
+// WebSite and one founder Person instead of separate inline copies.
+// The founder @id is the portfolio site's Person @id on purpose —
+// it is the same person, so both sites point at one entity.
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const FOUNDER_ID = "https://zainmushtaq9.github.io/#person";
+export function founderJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: "Muhammad Zain Mushtaq",
+    url: "https://zainmushtaq9.github.io/",
+    sameAs: [
+      "https://zainmushtaq9.github.io/",
+      "https://github.com/ZainMushtaq9",
+      "https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2"
+    ],
+    // Matches the visible footer "Built by" line (Footer.jsx).
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: "BS in Information Technology",
+        recognizedBy: {
+          "@type": "CollegeOrUniversity",
+          name: "Bahauddin Zakariya University"
+        }
+      }
+    ]
+  };
+}
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
     alternateName: "Creator Toolbox",
     url: SITE_URL,
-    description: "Free online tools for content creators, developers, designers, students and digital marketers."
+    description: "Free online tools for content creators, developers, designers, students and digital marketers.",
+    publisher: { "@id": ORGANIZATION_ID }
   };
 }
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: "CreatorToolbox — free online tools for creators.",
@@ -79,11 +116,7 @@ export function organizationJsonLd() {
       "https://zainmushtaq9.github.io/",
       "https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2"
     ],
-    founder: {
-      "@type": "Person",
-      name: "Muhammad Zain Mushtaq",
-      url: "https://zainmushtaq9.github.io/"
-    }
+    founder: founderJsonLd()
   };
 }
 export function blogPostingJsonLd(article) {
@@ -97,11 +130,13 @@ export function blogPostingJsonLd(article) {
     mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
     author: {
       "@type": "Person",
+      "@id": FOUNDER_ID,
       name: "Muhammad Zain Mushtaq",
       url: "https://zainmushtaq9.github.io/"
     },
     publisher: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       url: SITE_URL
     }

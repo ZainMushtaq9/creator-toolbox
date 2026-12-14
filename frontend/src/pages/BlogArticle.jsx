@@ -12,7 +12,7 @@ export default function BlogArticle() {
   const tool = getTool(article.tool);
   return (
     <div className="container section">
-      <SeoHead title={article.title} description={article.description} path={`/blog/${article.slug}`} jsonLd={blogPostingJsonLd(article)} />
+      <SeoHead title={article.title} description={article.description} path={`/blog/${article.slug}`} jsonLd={blogPostingJsonLd(article)} article={{ publishedTime: article.date, author: "https://zainmushtaq9.github.io/", section: "Blog" }} />
       <Breadcrumb items={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: article.title, path: null }]} />
       <article style={{ maxWidth: 760 }}>
         <h1>{article.title}</h1>

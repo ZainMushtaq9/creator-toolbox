@@ -291,6 +291,13 @@ function routeMeta(path) {
       description: article.description,
       h1: article.title,
       lede: article.description,
+      // ogp.me article metadata from the article's own data (patch
+      // 065). No modified date exists in blog.js, so none is claimed.
+      article: {
+        publishedTime: article.date,
+        author: "https://zainmushtaq9.github.io/",
+        section: "Blog",
+      },
       jsonLd: [
         breadcrumbJsonLd(
           crumbsFor([
@@ -420,6 +427,7 @@ function main() {
     html = html.replace(/<link rel="canonical"[^>]*>\n?/g, "");
     html = html.replace(/<meta name="robots"[^>]*>\n?/g, "");
     html = html.replace(/<meta property="og:[^>]*>\n?/g, "");
+    html = html.replace(/<meta property="article:[^>]*>\n?/g, "");
     html = html.replace(/<meta name="twitter:[^>]*>\n?/g, "");
     html = html.replace(
       /<script type="application\/ld\+json" data-prerender="1">[\s\S]*?<\/script>\n?/g,
@@ -444,11 +452,17 @@ function main() {
       meta.jsonLd && meta.jsonLd.length
         ? `<script type="application/ld+json" data-prerender="1">${JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c")}</script>\n`
         : "";
+    const articleBlock = meta.article
+      ? `<meta property="article:published_time" content="${esc(meta.article.publishedTime)}" />\n` +
+        `<meta property="article:author" content="${esc(meta.article.author)}" />\n` +
+        `<meta property="article:section" content="${esc(meta.article.section)}" />\n`
+      : "";
     const headBlock =
       `<!-- prerendered: route ${path} -->\n` +
       `<link rel="canonical" href="${esc(seo.canonical)}" />\n` +
       `<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />\n` +
-      `<meta property="og:type" content="website" />\n` +
+      `<meta property="og:type" content="${meta.article ? "article" : "website"}" />\n` +
+      articleBlock +
       `<meta property="og:title" content="${esc(meta.title)}" />\n` +
       `<meta property="og:description" content="${esc(meta.description)}" />\n` +
       `<meta property="og:url" content="${esc(seo.canonical)}" />\n` +

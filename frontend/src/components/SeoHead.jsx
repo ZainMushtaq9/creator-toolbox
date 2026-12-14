@@ -4,7 +4,10 @@ import { OG_IMAGE, OG_IMAGE_ALT } from "../config/site.js";
 
 // Unique title / description / canonical / OG per page, plus optional JSON-LD.
 // No fake reviews, ratings or prices are ever added to structured data.
-export default function SeoHead({ title, description, path, jsonLd }) {
+// `article` (blog posts only) switches og:type to "article" and adds the
+// ogp.me article:* properties from the article's own data — dates are
+// never invented, so a missing field is simply omitted.
+export default function SeoHead({ title, description, path, jsonLd, article }) {
   const meta = pageMeta({ title, description, path });
   return (
     <Helmet>
@@ -12,7 +15,11 @@ export default function SeoHead({ title, description, path, jsonLd }) {
       <meta name="description" content={meta.description} />
       <link rel="canonical" href={meta.canonical} />
       <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={article ? "article" : "website"} />
+      {article?.publishedTime ? <meta property="article:published_time" content={article.publishedTime} /> : null}
+      {article?.modifiedTime ? <meta property="article:modified_time" content={article.modifiedTime} /> : null}
+      {article?.author ? <meta property="article:author" content={article.author} /> : null}
+      {article?.section ? <meta property="article:section" content={article.section} /> : null}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={meta.canonical} />
