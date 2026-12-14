@@ -4,6 +4,7 @@ import SeoHead from "../components/SeoHead.jsx";
 import ToolCard from "../components/ToolCard.jsx";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import { getCategory, toolsByCategory } from "../config/tools.js";
+import { itemListJsonLd } from "../config/seo.js";
 import { trackEvent } from "../services/analytics.js";
 
 export default function Category({ slug }) {
@@ -16,7 +17,7 @@ export default function Category({ slug }) {
   const tools = toolsByCategory(slug);
   return (
     <div className="container section">
-      <SeoHead title={cat.name} description={cat.description} path={cat.path} />
+      <SeoHead title={cat.name} description={cat.description} path={cat.path} jsonLd={itemListJsonLd(cat.name, tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })))} />
       <Breadcrumb items={[{ name: "Home", path: "/" }, { name: "All Tools", path: "/tools" }, { name: cat.name, path: null }]} />
       <h1>{cat.name}</h1>
       <p className="lede">{cat.description}</p>

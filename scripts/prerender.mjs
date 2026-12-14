@@ -49,6 +49,7 @@ import {
   pageMeta,
   webAppJsonLd,
   breadcrumbJsonLd,
+  itemListJsonLd,
   blogPostingJsonLd,
   faqJsonLd,
 } from "../frontend/src/config/seo.js";
@@ -236,6 +237,13 @@ function routeMeta(path) {
             [cat.name, null],
           ]).filter((c) => c.path),
         ),
+        itemListJsonLd(
+          cat.name,
+          toolsByCategory(cat.slug).map((t) => ({
+            name: t.name,
+            path: `/tools/${t.slug}`,
+          })),
+        ),
       ],
       links: toolsByCategory(cat.slug).map((t) => ({
         href: `/tools/${t.slug}`,
@@ -258,6 +266,13 @@ function routeMeta(path) {
             ["Collections", "/collections"],
             [col.name, null],
           ]).filter((c) => c.path),
+        ),
+        itemListJsonLd(
+          col.name,
+          (col.tools || [])
+            .map(getTool)
+            .filter(Boolean)
+            .map((t) => ({ name: t.name, path: `/tools/${t.slug}` })),
         ),
       ],
       links: (col.tools || [])
@@ -314,6 +329,30 @@ function routeMeta(path) {
             crumbsFor([[page.h1, null]]).filter((c) => c.path),
           ),
         ];
+  if (path === "/tools")
+    jsonLd.push(
+      itemListJsonLd(
+        "All Free Tools",
+        TOOLS.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })),
+      ),
+    );
+  else if (path === "/collections")
+    jsonLd.push(
+      itemListJsonLd(
+        "Tool Collections",
+        COLLECTIONS.map((c) => ({
+          name: c.name,
+          path: `/collections/${c.slug}`,
+        })),
+      ),
+    );
+  else if (path === "/blog")
+    jsonLd.push(
+      itemListJsonLd(
+        "CreatorToolbox Blog",
+        ARTICLES.map((a) => ({ name: a.title, path: `/blog/${a.slug}` })),
+      ),
+    );
   return { ...page, jsonLd, links };
 }
 

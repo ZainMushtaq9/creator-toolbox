@@ -30,6 +30,22 @@ export function breadcrumbJsonLd(items) {
     }))
   };
 }
+// ItemList for listing pages (all tools, categories, collections, blog
+// index) so search engines and AI crawlers can read the page as an
+// ordered list of the real tools/articles it links to (schema.org
+// ItemList; Google carousel docs use the same position + url shape).
+export function itemListJsonLd(name, items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem", position: i + 1,
+      name: it.name, url: `${SITE_URL}${it.path}`
+    }))
+  };
+}
 export function faqJsonLd(faqs) {
   return {
     "@context": "https://schema.org",

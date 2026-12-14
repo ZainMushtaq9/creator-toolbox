@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import SeoHead from "../components/SeoHead.jsx";
+import { itemListJsonLd } from "../config/seo.js";
 import SearchBar from "../components/SearchBar.jsx";
 import ToolCard from "../components/ToolCard.jsx";
 import { TOOLS, CATEGORIES } from "../config/tools.js";
@@ -28,7 +29,7 @@ export default function AllTools() {
   }, [query, filteredCount]);
   return (
     <div className="container section">
-      <SeoHead title="All Free Tools" description="Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up." path="/tools" />
+      <SeoHead title="All Free Tools" description="Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up." path="/tools" jsonLd={itemListJsonLd("All Free Tools", TOOLS.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })))} />
       <h1>All Tools</h1>
       <p className="lede">60 free tools. Most run entirely in your browser — no upload, no sign-up.</p>
       <SearchBar value={query} onChange={setQuery} />

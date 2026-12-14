@@ -4,6 +4,7 @@ import Breadcrumb from "../components/Breadcrumb.jsx";
 import ToolCard from "../components/ToolCard.jsx";
 import { getCollection } from "../config/collections.js";
 import { getTool } from "../config/tools.js";
+import { itemListJsonLd } from "../config/seo.js";
 
 export default function CollectionPage() {
   const { slug } = useParams();
@@ -12,7 +13,7 @@ export default function CollectionPage() {
   const tools = col.tools.map(getTool).filter(Boolean);
   return (
     <div className="container section">
-      <SeoHead title={col.name} description={col.description} path={`/collections/${col.slug}`} />
+      <SeoHead title={col.name} description={col.description} path={`/collections/${col.slug}`} jsonLd={itemListJsonLd(col.name, tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })))} />
       <Breadcrumb items={[{ name: "Home", path: "/" }, { name: "Collections", path: "/collections" }, { name: col.name, path: null }]} />
       <h1>{col.name}</h1>
       <p className="lede">{col.description}</p>
