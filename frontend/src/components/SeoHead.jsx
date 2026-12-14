@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { pageMeta } from "../config/seo.js";
+import { OG_IMAGE, OG_IMAGE_ALT } from "../config/site.js";
 
 // Unique title / description / canonical / OG per page, plus optional JSON-LD.
 // No fake reviews, ratings or prices are ever added to structured data.
@@ -16,6 +17,15 @@ export default function SeoHead({ title, description, path, jsonLd }) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={meta.canonical} />
       <meta property="og:site_name" content="CreatorToolbox" />
+      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
       {jsonLd ? <script type="application/ld+json">{JSON.stringify(jsonLd)}</script> : null}
     </Helmet>
   );

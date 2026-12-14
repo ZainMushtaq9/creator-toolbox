@@ -34,7 +34,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { SITE_URL, SITE_NAME } from "../frontend/src/config/site.js";
+import { SITE_URL, SITE_NAME, OG_IMAGE, OG_IMAGE_ALT } from "../frontend/src/config/site.js";
 import {
   TOOLS,
   CATEGORIES,
@@ -381,6 +381,7 @@ function main() {
     html = html.replace(/<link rel="canonical"[^>]*>\n?/g, "");
     html = html.replace(/<meta name="robots"[^>]*>\n?/g, "");
     html = html.replace(/<meta property="og:[^>]*>\n?/g, "");
+    html = html.replace(/<meta name="twitter:[^>]*>\n?/g, "");
     html = html.replace(
       /<script type="application\/ld\+json" data-prerender="1">[\s\S]*?<\/script>\n?/g,
       "",
@@ -413,6 +414,15 @@ function main() {
       `<meta property="og:description" content="${esc(meta.description)}" />\n` +
       `<meta property="og:url" content="${esc(seo.canonical)}" />\n` +
       `<meta property="og:site_name" content="${esc(SITE_NAME)}" />\n` +
+      `<meta property="og:image" content="${esc(OG_IMAGE)}" />\n` +
+      `<meta property="og:image:width" content="1200" />\n` +
+      `<meta property="og:image:height" content="630" />\n` +
+      `<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />\n` +
+      `<meta name="twitter:card" content="summary_large_image" />\n` +
+      `<meta name="twitter:title" content="${esc(meta.title)}" />\n` +
+      `<meta name="twitter:description" content="${esc(meta.description)}" />\n` +
+      `<meta name="twitter:image" content="${esc(OG_IMAGE)}" />\n` +
+      `<meta name="twitter:image:alt" content="${esc(OG_IMAGE_ALT)}" />\n` +
       jsonLdBlock;
     if (!/<\/head>/.test(html)) {
       console.error(`template has no </head> (route ${path})`);
