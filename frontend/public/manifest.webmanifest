@@ -1,0 +1,23 @@
+{
+  "name": "CreatorToolbox — Free Online Tools",
+  "short_name": "CreatorToolbox",
+  "description": "Free online tools for everyone — no sign-up. YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser.",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#102A43",
+  "background_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "All Tools", "short_name": "All Tools", "url": "tools", "icons": [{ "src": "favicon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Site Check", "short_name": "Site Check", "url": "tools/site-check", "icons": [{ "src": "favicon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
