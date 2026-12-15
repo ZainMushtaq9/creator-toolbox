@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>CreatorToolbox</ShortName>
+  <LongName>CreatorToolbox — Free Online Tools</LongName>
+  <Description>Search the free online tools on CreatorToolbox: YouTube, Instagram and TikTok tools, image and PDF tools, text tools and calculators. No sign-up.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Language>en</Language>
+  <Image width="192" height="192" type="image/png">https://zainmushtaq9.github.io/creator-toolbox/favicon-192.png</Image>
+  <Url type="text/html" template="https://zainmushtaq9.github.io/creator-toolbox/tools?q={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://zainmushtaq9.github.io/creator-toolbox/opensearch.xml"/>
+</OpenSearchDescription>
