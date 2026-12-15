@@ -4,6 +4,7 @@ import Breadcrumb from "./Breadcrumb.jsx";
 import SeoHead from "./SeoHead.jsx";
 import AdSlot from "./AdSlot.jsx";
 import { getCategory, relatedTools } from "../config/tools.js";
+import { ARTICLES } from "../config/blog.js";
 import { webAppJsonLd, breadcrumbJsonLd, faqJsonLd } from "../config/seo.js";
 import { trackEvent } from "../services/analytics.js";
 
@@ -18,6 +19,8 @@ const START_BUTTON = /generate|calculate|convert|compress|resize|count|check|mer
 export default function ToolPageLayout({ tool, children }) {
   const cat = getCategory(tool.category);
   const related = relatedTools(tool);
+  // The blog guide written for this tool, if one exists (blog.js `tool`).
+  const guide = ARTICLES.find((a) => a.tool === tool.slug);
   const boxRef = useRef(null);
   const startedRef = useRef(false);
   const completedRef = useRef(false);
@@ -98,6 +101,12 @@ export default function ToolPageLayout({ tool, children }) {
             <details key={i}><summary>{f.q}</summary><p>{f.a}</p></details>
           ))}
         </section>
+        {guide && (
+          <section aria-labelledby="related-guide">
+            <h2 id="related-guide">Related guide</h2>
+            <p><Link to={`/blog/${guide.slug}`}>{guide.title}</Link> — {guide.description}</p>
+          </section>
+        )}
         <section aria-labelledby="related">
           <h2 id="related">Related tools</h2>
           <div className="grid">

@@ -199,9 +199,20 @@ const HOME_FAQS = [
   { q: "What is SEO Intelligence?", a: "It is the later advanced product — keyword research, audits, competitor analysis and Search Console, for the site owner. It is not part of the Stage 1 launch." }
 ];
 
-// Returns { title, description, h1, lede, jsonLd, links } for a route,
-// mirroring what the React page renders (SeoHead + H1 + lede).
-function routeMeta(path) {
+// Visible-content mirror (patch 069): the same text the React page
+// shows, so no-JS crawlers and AI answers read the real page content,
+// not just H1 + lede. No <div> in here — main() replaces #root with a
+// non-greedy match that must stay exact on idempotent re-runs.
+function faqHtml(faqs) {
+  return faqs
+    .map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
+    .join("");
+}
+
+// Returns { title, description, h1, lede, body, jsonLd, links } for a
+// route, mirroring what the React page renders (SeoHead + H1 + lede +
+// visible body sections). `base` prefixes links inside body.
+function routeMeta(path, base) {
   // Tool pages: /tools/<slug>
   if (path.startsWith("/tools/")) {
     const tool = getTool(path.slice("/tools/".length));
@@ -212,11 +223,43 @@ function routeMeta(path) {
       [cat.name, cat.path],
       [tool.name, null],
     ]);
+    // Mirror of ToolPageLayout.jsx visible sections, same data source
+    // (tools.js): how-to, formats, examples, tool facts, FAQs, the
+    // related guide (blog.js article whose `tool` is this slug) and
+    // related tools.
+    const guide = ARTICLES.find((a) => a.tool === tool.slug);
+    const related = (tool.related || []).map(getTool).filter(Boolean);
+    const body =
+      `<p>By CreatorToolbox · Updated November 2026</p>` +
+      `<h2>How to use the ${esc(tool.name)}</h2>` +
+      `<ol>${tool.howTo.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` +
+      `<h2>Supported formats and limitations</h2><p>${esc(tool.formats)}</p>` +
+      `<h2>Example use cases</h2>` +
+      `<ul>${tool.examples.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` +
+      `<h2>Tool facts</h2><table><tbody>` +
+      `<tr><th scope="row">What it does</th><td>${esc(tool.description)}</td></tr>` +
+      `<tr><th scope="row">Cost</th><td>Free — no subscription and no sign-up.</td></tr>` +
+      `<tr><th scope="row">Privacy</th><td>Runs in your browser — nothing is uploaded to a server.</td></tr>` +
+      `<tr><th scope="row">Formats and limits</th><td>${esc(tool.formats)}</td></tr>` +
+      `</tbody></table>` +
+      `<h2>Frequently asked questions</h2>${faqHtml(tool.faqs)}` +
+      (guide
+        ? `<h2>Related guide</h2><p><a href="${esc(withBase(base, `/blog/${guide.slug}`))}">${esc(guide.title)}</a> — ${esc(guide.description)}</p>`
+        : "") +
+      `<h2>Related tools</h2><ul>` +
+      related
+        .map(
+          (t) =>
+            `<li><a href="${esc(withBase(base, `/tools/${t.slug}`))}">${esc(t.name)}</a> — ${esc(t.description)}</li>`,
+        )
+        .join("") +
+      `</ul>`;
     return {
       title: tool.title,
       description: tool.description,
       h1: tool.name,
       lede: tool.description,
+      body,
       jsonLd: [
         webAppJsonLd(tool),
         breadcrumbJsonLd(crumbs.filter((c) => c.path)),
@@ -296,11 +339,28 @@ function routeMeta(path) {
     const article = getArticle(path.slice("/blog/".length));
     if (!article) throw new Error(`unknown article route: ${path}`);
     const tool = getTool(article.tool);
+    // Mirror of BlogArticle.jsx: date line, full body paragraphs,
+    // Try-it tool link, More articles (the other 6), All articles.
+    const body =
+      `<p><time datetime="${esc(article.date)}">${esc(article.date)}</time> · CreatorToolbox</p>` +
+      article.body.map((p) => `<p>${esc(p)}</p>`).join("") +
+      (tool
+        ? `<p>Try it: <a href="${esc(withBase(base, `/tools/${tool.slug}`))}">${esc(tool.name)}</a> — free, in your browser.</p>`
+        : "") +
+      `<h2>More articles</h2><ul>` +
+      ARTICLES.filter((a) => a.slug !== article.slug)
+        .map(
+          (a) =>
+            `<li><a href="${esc(withBase(base, `/blog/${a.slug}`))}">${esc(a.title)}</a></li>`,
+        )
+        .join("") +
+      `</ul><p><a href="${esc(withBase(base, "/blog"))}">← All articles</a></p>`;
     return {
       title: article.title,
       description: article.description,
       h1: article.title,
       lede: article.description,
+      body,
       // ogp.me article metadata from the article's own data (patch
       // 065). No modified date exists in blog.js, so none is claimed.
       article: {
@@ -377,7 +437,14 @@ function routeMeta(path) {
         ARTICLES.map((a) => ({ name: a.title, path: `/blog/${a.slug}` })),
       ),
     );
-  return { ...page, jsonLd, links };
+  // Homepage FAQ text mirror (Home.jsx visible section, same
+  // HOME_FAQS copy as the FAQPage schema above).
+  const body =
+    path === "/"
+      ? `<h2>Frequently asked questions</h2>${faqHtml(HOME_FAQS)}` +
+        `<p>By CreatorToolbox · Page last updated November 2026</p>`
+      : "";
+  return { ...page, body, jsonLd, links };
 }
 
 function main() {
@@ -424,7 +491,7 @@ function main() {
 
   let written = 0;
   for (const path of routes) {
-    const meta = routeMeta(path);
+    const meta = routeMeta(path, base);
     const seo = pageMeta({ title: meta.title, description: meta.description, path });
     const links = [
       { href: "/", label: SITE_NAME },
@@ -436,6 +503,7 @@ function main() {
     const staticBody =
       `<main class="container section"><h1>${esc(meta.h1)}</h1>` +
       `<p class="lede">${esc(meta.lede)}</p>` +
+      (meta.body || "") +
       `<p>${links.map((l) => `<a href="${esc(withBase(base, l.href))}">${esc(l.label)}</a>`).join(" · ")}</p></main>`;
 
     let html = template;

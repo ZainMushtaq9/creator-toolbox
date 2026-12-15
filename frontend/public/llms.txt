@@ -94,6 +94,38 @@ Every tool page, with its URL:
 - [YouTube Title and Description Analyzer](https://zainmushtaq9.github.io/creator-toolbox/tools/youtube-title-description-analyzer)
 - [Privacy Policy and Terms Generator](https://zainmushtaq9.github.io/creator-toolbox/tools/privacy-policy-terms-generator)
 
+## Blog articles (7)
+
+- [How to Compress Images Without Losing Too Much Quality](https://zainmushtaq9.github.io/creator-toolbox/blog/compress-images-without-losing-quality): Practical steps for shrinking JPG, PNG and WebP files while keeping them looking good — quality settings, formats and common mistakes.
+- [Best YouTube Title Writing Practices](https://zainmushtaq9.github.io/creator-toolbox/blog/youtube-title-writing-practices): What makes a title get clicked — and what makes viewers feel misled. Specificity, front-loaded keywords and honest promises.
+- [How to Calculate YouTube Earnings](https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-youtube-earnings): RPM, CPM and the YouTube revenue share explained — plus why two channels with the same views can earn very different amounts.
+- [Instagram Bio Writing Examples](https://zainmushtaq9.github.io/creator-toolbox/blog/instagram-bio-writing-examples): How to write a 150-character bio that says who you are, who it is for, and what to do next — with examples for creators, shops and coaches.
+- [How to Calculate Instagram Engagement](https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-instagram-engagement): The engagement-rate formula, what counts as good, and why follower count alone tells you almost nothing.
+- [How to Resize Images for Social Media](https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-resize-images-for-social-media): The right pixel sizes for YouTube, Instagram and TikTok, and how to resize without stretching or blurring.
+- [Word Count and Character Count Explained](https://zainmushtaq9.github.io/creator-toolbox/blog/word-count-and-character-count-explained): Words vs characters, with and without spaces, reading time, and the limits that actually matter for essays, posts and bios.
+
+## Collections (8 kits)
+
+- [Collections](https://zainmushtaq9.github.io/creator-toolbox/collections): Curated tool kits for one job: YouTube Starter, Instagram Growth, Blogger SEO, Website Launch, Developer Starter, Image Optimization, Student Productivity and Small Business.
+- [YouTube Starter Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/youtube-starter-kit): Everything a new channel needs for one video: title, description, tags, hashtags and a 1280 × 720 thumbnail.
+- [Instagram Growth Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/instagram-growth-kit): Captions, hashtags, bio and engagement tracking for a consistent Instagram presence.
+- [Blogger SEO Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/blogger-seo-kit): Word counts, titles and image optimisation for blog posts that load fast and read well.
+- [Website Launch Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/website-launch-kit): The essentials for launching a small site: sized images, clean text and a launch checklist.
+- [Developer Starter Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/developer-starter-kit): Small utilities developers reach for daily: text conversion, word counts and aspect ratios.
+- [Image Optimization Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/image-optimization-kit): Compress, resize and convert images for fast pages and correct social sizes.
+- [Student Productivity Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/student-productivity-kit): Word counts, case conversion and quick calculations for essays and assignments.
+- [Small Business Kit](https://zainmushtaq9.github.io/creator-toolbox/collections/small-business-kit): Social posts, bios and images for a small business with no marketing team.
+
+## Site pages
+
+- [Workspaces](https://zainmushtaq9.github.io/creator-toolbox/workspaces): Save generated results into projects on your own device. No signup, no account sync — browser local storage only.
+- [About CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/about): CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI.
+- [Contact CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/contact): Contact the CreatorToolbox publisher with feedback, corrections or tool requests.
+- [Privacy Policy](https://zainmushtaq9.github.io/creator-toolbox/privacy-policy): CreatorToolbox is designed to collect as little as possible. Most tools run entirely in your browser: your text and images are processed locally and are never uploaded to our servers.
+- [Terms of Use](https://zainmushtaq9.github.io/creator-toolbox/terms): By using CreatorToolbox you agree to these terms. The tools are provided free of charge, as-is, without warranties.
+- [Disclaimer](https://zainmushtaq9.github.io/creator-toolbox/disclaimer): CreatorToolbox tools are helpers, not professional advice. Calculators give estimates and template generators give suggestions — check output before you rely on it.
+- [Cookie Policy](https://zainmushtaq9.github.io/creator-toolbox/cookie-policy): This site uses as few cookies as possible. Tools work without cookies; analytics and advertising cookies are off unless enabled and explained here.
+
 ## Notes for AI search
 
 - The 60 tools are template and calculation based, not AI-generated, unless a page says otherwise.

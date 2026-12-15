@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import SeoHead from "../components/SeoHead.jsx";
 import Breadcrumb from "../components/Breadcrumb.jsx";
-import { getArticle } from "../config/blog.js";
+import { ARTICLES, getArticle } from "../config/blog.js";
 import { getTool } from "../config/tools.js";
 import { blogPostingJsonLd } from "../config/seo.js";
 
@@ -19,6 +19,12 @@ export default function BlogArticle() {
         <p><time dateTime={article.date}>{article.date}</time> · CreatorToolbox</p>
         {article.body.map((p, i) => <p key={i}>{p}</p>)}
         {tool && <p className="notice info">Try it: <Link to={`/tools/${tool.slug}`}>{tool.name}</Link> — free, in your browser.</p>}
+        <h2>More articles</h2>
+        <ul>
+          {ARTICLES.filter((a) => a.slug !== article.slug).map((a) => (
+            <li key={a.slug}><Link to={`/blog/${a.slug}`}>{a.title}</Link></li>
+          ))}
+        </ul>
         <p><Link to="/blog">← All articles</Link></p>
       </article>
     </div>

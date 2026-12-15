@@ -11,7 +11,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // site-wide. Update this on every content-changing deploy — never fake it.
 // 2026-12-14: patch 065 changed the footer text and head metadata on
 // every page, so every URL's lastmod moves to that date.
-const LASTMOD = "2026-12-14";
+// 2026-12-15: patch 069 changed visible content (More articles /
+// Related guide interlinking) and the prerendered body on blog, tool
+// and home pages. LASTMOD is one global constant, so every URL moves.
+const LASTMOD = "2026-12-15";
 // Image sitemap extension (Google Search Central "Image Sitemaps"):
 // each URL lists its og:image so image search can find the page's
 // representative image. Only image:loc — image:title/caption are
