@@ -145,14 +145,35 @@ export async function imagesToPdf(images) {
   return doc.save();
 }
 
-export async function signPdf(bytes, { imageBytes, imageType, page = 1, position = "bottom-right", width = 180 } = {}) {
+// Maps a signature box placed on the on-screen page preview to PDF
+// coordinates. The preview uses fractions of the page size with the
+// origin at the TOP-left (left/top = where the box starts, widthFrac =
+// box width as a fraction of page width). PDF coordinates start at the
+// BOTTOM-left, so y is flipped. aspect = image height / image width.
+// Pure math, unit-tested in tests/unit/pdf.test.mjs.
+export function previewPlacementToPdf({ left, top, widthFrac }, pageWidth, pageHeight, aspect) {
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const width = clamp01(widthFrac) * pageWidth;
+  const height = width * aspect;
+  const x = clamp01(left) * pageWidth;
+  const y = pageHeight - clamp01(top) * pageHeight - height;
+  return { x, y, width, height };
+}
+
+export async function signPdf(bytes, { imageBytes, imageType, page = 1, position = "bottom-right", width = 180, placement = null } = {}) {
   const doc = await PDFDocument.load(bytes);
   const total = doc.getPageCount();
   const target = doc.getPage(Math.max(0, Math.min(page - 1, total - 1)));
   const embedded = imageType === "png" ? await doc.embedPng(imageBytes) : await doc.embedJpg(imageBytes);
   const aspect = embedded.height / embedded.width;
-  const height = width * aspect;
   const { width: pageWidth, height: pageHeight } = target.getSize();
+  if (placement) {
+    // Dragged position from the page preview (fractions, top-left origin).
+    const box = previewPlacementToPdf(placement, pageWidth, pageHeight, aspect);
+    target.drawImage(embedded, box);
+    return doc.save();
+  }
+  const height = width * aspect;
   const margin = 36;
   let x = pageWidth - width - margin;
   let y = margin;

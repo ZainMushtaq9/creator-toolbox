@@ -12,6 +12,7 @@ import pkg from "../../frontend/node_modules/pdf-lib/cjs/index.js";
 import {
   mergePdfs, splitPdfRange, splitPdfAll, rotatePdf, compressPdf,
   watermarkPdf, addPageNumbers, imagesToPdf, signPdf, getPdfPageCount,
+  previewPlacementToPdf,
   parsePageRanges, formatBytes, formatPageCount, formatMergeResult,
   validatePdfFile,
 } from "../../frontend/src/tools/pdf/pdfUtils.js";
@@ -120,6 +121,29 @@ test("signPdf stamps a signature image and keeps the page count", async () => {
   const src = await makePdf(2, "doc");
   const png = new Uint8Array(Buffer.from(PNG_B64, "base64"));
   const out = await signPdf(src, { imageBytes: png, imageType: "png", page: 2, position: "bottom-right", width: 120 });
+  assert.equal(await getPdfPageCount(out), 2);
+});
+
+test("previewPlacementToPdf maps preview fractions to PDF coordinates", () => {
+  // A4 page, signature box at left 62%, top 80%, width 30% of page width,
+  // image aspect 160/420. PDF origin is bottom-left, so y flips.
+  const box = previewPlacementToPdf({ left: 0.62, top: 0.8, widthFrac: 0.3 }, 595.28, 841.89, 160 / 420);
+  assert.ok(Math.abs(box.x - 0.62 * 595.28) < 0.001);
+  assert.ok(Math.abs(box.width - 0.3 * 595.28) < 0.001);
+  assert.ok(Math.abs(box.height - box.width * (160 / 420)) < 0.001);
+  assert.ok(Math.abs(box.y - (841.89 - 0.8 * 841.89 - box.height)) < 0.001);
+  // Top-left of the preview is near the top of the PDF page (large y).
+  const topLeft = previewPlacementToPdf({ left: 0, top: 0, widthFrac: 0.5 }, 400, 300, 0.5);
+  assert.deepEqual(topLeft, { x: 0, y: 300 - 100, width: 200, height: 100 });
+});
+
+test("signPdf stamps at a dragged preview placement and keeps the page count", async () => {
+  const src = await makePdf(2, "doc");
+  const png = new Uint8Array(Buffer.from(PNG_B64, "base64"));
+  const out = await signPdf(src, {
+    imageBytes: png, imageType: "png", page: 1,
+    placement: { left: 0.1, top: 0.1, widthFrac: 0.25 },
+  });
   assert.equal(await getPdfPageCount(out), 2);
 });
 

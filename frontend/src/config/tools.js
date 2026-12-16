@@ -973,13 +973,15 @@ export const TOOLS = [
     title: "Free Sign PDF Online (No Upload)",
     description: "Sign a PDF in your browser — free, no upload, no sign-up. Draw your signature or upload a signature image, place it on the page, then download the signed PDF.",
     keywords: "sign pdf, sign pdf online free, add signature to pdf, esign pdf free",
-    howTo: ["Upload a PDF (up to 20 MB).", "Draw your signature, or upload a signature image.", "Pick the page, position and size.", "Click Sign PDF and download the signed file."],
-    formats: "Input: one PDF (up to 20 MB) plus a drawn signature or a JPG/PNG signature image. Output: one PDF with the signature image on one page. This is a visible signature image, not a certified digital signature.",
+    howTo: ["Upload a PDF (up to 20 MB).", "Draw your signature and pick an ink colour (black, blue, dark blue, red, or your own), or upload a signature image.", "Pick the page, then drag the signature on the page preview to the right spot and resize it with the corner handle or size slider.", "Click Sign PDF and download the signed file."],
+    formats: "Input: one PDF (up to 20 MB) plus a drawn signature (with your choice of ink colour) or a JPG/PNG signature image. Output: one PDF with the signature image placed where you dragged it on one page. This is a visible signature image, not a certified digital signature.",
     examples: ["Signing a permission slip by drawing a signature with the mouse.", "Stamping a scanned signature onto the last page of a contract."],
     faqs: [
       { q: "Is my PDF uploaded to a server?", a: "No. Signing runs entirely in your browser. Your document and signature never leave your device." },
       { q: "Is this a legally certified digital signature?", a: "No. This tool places a visible signature image on the page. It does not add cryptographic signing or a certificate — for contracts that need a certified signature, use a dedicated e-signature service." },
       { q: "Can I use my own signature image?", a: "Yes. Upload a JPG or PNG — a PNG with a transparent background looks best, because the white box around the signature disappears." },
+      { q: "Can I change the ink colour of my drawn signature?", a: "Yes. Pick black, blue, dark blue or red, or choose any colour with the custom picker. Changing the colour re-colours the whole signature you have drawn." },
+      { q: "How do I put the signature in the right place?", a: "After you upload the PDF, a preview of the page appears. Drag the signature on the preview to the exact spot, and resize it with the corner handle or the size slider. It is stamped in the same place in the downloaded PDF." },
       { q: "Can I sign a password-protected PDF?", a: "No. Encrypted PDFs cannot be opened in the browser." },
       { q: "Is it free?", a: "Yes, free with no sign-up." }
     ],
