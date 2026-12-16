@@ -8,6 +8,10 @@ export function pageMeta({ title, description, path, type = "website" }) {
     og: { type, title, description, url, siteName: SITE_NAME }
   };
 }
+// WebApplication properties per schema.org (patch 074): every value
+// is true of all 60 tools — free with no sign-up, runs in the browser
+// (JavaScript required), English UI, published by the Organization
+// entity. No ratings/reviews: none exist, none invented.
 export function webAppJsonLd(tool) {
   return {
     "@context": "https://schema.org",
@@ -16,7 +20,17 @@ export function webAppJsonLd(tool) {
     url: `${SITE_URL}/tools/${tool.slug}`,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    image: `${SITE_URL}/og-image.png`,
+    publisher: { "@id": ORGANIZATION_ID },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock"
+    },
     description: tool.description
   };
 }
