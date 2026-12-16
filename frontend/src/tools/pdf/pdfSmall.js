@@ -57,3 +57,13 @@ export function parsePageRanges(spec, pageCount) {
   }
   return { pages: [...pages].sort((a, b) => a - b), error: "" };
 }
+
+// Saved signatures (Patch 072): the sign-pdf tool keeps the 10 latest
+// signatures in the visitor's own browser (localStorage) — nothing is
+// sent to a server. Newest first; adding an 11th drops the oldest, and
+// saving the same image again just moves it to the front.
+export const MAX_SAVED_SIGNATURES = 10;
+export function addSavedSignature(list, item, max = MAX_SAVED_SIGNATURES) {
+  const rest = (Array.isArray(list) ? list : []).filter((s) => s && s.dataUrl !== item.dataUrl);
+  return [item, ...rest].slice(0, max);
+}

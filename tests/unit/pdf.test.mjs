@@ -14,6 +14,7 @@ import {
   watermarkPdf, addPageNumbers, imagesToPdf, signPdf, getPdfPageCount,
   previewPlacementToPdf,
   parsePageRanges, formatBytes, formatPageCount, formatMergeResult,
+  addSavedSignature, MAX_SAVED_SIGNATURES,
   validatePdfFile,
 } from "../../frontend/src/tools/pdf/pdfUtils.js";
 import { textPagesToDocx } from "../../frontend/src/tools/pdf/pdfDocx.js";
@@ -145,6 +146,18 @@ test("signPdf stamps at a dragged preview placement and keeps the page count", a
     placement: { left: 0.1, top: 0.1, widthFrac: 0.25 },
   });
   assert.equal(await getPdfPageCount(out), 2);
+});
+
+test("addSavedSignature keeps the 10 latest, newest first, no duplicates", () => {
+  let list = [];
+  for (let i = 1; i <= 12; i++) list = addSavedSignature(list, { id: i, dataUrl: "data:" + i });
+  assert.equal(list.length, MAX_SAVED_SIGNATURES);
+  assert.equal(list[0].id, 12);
+  assert.equal(list[list.length - 1].id, 3); // 1 and 2 dropped as oldest
+  list = addSavedSignature(list, { id: 99, dataUrl: "data:5" });
+  assert.equal(list.length, 10);
+  assert.equal(list[0].id, 99); // re-saving moves it to the front
+  assert.equal(list.filter((s) => s.dataUrl === "data:5").length, 1);
 });
 
 test("getPdfPageCount counts pages", async () => {

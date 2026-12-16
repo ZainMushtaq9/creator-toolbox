@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { formatBytes, validatePdfFile, validateImageFile } from "./pdfSmall.js";
+import { formatBytes, validatePdfFile, validateImageFile, addSavedSignature } from "./pdfSmall.js";
 import { downloadBlob } from "../../utils/format.js";
 
 // Sign PDF (Patch 072): 1) upload a PDF, 2) create a signature — draw it
@@ -8,6 +8,18 @@ import { downloadBlob } from "../../utils/format.js";
 // 4) apply and download. Everything runs in the browser; nothing is
 // uploaded. This is a visible signature image, NOT a certified digital
 // signature — it does not add cryptographic signing, and the page says so.
+// Typed signatures use handwriting-style fonts already on the visitor's
+// device — no external font is downloaded, so nothing leaves the browser
+// and the page stays fast. If a named font is missing, the system
+// cursive font is used instead.
+const TYPE_STYLES = [
+  { name: "Script", family: "'Segoe Script', 'Brush Script MT', 'Apple Chancery', cursive" },
+  { name: "Handwriting", family: "'Lucida Handwriting', 'Segoe Print', 'Comic Sans MS', cursive" },
+  { name: "Classic", family: "'Palatino Linotype', 'Book Antiqua', Georgia, serif" },
+  { name: "Cursive", family: "cursive" },
+];
+const SAVED_KEY = "ct-saved-signatures";
+
 const INK_PRESETS = [
   { name: "Black", value: "#111111" },
   { name: "Blue", value: "#1d4ed8" },
@@ -29,6 +41,12 @@ export default function SignPdf() {
   const [pageAspect, setPageAspect] = useState(1.414); // height / width
   // Signature box on the preview, as fractions of the page (top-left origin).
   const [box, setBox] = useState({ left: 0.62, top: 0.8, widthFrac: 0.3 });
+  const [typedName, setTypedName] = useState("");
+  const [typeStyle, setTypeStyle] = useState(0);
+  const [saved, setSaved] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch { return []; }
+  });
+  const [saveNote, setSaveNote] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [out, setOut] = useState(null);
@@ -167,6 +185,71 @@ export default function SignPdf() {
   };
   const stopDrag = () => { dragRef.current = null; };
 
+  // Render the typed name in the chosen style + ink colour to a PNG.
+  const renderTyped = useCallback(() => {
+    const name = typedName.trim();
+    if (!name) { setSigPreview(""); return; }
+    const canvas = document.createElement("canvas");
+    canvas.width = 840; canvas.height = 320;
+    const ctx = canvas.getContext("2d");
+    let size = 150;
+    ctx.font = `${size}px ${TYPE_STYLES[typeStyle].family}`;
+    while (ctx.measureText(name).width > 780 && size > 30) {
+      size -= 10;
+      ctx.font = `${size}px ${TYPE_STYLES[typeStyle].family}`;
+    }
+    ctx.fillStyle = ink;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name, 420, 165);
+    setSigAspect(320 / 840);
+    setSigPreview(canvas.toDataURL("image/png"));
+  }, [typedName, typeStyle, ink]);
+
+  useEffect(() => { if (source === "type") renderTyped(); }, [source, renderTyped]);
+
+  const persistSaved = (list) => {
+    setSaved(list);
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { /* storage full/blocked */ }
+  };
+
+  // Save the current signature into this browser only (10 latest kept).
+  const saveSignature = async () => {
+    let dataUrl = sigPreview;
+    if (!dataUrl) { setError("Create or upload a signature first, then save it."); return; }
+    if (!dataUrl.startsWith("data:")) {
+      // Uploaded image preview is an object URL — read the file as data.
+      dataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(sigImage);
+      });
+    }
+    // Shrink very large images so 10 signatures fit browser storage.
+    const img = new Image();
+    await new Promise((resolve) => { img.onload = resolve; img.src = dataUrl; });
+    if (img.naturalWidth > 840) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 840;
+      canvas.height = Math.round(840 * (img.naturalHeight / img.naturalWidth));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      dataUrl = canvas.toDataURL("image/png");
+    }
+    persistSaved(addSavedSignature(saved, { id: Date.now(), dataUrl }));
+    setSaveNote("Saved in this browser. Your 10 latest signatures are kept here — nothing is sent to a server.");
+  };
+
+  const useSaved = (item) => {
+    setSource("saved");
+    const img = new Image();
+    img.onload = () => { if (img.naturalWidth) setSigAspect(img.naturalHeight / img.naturalWidth); };
+    img.src = item.dataUrl;
+    setSigPreview(item.dataUrl);
+    setSaveNote("");
+  };
+
+  const deleteSaved = (id) => persistSaved(saved.filter((item) => item.id !== id));
+
   const canvasToBytes = () => new Promise((resolve) => {
     canvasRef.current.toBlob(async (blob) => resolve(new Uint8Array(await blob.arrayBuffer())), "image/png");
   });
@@ -182,6 +265,9 @@ export default function SignPdf() {
         if (!hasDrawn) { setError("Draw your signature in the box first, or switch to uploading a signature image."); setBusy(false); return; }
         redrawCanvas(ink);
         imageBytes = await canvasToBytes();
+      } else if (source === "type" || source === "saved") {
+        if (!sigPreview) { setError(source === "type" ? "Type your name first to design the signature." : "Choose a saved signature first."); setBusy(false); return; }
+        imageBytes = new Uint8Array(await (await fetch(sigPreview)).arrayBuffer());
       } else {
         if (!sigImage) { setError("Upload a signature image first (PNG with transparency works best)."); setBusy(false); return; }
         imageType = /\.png$/i.test(sigImage.name) || sigImage.type === "image/png" ? "png" : "jpg";
@@ -204,7 +290,7 @@ export default function SignPdf() {
 
   return (
     <div>
-      <p className="notice info">Sign a PDF in four steps: upload it, create your signature, drag it to the right spot on the page, then download. Free, in your browser; nothing is uploaded. Note: this adds a visible signature image — it is not a certified digital signature.</p>
+      <p className="notice info">Sign a PDF in four steps: upload it, create your signature, drag it to the right spot on the page, then download. Free, in your browser; nothing is uploaded. Saved signatures stay in this browser only (your 10 latest) and are never sent to a server. Note: this adds a visible signature image — it is not a certified digital signature.</p>
 
       <h3>1. Upload your PDF</h3>
       <label htmlFor="sg-file">Upload a PDF (up to 20 MB)</label>
@@ -215,10 +301,11 @@ export default function SignPdf() {
       <fieldset>
         <legend>Signature source</legend>
         <label><input type="radio" name="sg-source" value="draw" checked={source === "draw"} onChange={() => { setSource("draw"); setSigAspect(160 / 420); }} /> Draw it</label>
+        <label style={{ marginLeft: 16 }}><input type="radio" name="sg-source" value="type" checked={source === "type"} onChange={() => setSource("type")} /> Type it</label>
         <label style={{ marginLeft: 16 }}><input type="radio" name="sg-source" value="upload" checked={source === "upload"} onChange={() => { setSource("upload"); setSigPreview(sigImage ? URL.createObjectURL(sigImage) : ""); }} /> Upload an image</label>
+        <label style={{ marginLeft: 16 }}><input type="radio" name="sg-source" value="saved" checked={source === "saved"} onChange={() => setSource("saved")} /> Saved ({saved.length})</label>
       </fieldset>
-      {source === "draw" ? (
-        <div>
+      {(source === "draw" || source === "type") && (
           <div className="toolbar" role="group" aria-label="Ink colour">
             <span>Ink colour:</span>
             {INK_PRESETS.map((p) => (
@@ -234,6 +321,9 @@ export default function SignPdf() {
             <label htmlFor="sg-ink">Custom</label>
             <input id="sg-ink" type="color" value={ink} onChange={(e) => setInk(e.target.value)} aria-label="Custom ink colour" />
           </div>
+      )}
+      {source === "draw" ? (
+        <div>
           <p>Draw your signature in the box (mouse or touch). Changing the ink colour re-colours the whole signature:</p>
           <canvas
             ref={canvasRef}
@@ -251,6 +341,45 @@ export default function SignPdf() {
           />
           <div className="toolbar"><button type="button" className="btn btn-sm ghost" onClick={clearCanvas}>Clear signature</button></div>
         </div>
+      ) : source === "type" ? (
+        <div>
+          <label htmlFor="sg-name">Type your name</label>
+          <input id="sg-name" type="text" value={typedName} maxLength={60} placeholder="e.g. Muhammad Zain" onChange={(e) => setTypedName(e.target.value)} style={{ width: "100%", maxWidth: 420 }} />
+          <div className="toolbar" role="group" aria-label="Signature style">
+            <span>Style:</span>
+            {TYPE_STYLES.map((style, i) => (
+              <button
+                key={style.name} type="button" className="btn btn-sm ghost"
+                aria-pressed={typeStyle === i}
+                onClick={() => setTypeStyle(i)}
+                style={{ fontFamily: style.family, fontSize: 18, color: ink, fontWeight: typeStyle === i ? 700 : 400 }}
+              >
+                {typedName.trim() || style.name}
+              </button>
+            ))}
+          </div>
+          {sigPreview && <img src={sigPreview} alt="Your typed signature" style={{ maxWidth: 420, width: "100%", border: "1px solid var(--border, #ccc)", borderRadius: 6, background: "#fff" }} />}
+        </div>
+      ) : source === "saved" ? (
+        <div>
+          {saved.length === 0 ? (
+            <p>No saved signatures yet. Draw, type or upload one, then press "Save this signature" — it will be kept in this browser for next time.</p>
+          ) : (
+            <div>
+              <p>Your saved signatures (kept in this browser only, 10 latest). Click one to use it:</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                {saved.map((item) => (
+                  <div key={item.id} style={{ border: "1px solid var(--border, #ccc)", borderRadius: 6, padding: 6, background: "#fff" }}>
+                    <button type="button" onClick={() => useSaved(item)} aria-label="Use this saved signature" style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+                      <img src={item.dataUrl} alt="Saved signature" style={{ display: "block", maxWidth: 180, maxHeight: 80 }} />
+                    </button>
+                    <div className="toolbar"><button type="button" className="btn btn-sm ghost" onClick={() => deleteSaved(item.id)}>Delete</button></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       ) : (
         <div>
           <label htmlFor="sg-image">Upload a signature image (JPG or PNG — PNG with transparency works best)</label>
@@ -258,6 +387,12 @@ export default function SignPdf() {
           {sigImage && <p>{sigImage.name} — {formatBytes(sigImage.size)}</p>}
         </div>
       )}
+      {sigPreview && source !== "saved" && (
+        <div className="toolbar">
+          <button type="button" className="btn btn-sm ghost" onClick={saveSignature}>Save this signature in this browser</button>
+        </div>
+      )}
+      {saveNote && <p className="success">{saveNote}</p>}
 
       <h3>3. Place it on the page</h3>
       <div className="toolbar">
