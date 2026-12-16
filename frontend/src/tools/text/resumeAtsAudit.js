@@ -216,13 +216,13 @@ Freelance Machine Learning Engineer — September 2023 to March 2025
 - Built a dashboard in Flask that showed model results to doctors and reduced their review time by half.
 
 Projects
-Aiclinix — Multi-Disease Detection System, 2024 to 2025
+Aiclinix — Multi-Disease Detection System, 2024
 - Designed and built a Flask web application that runs 5 disease prediction models from one page.
-- Tested the models on 10,000 patient records and reached up to 99% accuracy on the best model.
-- Presented the project to university staff and received the University Merit Award in 2025.
+- Tested the models on patient records and compared their accuracy.
+- Presented the project to university staff and received the University Merit Award.
 
 Education
-BS Information Technology, Bahauddin Zakariya University, Multan — 2020 to 2025. Final grade 3.51 out of 4.00. Thesis: multi-disease detection using Python Flask.
+BS Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College — 2020 to 2024. Final-year project: multi-disease detection using Python Flask.
 
 Skills
 Python, Flask, machine learning, data analysis, SQL, Git, GitHub, scikit-learn, TensorFlow, Jupyter, web development, NLP, computer vision.`;

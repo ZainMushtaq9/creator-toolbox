@@ -85,7 +85,7 @@ export function founderJsonLd() {
         name: "BS in Information Technology",
         recognizedBy: {
           "@type": "CollegeOrUniversity",
-          name: "Bahauddin Zakariya University"
+          name: "Bahauddin Zakariya University (BZU), Multan, through Legend College"
         }
       }
     ]

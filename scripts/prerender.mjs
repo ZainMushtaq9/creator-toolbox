@@ -506,7 +506,7 @@ function main() {
     // Person JSON-LD. No <div> — see static-body note above.
     const identityCard =
       `<p class="h-card">Built by <a class="p-name u-url u-uid" href="https://zainmushtaq9.github.io/" rel="me">Muhammad Zain Mushtaq</a> ` +
-      `<span class="p-note">(BS in Information Technology, Bahauddin Zakariya University)</span> · ` +
+      `<span class="p-note">(BS in Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College)</span> · ` +
       `<a href="https://github.com/ZainMushtaq9/creator-toolbox" rel="me">GitHub</a> · ` +
       `<a href="https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2" rel="me">LinkedIn</a></p>`;
     const staticBody =
