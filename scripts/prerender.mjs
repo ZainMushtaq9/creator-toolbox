@@ -500,11 +500,22 @@ function main() {
         (n) => n.href !== "/" && !meta.links.some((l) => l.href === n.href),
       ),
     ];
+    // IndieWeb microformats2 h-card (patch 071): mirror of the visible
+    // Footer.jsx "Built by" identity line, so no-JS crawlers and
+    // microformats parsers read the same person entity as the founder
+    // Person JSON-LD. No <div> — see static-body note above.
+    const identityCard =
+      `<p class="h-card">Built by <a class="p-name u-url u-uid" href="https://zainmushtaq9.github.io/" rel="me">Muhammad Zain Mushtaq</a> ` +
+      `<span class="p-note">(BS in Information Technology, Bahauddin Zakariya University)</span> · ` +
+      `<a href="https://github.com/ZainMushtaq9/creator-toolbox" rel="me">GitHub</a> · ` +
+      `<a href="https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2" rel="me">LinkedIn</a></p>`;
     const staticBody =
       `<main class="container section"><h1>${esc(meta.h1)}</h1>` +
       `<p class="lede">${esc(meta.lede)}</p>` +
       (meta.body || "") +
-      `<p>${links.map((l) => `<a href="${esc(withBase(base, l.href))}">${esc(l.label)}</a>`).join(" · ")}</p></main>`;
+      `<p>${links.map((l) => `<a href="${esc(withBase(base, l.href))}">${esc(l.label)}</a>`).join(" · ")}</p>` +
+      identityCard +
+      `</main>`;
 
     let html = template;
     // Strip tags a previous prerender run inserted (idempotent re-runs).
