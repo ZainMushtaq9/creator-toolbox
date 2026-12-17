@@ -565,6 +565,7 @@ function main() {
       `<meta property="og:site_name" content="${esc(SITE_NAME)}" />\n` +
       `<meta property="og:locale" content="en_US" />\n` +
       `<meta property="og:image" content="${esc(OG_IMAGE)}" />\n` +
+      `<meta property="og:image:type" content="image/png" />\n` +
       `<meta property="og:image:width" content="1200" />\n` +
       `<meta property="og:image:height" content="630" />\n` +
       `<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />\n` +
