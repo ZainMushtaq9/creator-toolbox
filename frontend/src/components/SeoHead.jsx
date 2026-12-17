@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { pageMeta } from "../config/seo.js";
+import { pageMeta, webPageJsonLd } from "../config/seo.js";
 import { OG_IMAGE, OG_IMAGE_ALT } from "../config/site.js";
 
 // Unique title / description / canonical / OG per page, plus optional JSON-LD.
@@ -35,6 +35,7 @@ export default function SeoHead({ title, description, path, jsonLd, article }) {
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={OG_IMAGE} />
       <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+      <script type="application/ld+json">{JSON.stringify(webPageJsonLd({ title, description, path }))}</script>
       {jsonLd ? <script type="application/ld+json">{JSON.stringify(jsonLd)}</script> : null}
     </Helmet>
   );

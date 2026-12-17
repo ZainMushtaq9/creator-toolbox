@@ -89,7 +89,9 @@ export function founderJsonLd() {
     sameAs: [
       "https://zainmushtaq9.github.io/",
       "https://github.com/ZainMushtaq9",
-      "https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2"
+      "https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2",
+      "https://scholar.google.com/citations?user=PE3AYfQAAAAJ",
+      "https://www.kaggle.com/zainmushtaq"
     ],
     // Matches the visible footer "Built by" line (Footer.jsx).
     hasCredential: [
@@ -173,4 +175,47 @@ export function blogPostingJsonLd(article) {
       logo: `${SITE_URL}/favicon-192.png`
     }
   };
+}
+// WebPage node per page (patch 076, schema.org WebPage): every page
+// declares itself once, with its own @id, pointing isPartOf at the
+// WebSite entity (patch 065) so search/AI systems read one connected
+// graph instead of loose blocks. Most specific subtype where one
+// fits: AboutPage, ContactPage, CollectionPage for listing pages.
+// No dates: per-page publish/modified dates are not tracked, and
+// none are invented. about -> Organization on the homepage only,
+// where the page really is about the site itself.
+export function webPageJsonLd({ title, description, path }) {
+  const url = `${SITE_URL}${path}`;
+  const type =
+    path === "/about"
+      ? "AboutPage"
+      : path === "/contact"
+        ? "ContactPage"
+        : path === "/tools" ||
+            path === "/collections" ||
+            path === "/blog" ||
+            path === "/workflows" ||
+            path.startsWith("/collections/") ||
+            /^\/[a-z-]+-tools$/.test(path)
+          ? "CollectionPage"
+          : "WebPage";
+  const node = {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: `${title} | ${SITE_NAME}`,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/og-image.png`,
+      width: 1200,
+      height: 630
+    }
+  };
+  if (path === "/") node.about = { "@id": ORGANIZATION_ID };
+  return node;
 }

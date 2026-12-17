@@ -52,6 +52,7 @@ import {
   itemListJsonLd,
   blogPostingJsonLd,
   faqJsonLd,
+  webPageJsonLd,
 } from "../frontend/src/config/seo.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -544,10 +545,12 @@ function main() {
       `<meta name="description" content="${esc(meta.description)}" />`,
     );
     // Canonical, robots, OG tags + JSON-LD before </head>.
-    const jsonLdBlock =
-      meta.jsonLd && meta.jsonLd.length
-        ? `<script type="application/ld+json" data-prerender="1">${JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c")}</script>\n`
-        : "";
+    // WebPage node first (patch 076), mirroring SeoHead client-side.
+    const allJsonLd = [
+      webPageJsonLd({ title: meta.title, description: meta.description, path }),
+      ...(meta.jsonLd || []),
+    ];
+    const jsonLdBlock = `<script type="application/ld+json" data-prerender="1">${JSON.stringify(allJsonLd).replace(/</g, "\\u003c")}</script>\n`;
     const articleBlock = meta.article
       ? `<meta property="article:published_time" content="${esc(meta.article.publishedTime)}" />\n` +
         `<meta property="article:author" content="${esc(meta.article.author)}" />\n` +
