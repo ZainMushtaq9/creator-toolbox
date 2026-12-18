@@ -1,0 +1,109 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "CreatorToolbox Blog",
+  "home_page_url": "https://zainmushtaq9.github.io/creator-toolbox/blog",
+  "feed_url": "https://zainmushtaq9.github.io/creator-toolbox/feed.json",
+  "description": "Practical guides for creators on titles, thumbnails, hashtags and growth — from CreatorToolbox, free online tools that run in your browser.",
+  "language": "en",
+  "icon": "https://zainmushtaq9.github.io/creator-toolbox/icon-512.png",
+  "favicon": "https://zainmushtaq9.github.io/creator-toolbox/favicon-192.png",
+  "authors": [
+    {
+      "name": "Muhammad Zain Mushtaq",
+      "url": "https://zainmushtaq9.github.io/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/compress-images-without-losing-quality",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/compress-images-without-losing-quality",
+      "title": "How to Compress Images Without Losing Too Much Quality",
+      "summary": "Practical steps for shrinking JPG, PNG and WebP files while keeping them looking good — quality settings, formats and common mistakes.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/youtube-title-writing-practices",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/youtube-title-writing-practices",
+      "title": "Best YouTube Title Writing Practices",
+      "summary": "What makes a title get clicked — and what makes viewers feel misled. Specificity, front-loaded keywords and honest promises.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-youtube-earnings",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-youtube-earnings",
+      "title": "How to Calculate YouTube Earnings",
+      "summary": "RPM, CPM and the YouTube revenue share explained — plus why two channels with the same views can earn very different amounts.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/instagram-bio-writing-examples",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/instagram-bio-writing-examples",
+      "title": "Instagram Bio Writing Examples",
+      "summary": "How to write a 150-character bio that says who you are, who it is for, and what to do next — with examples for creators, shops and coaches.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-instagram-engagement",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-calculate-instagram-engagement",
+      "title": "How to Calculate Instagram Engagement",
+      "summary": "The engagement-rate formula, what counts as good, and why follower count alone tells you almost nothing.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-resize-images-for-social-media",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/how-to-resize-images-for-social-media",
+      "title": "How to Resize Images for Social Media",
+      "summary": "The right pixel sizes for YouTube, Instagram and TikTok, and how to resize without stretching or blurring.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    },
+    {
+      "id": "https://zainmushtaq9.github.io/creator-toolbox/blog/word-count-and-character-count-explained",
+      "url": "https://zainmushtaq9.github.io/creator-toolbox/blog/word-count-and-character-count-explained",
+      "title": "Word Count and Character Count Explained",
+      "summary": "Words vs characters, with and without spaces, reading time, and the limits that actually matter for essays, posts and bios.",
+      "date_published": "2026-11-05T00:00:00Z",
+      "authors": [
+        {
+          "name": "Muhammad Zain Mushtaq",
+          "url": "https://zainmushtaq9.github.io/"
+        }
+      ]
+    }
+  ]
+}
