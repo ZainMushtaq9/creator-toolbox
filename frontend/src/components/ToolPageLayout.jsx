@@ -70,7 +70,7 @@ export default function ToolPageLayout({ tool, children }) {
       <Breadcrumb items={crumbs} />
       <h1>{tool.name}</h1>
       <p className="lede" style={{ color: "var(--muted)", maxWidth: 720 }}>{tool.description}</p>
-      <p style={{ fontSize: ".9rem", opacity: .8 }}>By CreatorToolbox · Updated November 2026</p>
+      <p style={{ fontSize: ".9rem", opacity: .8 }}>By CreatorToolbox · Updated December 2026</p>
       <div className="tool-layout">
         <div className="tool-box" ref={boxRef}>{children}</div>
         {/* Ad slot is deliberately BELOW the tool interaction. */}
