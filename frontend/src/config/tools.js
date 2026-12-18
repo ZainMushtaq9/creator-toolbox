@@ -95,6 +95,7 @@ export const TOOLS = [
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG at exactly 1280 × 720 px. File size limit: 20 MB.",
     examples: ["A phone photo resized to a crisp 1280 × 720 thumbnail.", "A wide screenshot fitted to thumbnail size without stretching."],
     faqs: [
+      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Resizing happens locally with the Canvas API. Your image never leaves your device." },
       { q: "What size does YouTube recommend?", a: "The standard YouTube thumbnail size is 1280 × 720 pixels (16:9). This tool resizes your image to a 1280x720 thumbnail at exactly that size, ready to upload." },
       { q: "Will the image be stretched?", a: "No. Cover mode crops the edges to fill the frame; contain mode keeps the whole image with padding." },
@@ -308,12 +309,13 @@ export const TOOLS = [
   {
     slug: "image-compressor", name: "Image Compressor", category: "image-tools",
     title: "Free Image Compressor Online (No Upload)",
-    description: "Compress JPG, PNG and WebP images in your browser. Adjust quality and download smaller files — no upload. Photos often shrink 50–80% at 70–80% quality.",
-    keywords: "image compressor, compress jpg, compress png, reduce image size, photo compressor, compress image online, compress image online free, compress image free, free image compressor, online image compressor, image compressor online free, free online image compressor",
-    howTo: ["Upload an image (JPG, PNG or WebP, up to 20 MB).", "Choose a quality level.", "Click Compress Image.", "Download the compressed file and compare sizes."],
+    description: "Compress JPG, PNG and WebP images in your browser to a target size — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB or a custom KB — or adjust quality manually. No upload, no sign-up.",
+    keywords: "compress image to 50 kb, compress image to 20 kb, compress photo to 20kb, image compressor, compress jpg, compress png, reduce image size, photo compressor, compress image online, compress image online free, compress image free, free image compressor, online image compressor, image compressor online free, free online image compressor",
+    howTo: ["Upload an image (JPG, PNG or WebP, up to 20 MB).", "Choose a target size (20, 50, 100, 200 or 500 KB, or enter a custom KB), or choose a quality level.", "Click Compress Image.", "Download the compressed file and compare sizes."],
     formats: "Input: JPG, PNG, WebP. Output: same format where possible; PNG transparency is preserved when output is PNG/WebP. JPG has no transparency.",
-    examples: ["A 4 MB phone photo compressed to under 800 KB at 80% quality.", "A PNG screenshot with transparency kept as PNG so the transparent areas survive."],
+    examples: ["A photo compressed to 50 KB for a form or application upload that limits file size.", "A 4 MB phone photo compressed to under 800 KB at 80% quality.", "A PNG screenshot with transparency kept as PNG so the transparent areas survive."],
     faqs: [
+      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Compression runs entirely in your browser with a local library. Your image never leaves your device." },
       { q: "Does compression preserve transparency?", a: "Yes, when the output format supports it (PNG or WebP). JPG cannot store transparency, so transparent areas become a solid background." },
       { q: "How much smaller will my image get?", a: "It depends on the image. Photos often shrink 50–80% at 70–80% quality with little visible loss; simple graphics shrink less." },
@@ -339,6 +341,7 @@ export const TOOLS = [
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG. High-quality resize via the Pica library, loaded on demand.",
     examples: ["A 4000 × 3000 photo resized to 1200 × 900 for a blog.", "A square profile picture cropped to 500 × 500."],
     faqs: [
+      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Resizing happens locally in your browser." },
       { q: "What does maintain aspect ratio do?", a: "It locks the width-to-height proportion, so entering a width automatically sets the matching height and the image is never stretched." },
       { q: "Fit vs crop — what is the difference?", a: "Fit keeps the whole image inside the target size with padding; crop fills the target size and trims the edges." },
@@ -360,6 +363,7 @@ export const TOOLS = [
     formats: "Input: JPG/JPEG. Output: PNG. Note: converting JPG to PNG does not restore quality lost in JPG compression, and PNG files are usually larger.",
     examples: ["A JPG photo converted to PNG for use in a design tool that needs PNG.", "A JPG logo converted to PNG before adding transparency in an editor."],
     faqs: [
+      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Conversion uses the Canvas API locally in your browser." },
       { q: "Will PNG look better than the JPG?", a: "No — conversion cannot add back detail lost when the JPG was compressed. PNG is lossless from this point on, but the starting quality stays the same." },
       { q: "Why is the PNG larger?", a: "PNG is a lossless format, so it stores more data than a compressed JPG. That is normal." },
@@ -892,6 +896,7 @@ export const TOOLS = [
     formats: "Input: JPG or PNG images (up to 20, 20 MB each). Output: one PDF, one image per A4 page, scaled to fit with a margin.",
     examples: ["Phone photos of handwritten notes turned into one PDF to share.", "Scanned receipts combined into a single PDF for expenses."],
     faqs: [
+      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Conversion runs entirely in your browser." },
       { q: "What image formats work?", a: "JPG and PNG. Each image becomes one A4 page, scaled to fit with a margin." },
       { q: "Can I change the page order?", a: "Yes. Use the up and down arrows to reorder the images before converting." },
