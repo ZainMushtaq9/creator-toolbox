@@ -19,6 +19,15 @@
     <meta name="description" content="CreatorToolbox — free online tools for YouTube, Instagram, TikTok, images, PDFs, text and calculators. No sign-up, most tools run in your browser." />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#102A43" />
+    <!-- Speculation Rules (patch 079): prefetch same-origin page links
+         on hover intent (moderate eagerness) so the next page's HTML
+         is already downloaded when clicked. Prefetch only — no
+         prerender, so no JavaScript runs before navigation. Query
+         links and downloads are excluded. Progressive enhancement:
+         browsers without support ignore this block. -->
+    <script type="speculationrules">
+    {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}
+    </script>
     <!-- Site-wide structured data, static so crawlers see it without
          JavaScript. Per-page JSON-LD (tool WebApplication, breadcrumbs)
          is still injected client-side by SeoHead. The homepage no longer
