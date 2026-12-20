@@ -60,6 +60,29 @@ export function itemListJsonLd(name, items) {
     }))
   };
 }
+// HowTo structured data (patch 081, schema.org/HowTo): mirrors the
+// visible "How to use the ..." steps every tool page already shows,
+// same tools.js howTo array, so search/AI crawlers can read the
+// instructions as ordered HowToStep items. No totalTime/cost/supply
+// invented. Google no longer shows HowTo rich results; this is
+// machine-readable instruction data, not a ranking promise.
+export function howToJsonLd(tool) {
+  const url = `${SITE_URL}/tools/${tool.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: `How to use the ${tool.name}`,
+    description: tool.description,
+    inLanguage: "en",
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    step: (tool.howTo || []).map((text, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      text
+    }))
+  };
+}
 export function faqJsonLd(faqs) {
   return {
     "@context": "https://schema.org",

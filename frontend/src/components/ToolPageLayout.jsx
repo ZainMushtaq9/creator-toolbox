@@ -5,7 +5,7 @@ import SeoHead from "./SeoHead.jsx";
 import AdSlot from "./AdSlot.jsx";
 import { getCategory, relatedTools } from "../config/tools.js";
 import { ARTICLES } from "../config/blog.js";
-import { webAppJsonLd, breadcrumbJsonLd, faqJsonLd } from "../config/seo.js";
+import { webAppJsonLd, breadcrumbJsonLd, faqJsonLd, howToJsonLd } from "../config/seo.js";
 import { trackEvent } from "../services/analytics.js";
 
 // Delegated analytics for the tool interaction area (config-gated OFF by
@@ -63,7 +63,7 @@ export default function ToolPageLayout({ tool, children }) {
     { name: cat.name, path: cat.path },
     { name: tool.name, path: null }
   ];
-  const jsonLd = [webAppJsonLd(tool), breadcrumbJsonLd(crumbs.filter((c) => c.path)), faqJsonLd(tool.faqs)];
+  const jsonLd = [webAppJsonLd(tool), breadcrumbJsonLd(crumbs.filter((c) => c.path)), faqJsonLd(tool.faqs), howToJsonLd(tool)];
   return (
     <div className="container">
       <SeoHead title={tool.title} description={tool.description} path={`/tools/${tool.slug}`} jsonLd={jsonLd} />

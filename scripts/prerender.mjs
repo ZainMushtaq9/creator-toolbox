@@ -52,6 +52,7 @@ import {
   itemListJsonLd,
   blogPostingJsonLd,
   faqJsonLd,
+  howToJsonLd,
   webPageJsonLd,
 } from "../frontend/src/config/seo.js";
 
@@ -265,6 +266,7 @@ function routeMeta(path, base) {
         webAppJsonLd(tool),
         breadcrumbJsonLd(crumbs.filter((c) => c.path)),
         faqJsonLd(tool.faqs),
+        howToJsonLd(tool),
       ],
       links: [
         { href: cat.path, label: cat.name },
