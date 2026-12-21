@@ -194,6 +194,13 @@ export function organizationJsonLd() {
     founder: founderJsonLd()
   };
 }
+// BlogPosting wordCount (patch 084, schema.org Article): counted
+// from the article's own body paragraphs in blog.js, the same text
+// the page shows — never estimated or invented. Gives search/AI
+// systems the article's real length. No image property: the
+// articles have no representative image of their own and Google's
+// Article guidance says not to use a logo as the article image, so
+// the branded og-image is not passed off as one.
 export function blogPostingJsonLd(article) {
   return {
     "@context": "https://schema.org",
@@ -201,6 +208,7 @@ export function blogPostingJsonLd(article) {
     headline: article.title,
     description: article.description,
     datePublished: article.date,
+    wordCount: (article.body || []).join(" ").split(/\s+/).filter(Boolean).length,
     inLanguage: "en",
     mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
     author: {
