@@ -12,13 +12,32 @@ export function pageMeta({ title, description, path, type = "website" }) {
 // is true of all 60 tools — free with no sign-up, runs in the browser
 // (JavaScript required), English UI, published by the Organization
 // entity. No ratings/reviews: none exist, none invented.
+// applicationCategory per tool category (patch 083): schema.org /
+// Google software-app docs want a supported category value that
+// matches what the app actually does — one blanket
+// MultimediaApplication misclassified the PDF, text, calculator and
+// SEO tools. applicationSubCategory carries the site's own category
+// name (tools.js CATEGORIES) for the narrower label.
+const APP_CATEGORY = {
+  "youtube-tools": ["MultimediaApplication", "YouTube Tools"],
+  "instagram-tools": ["SocialNetworkingApplication", "Instagram Tools"],
+  "tiktok-tools": ["SocialNetworkingApplication", "TikTok Tools"],
+  "image-tools": ["DesignApplication", "Image Tools"],
+  "text-tools": ["UtilitiesApplication", "Text Tools"],
+  "calculator-tools": ["UtilitiesApplication", "Calculator Tools"],
+  "pdf-tools": ["BusinessApplication", "PDF Tools"],
+  "seo-tools": ["DeveloperApplication", "SEO Tools"]
+};
 export function webAppJsonLd(tool) {
+  const [applicationCategory, applicationSubCategory] =
+    APP_CATEGORY[tool.category] || ["UtilitiesApplication", "Online Tools"];
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: tool.name,
     url: `${SITE_URL}/tools/${tool.slug}`,
-    applicationCategory: "MultimediaApplication",
+    applicationCategory,
+    applicationSubCategory,
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript. Requires HTML5.",
     isAccessibleForFree: true,
