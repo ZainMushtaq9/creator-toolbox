@@ -265,7 +265,7 @@ function routeMeta(path, base) {
       body,
       jsonLd: [
         webAppJsonLd(tool),
-        breadcrumbJsonLd(crumbs.filter((c) => c.path)),
+        breadcrumbJsonLd(crumbs.filter((c) => c.path), path),
         faqJsonLd(tool.faqs),
         howToJsonLd(tool),
       ],
@@ -293,6 +293,7 @@ function routeMeta(path, base) {
             ["All Tools", "/tools"],
             [cat.name, null],
           ]).filter((c) => c.path),
+          path,
         ),
         itemListJsonLd(
           cat.name,
@@ -323,6 +324,7 @@ function routeMeta(path, base) {
             ["Collections", "/collections"],
             [col.name, null],
           ]).filter((c) => c.path),
+          path,
         ),
         itemListJsonLd(
           col.name,
@@ -378,6 +380,7 @@ function routeMeta(path, base) {
             ["Blog", "/blog"],
             [article.title, null],
           ]).filter((c) => c.path),
+          path,
         ),
         blogPostingJsonLd(article),
       ],
@@ -415,6 +418,7 @@ function routeMeta(path, base) {
       : [
           breadcrumbJsonLd(
             crumbsFor([[page.h1, null]]).filter((c) => c.path),
+            path,
           ),
         ];
   if (path === "/tools")

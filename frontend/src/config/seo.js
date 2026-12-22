@@ -53,10 +53,16 @@ export function webAppJsonLd(tool) {
     description: tool.description
   };
 }
-export function breadcrumbJsonLd(items) {
+// BreadcrumbList @id (patch 086, schema.org WebPage/breadcrumb):
+// the breadcrumb node gets the page's own #breadcrumb @id and the
+// WebPage node points at it with the breadcrumb property, so the
+// trail is part of the page graph instead of a loose block.
+// Homepage has no breadcrumb node, so it gets no reference either.
+export function breadcrumbJsonLd(items, pagePath) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    ...(pagePath ? { "@id": `${SITE_URL}${pagePath}#breadcrumb` } : {}),
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem", position: i + 1,
       name: it.name, item: `${SITE_URL}${it.path}`
@@ -298,5 +304,6 @@ export function webPageJsonLd({ title, description, path }) {
     }
   };
   if (path === "/") node.about = { "@id": ORGANIZATION_ID };
+  else node.breadcrumb = { "@id": `${url}#breadcrumb` };
   return node;
 }

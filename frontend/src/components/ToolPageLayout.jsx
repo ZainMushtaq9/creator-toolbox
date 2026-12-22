@@ -63,7 +63,7 @@ export default function ToolPageLayout({ tool, children }) {
     { name: cat.name, path: cat.path },
     { name: tool.name, path: null }
   ];
-  const jsonLd = [webAppJsonLd(tool), breadcrumbJsonLd(crumbs.filter((c) => c.path)), faqJsonLd(tool.faqs), howToJsonLd(tool)];
+  const jsonLd = [webAppJsonLd(tool), breadcrumbJsonLd(crumbs.filter((c) => c.path), `/tools/${tool.slug}`), faqJsonLd(tool.faqs), howToJsonLd(tool)];
   return (
     <div className="container">
       <SeoHead title={tool.title} description={tool.description} path={`/tools/${tool.slug}`} jsonLd={jsonLd} />
