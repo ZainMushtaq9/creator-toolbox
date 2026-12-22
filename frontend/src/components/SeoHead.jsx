@@ -36,7 +36,9 @@ export default function SeoHead({ title, description, path, jsonLd, article }) {
       <meta name="twitter:image" content={OG_IMAGE} />
       <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
       <script type="application/ld+json">{JSON.stringify(webPageJsonLd({ title, description, path }))}</script>
-      {jsonLd ? <script type="application/ld+json">{JSON.stringify(jsonLd)}</script> : null}
+      {(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map((node, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(node)}</script>
+      ))}
     </Helmet>
   );
 }

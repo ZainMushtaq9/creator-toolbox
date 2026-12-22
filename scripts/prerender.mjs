@@ -51,6 +51,7 @@ import {
   breadcrumbJsonLd,
   itemListJsonLd,
   blogPostingJsonLd,
+  blogJsonLd,
   faqJsonLd,
   howToJsonLd,
   webPageJsonLd,
@@ -439,6 +440,7 @@ function routeMeta(path, base) {
         "CreatorToolbox Blog",
         ARTICLES.map((a) => ({ name: a.title, path: `/blog/${a.slug}` })),
       ),
+      blogJsonLd(ARTICLES),
     );
   // Homepage FAQ text mirror (Home.jsx visible section, same
   // HOME_FAQS copy as the FAQPage schema above).

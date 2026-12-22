@@ -121,6 +121,7 @@ export function faqJsonLd(faqs) {
 // it is the same person, so both sites point at one entity.
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const BLOG_ID = `${SITE_URL}/blog#blog`;
 export const FOUNDER_ID = "https://zainmushtaq9.github.io/#person";
 export function founderJsonLd() {
   return {
@@ -194,6 +195,34 @@ export function organizationJsonLd() {
     founder: founderJsonLd()
   };
 }
+// Blog entity (patch 085, schema.org Blog): the 7 articles were
+// loose BlogPosting nodes with nothing naming the blog they belong
+// to. One Blog node on /blog lists them as blogPost entries (real
+// headline/url/date from blog.js), and each BlogPosting points back
+// with isPartOf, so search/AI systems read one connected graph.
+// Entity accuracy only, not a documented ranking signal.
+export function blogJsonLd(articles) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": BLOG_ID,
+    name: "CreatorToolbox Blog",
+    url: `${SITE_URL}/blog`,
+    description:
+      "Practical guides for creators: image compression, YouTube titles and earnings, Instagram bios and engagement, image sizes and word counts.",
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    author: { "@id": FOUNDER_ID },
+    blogPost: (articles || []).map((a) => ({
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/${a.slug}#blogposting`,
+      headline: a.title,
+      url: `${SITE_URL}/blog/${a.slug}`,
+      datePublished: a.date
+    }))
+  };
+}
 // BlogPosting wordCount (patch 084, schema.org Article): counted
 // from the article's own body paragraphs in blog.js, the same text
 // the page shows — never estimated or invented. Gives search/AI
@@ -205,12 +234,14 @@ export function blogPostingJsonLd(article) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${SITE_URL}/blog/${article.slug}#blogposting`,
     headline: article.title,
     description: article.description,
     datePublished: article.date,
     wordCount: (article.body || []).join(" ").split(/\s+/).filter(Boolean).length,
     inLanguage: "en",
-    mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+    isPartOf: { "@id": BLOG_ID },
+    mainEntityOfPage: { "@id": `${SITE_URL}/blog/${article.slug}#webpage` },
     author: {
       "@type": "Person",
       "@id": FOUNDER_ID,
