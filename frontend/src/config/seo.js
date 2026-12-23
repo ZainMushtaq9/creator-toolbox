@@ -67,6 +67,10 @@ export function breadcrumbJsonLd(items, pagePath) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // itemListOrder (patch 088, schema.org/itemListOrder): positions
+    // run 1..n from homepage to current page, so the order type is
+    // ascending — declared instead of left for crawlers to guess.
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
     ...(pagePath ? { "@id": `${SITE_URL}${pagePath}#breadcrumb` } : {}),
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem", position: i + 1,
@@ -83,6 +87,9 @@ export function itemListJsonLd(name, items) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name,
+    // itemListOrder (patch 088): positions run 1..n in the order the
+    // page lists the items, so ascending is the true order type.
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
     numberOfItems: items.length,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem", position: i + 1,
