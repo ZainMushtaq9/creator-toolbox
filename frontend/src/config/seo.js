@@ -34,6 +34,11 @@ export function webAppJsonLd(tool) {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    // @id + mainEntityOfPage (patch 087): the app node names itself
+    // and its page, and the WebPage node points back with
+    // mainEntity, so the tool is the page's declared primary entity.
+    "@id": `${SITE_URL}/tools/${tool.slug}#webapplication`,
+    mainEntityOfPage: { "@id": `${SITE_URL}/tools/${tool.slug}#webpage` },
     name: tool.name,
     url: `${SITE_URL}/tools/${tool.slug}`,
     applicationCategory,
@@ -305,5 +310,14 @@ export function webPageJsonLd({ title, description, path }) {
   };
   if (path === "/") node.about = { "@id": ORGANIZATION_ID };
   else node.breadcrumb = { "@id": `${url}#breadcrumb` };
+  // mainEntity (patch 087, schema.org WebPage/mainEntity): a tool
+  // page's primary entity is its WebApplication, a blog article's
+  // is its BlogPosting — both nodes already carry those @ids.
+  // Listing and static pages have no single primary entity, so
+  // they get none rather than an invented one.
+  if (/^\/tools\/[^/]+$/.test(path))
+    node.mainEntity = { "@id": `${url}#webapplication` };
+  else if (/^\/blog\/[^/]+$/.test(path))
+    node.mainEntity = { "@id": `${url}#blogposting` };
   return node;
 }
