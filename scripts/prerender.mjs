@@ -266,7 +266,7 @@ function routeMeta(path, base) {
       jsonLd: [
         webAppJsonLd(tool),
         breadcrumbJsonLd(crumbs.filter((c) => c.path), path),
-        faqJsonLd(tool.faqs),
+        faqJsonLd(tool.faqs, path),
         howToJsonLd(tool),
       ],
       links: [
@@ -414,7 +414,7 @@ function routeMeta(path, base) {
   // same HOME_FAQS copy as Home.jsx — keep the two in sync.
   const jsonLd =
     path === "/"
-      ? [faqJsonLd(HOME_FAQS)]
+      ? [faqJsonLd(HOME_FAQS, "/")]
       : [
           breadcrumbJsonLd(
             crumbsFor([[page.h1, null]]).filter((c) => c.path),

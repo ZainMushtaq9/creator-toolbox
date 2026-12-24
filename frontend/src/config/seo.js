@@ -120,10 +120,20 @@ export function howToJsonLd(tool) {
     }))
   };
 }
-export function faqJsonLd(faqs) {
+// FAQPage entity link (patch 089, schema.org FAQPage): the FAQ node
+// was a loose block with no identity. It now carries its own #faq
+// @id, declares inLanguage, and points mainEntityOfPage at the
+// page's WebPage @id (patch 076), so search/AI systems read the
+// questions as part of that page's graph. The questions themselves
+// still mirror the visible FAQ copy exactly; nothing is invented.
+export function faqJsonLd(faqs, pagePath = "/") {
+  const url = `${SITE_URL}${pagePath}`;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    inLanguage: "en",
+    mainEntityOfPage: { "@id": `${url}#webpage` },
     mainEntity: (faqs || []).map((f) => ({
       "@type": "Question",
       name: f.q,

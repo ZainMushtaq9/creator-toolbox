@@ -29,7 +29,7 @@ export default function Home() {
   const submitSearch = (e) => { e.preventDefault(); navigate(query.trim() ? `/tools?q=${encodeURIComponent(query.trim())}` : "/tools"); };
   return (
     <div>
-      <SeoHead title="Free Online Tools" description="Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools." path="/" jsonLd={faqJsonLd(HOME_FAQS)} />
+      <SeoHead title="Free Online Tools" description="Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools." path="/" jsonLd={faqJsonLd(HOME_FAQS, "/")} />
       {/* NOTE: WebSite + Organization JSON-LD now live statically in
           index.html so crawlers see them without JavaScript. */}
       {/* Hero — strategy tagline */}
