@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead.jsx";
 import { ARTICLES } from "../config/blog.js";
+import { GUIDES } from "../config/guides.js";
 import { getTool } from "../config/tools.js";
 import { itemListJsonLd, blogJsonLd } from "../config/seo.js";
 
@@ -21,6 +22,16 @@ export default function Blog() {
             </article>
           );
         })}
+      </div>
+      <h2>Comparison guides</h2>
+      <p className="lede">Side-by-side comparisons that help you pick the right format, field or tool for the job.</p>
+      <div className="grid">
+        {GUIDES.map((g) => (
+          <article className="card" key={g.slug}>
+            <h3><Link to={`/guides/${g.slug}`}>{g.h1}</Link></h3>
+            <p>{g.description}</p>
+          </article>
+        ))}
       </div>
     </div>
   );

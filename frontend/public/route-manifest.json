@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:54:32.977Z",
+  "generatedAt": "2026-12-24T04:34:17.215Z",
   "tools": [
     "/tools/youtube-title-generator",
     "/tools/youtube-description-generator",
@@ -60,7 +60,12 @@
     "/tools/resume-ats-checker",
     "/tools/csv-data-cleaner",
     "/tools/youtube-title-description-analyzer",
-    "/tools/privacy-policy-terms-generator"
+    "/tools/privacy-policy-terms-generator",
+    "/tools/qr-code-generator",
+    "/tools/webp-converter",
+    "/tools/meta-tag-generator",
+    "/tools/json-formatter",
+    "/tools/password-generator"
   ],
   "categories": [
     "/youtube-tools",
@@ -90,6 +95,18 @@
     "/blog/how-to-calculate-instagram-engagement",
     "/blog/how-to-resize-images-for-social-media",
     "/blog/word-count-and-character-count-explained"
+  ],
+  "guides": [
+    "/guides/jpg-vs-png-vs-webp",
+    "/guides/compress-vs-resize-image",
+    "/guides/youtube-tags-vs-hashtags",
+    "/guides/thumbnail-size-guide",
+    "/guides/merge-pdf-vs-split-pdf",
+    "/guides/pdf-to-word-vs-ocr-pdf",
+    "/guides/emi-vs-compound-interest",
+    "/guides/word-count-vs-character-count",
+    "/guides/instagram-caption-vs-bio-vs-hashtags",
+    "/guides/site-check-vs-accessibility-check"
   ],
   "pages": [
     "/",
@@ -162,6 +179,11 @@
     "/tools/csv-data-cleaner",
     "/tools/youtube-title-description-analyzer",
     "/tools/privacy-policy-terms-generator",
+    "/tools/qr-code-generator",
+    "/tools/webp-converter",
+    "/tools/meta-tag-generator",
+    "/tools/json-formatter",
+    "/tools/password-generator",
     "/workflows",
     "/workflows/youtube-creator",
     "/workspaces",
@@ -182,6 +204,16 @@
     "/blog/how-to-calculate-instagram-engagement",
     "/blog/how-to-resize-images-for-social-media",
     "/blog/word-count-and-character-count-explained",
+    "/guides/jpg-vs-png-vs-webp",
+    "/guides/compress-vs-resize-image",
+    "/guides/youtube-tags-vs-hashtags",
+    "/guides/thumbnail-size-guide",
+    "/guides/merge-pdf-vs-split-pdf",
+    "/guides/pdf-to-word-vs-ocr-pdf",
+    "/guides/emi-vs-compound-interest",
+    "/guides/word-count-vs-character-count",
+    "/guides/instagram-caption-vs-bio-vs-hashtags",
+    "/guides/site-check-vs-accessibility-check",
     "/about",
     "/contact",
     "/privacy-policy",

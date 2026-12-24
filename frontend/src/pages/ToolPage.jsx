@@ -64,7 +64,12 @@ const MAP = {
   "resume-ats-checker": lazy(() => import("../tools/text/ResumeAtsChecker.jsx")),
   "csv-data-cleaner": lazy(() => import("../tools/text/CsvDataCleaner.jsx")),
   "youtube-title-description-analyzer": lazy(() => import("../tools/youtube/YoutubeTitleDescriptionAnalyzer.jsx")),
-  "privacy-policy-terms-generator": lazy(() => import("../tools/text/PrivacyPolicyTermsGenerator.jsx"))
+  "privacy-policy-terms-generator": lazy(() => import("../tools/text/PrivacyPolicyTermsGenerator.jsx")),
+  "qr-code-generator": lazy(() => import("../tools/image/QrCodeGenerator.jsx")),
+  "webp-converter": lazy(() => import("../tools/image/WebpConverter.jsx")),
+  "meta-tag-generator": lazy(() => import("../tools/seo/MetaTagGenerator.jsx")),
+  "json-formatter": lazy(() => import("../tools/text/JsonFormatter.jsx")),
+  "password-generator": lazy(() => import("../tools/text/PasswordGenerator.jsx"))
 };
 
 export default function ToolPage() {
@@ -78,7 +83,7 @@ export default function ToolPage() {
     return (
       <div className="container section">
         <h1>Tool not found</h1>
-        <p>There is no tool at this address. <Link to="/tools">Browse all 60 tools</Link>.</p>
+        <p>There is no tool at this address. <Link to="/tools">Browse all 65 tools</Link>.</p>
       </div>
     );
   }

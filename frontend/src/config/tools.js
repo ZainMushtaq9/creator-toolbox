@@ -1,3 +1,5 @@
+import { GUIDES } from "./guides.js";
+
 // SINGLE SOURCE OF TRUTH for all tools, categories, slugs, SEO metadata,
 // FAQs and related tools. Routes, sitemap, navigation and internal links
 // are all generated from this registry — do NOT hardcode tool lists elsewhere.
@@ -5,11 +7,11 @@ export const CATEGORIES = [
   { slug: "youtube-tools", path: "/youtube-tools", name: "YouTube Tools", icon: "Youtube", description: "Titles, descriptions, hashtags, tags, thumbnails and earnings estimates for YouTube creators." },
   { slug: "instagram-tools", path: "/instagram-tools", name: "Instagram Tools", icon: "Instagram", description: "Captions, hashtags, bios and calculators for Instagram posts and profiles." },
   { slug: "tiktok-tools", path: "/tiktok-tools", name: "TikTok Tools", icon: "Music2", description: "Free TikTok tools in your browser: hook ideas, captions and hashtags for your videos — copy-ready, no sign-up, nothing uploaded." },
-  { slug: "image-tools", path: "/image-tools", name: "Image Tools", icon: "Image", description: "Compress, resize and convert images right in your browser — no upload needed." },
-  { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Free text tools in your browser: count words and characters, convert text case, clean CSV data and check a CV. No sign-up, nothing uploaded." },
+  { slug: "image-tools", path: "/image-tools", name: "Image Tools", icon: "Image", description: "Compress, resize and convert images, make QR codes and convert to WebP right in your browser — no upload needed." },
+  { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Free text tools in your browser: count words, convert case, format JSON, generate passwords, clean CSV data and check a CV. No sign-up." },
   { slug: "calculator-tools", path: "/calculator-tools", name: "Calculator Tools", icon: "Calculator", description: "Free everyday calculators — percentages, age, BMI, loan EMI and unit conversion — that run in your browser with the formula shown." },
   { slug: "pdf-tools", path: "/pdf-tools", name: "PDF Tools", icon: "FileText", description: "Merge, split, compress, rotate, watermark, sign and convert PDF files in your browser — free, no sign-up, and nothing is ever uploaded to a server." },
-  { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO checks for your website — audit a page, find what is missing and fix what matters, right in your browser." }
+  { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO tools for your website — audit a page, check accessibility and generate meta tags, right in your browser." }
 ];
 
 export const TOOLS = [
@@ -331,7 +333,7 @@ export const TOOLS = [
       { q: "Is this a free image compressor?", a: "Yes — this tool is a free image compressor with no sign-up. Upload a JPG, PNG or WebP image (up to 20 MB), choose a quality level and download the smaller file. Compression runs entirely in your browser, so your image is never uploaded. Photos often shrink 50–80% at 70–80% quality." },
       { q: "Is this a free online image compressor?", a: "Yes \u2014 this free online image compressor needs no sign-up. Upload a JPG, PNG or WebP image (up to 20 MB), choose a quality level and download the smaller file. Compression runs entirely in your browser, so your image is never uploaded." },
     ],
-    related: ["image-resizer", "jpg-to-png-converter", "youtube-thumbnail-resizer", "instagram-post-size-calculator"]
+    related: ["image-resizer", "jpg-to-png-converter", "youtube-thumbnail-resizer", "instagram-post-size-calculator", "webp-converter"]
   },
   {
     slug: "image-resizer", name: "Image Resizer", category: "image-tools",
@@ -375,7 +377,7 @@ export const TOOLS = [
       { q: "Can I convert JPEG to PNG here?", a: "Yes. Upload a JPEG image, click Convert to PNG, and download the PNG file. The PNG is lossless from this point on, but it cannot add back detail lost when the JPG was compressed." },
       { q: "Is this JPEG to PNG converter free?", a: "Yes — this JPEG to PNG converter is free with no sign-up. Upload a JPG or JPEG image, click Convert to PNG, and download the PNG file. Conversion runs locally in your browser, so your image is never uploaded." }
     ],
-    related: ["image-compressor", "image-resizer", "youtube-thumbnail-resizer", "word-counter"]
+    related: ["image-compressor", "image-resizer", "youtube-thumbnail-resizer", "word-counter", "webp-converter"]
   },
   {
     slug: "word-counter", name: "Word Counter", category: "text-tools",
@@ -420,7 +422,7 @@ export const TOOLS = [
       { q: "Can I use this as a sentence case converter?", a: "Yes. Click Sentence case to capitalise only the first letter of each sentence \u2014 the rest stays lowercase." },
       { q: "Can I use this as an uppercase to lowercase converter?", a: "Yes. Paste text in capitals and click lowercase \u2014 for example, \u201cA SHOUTY HEADING\u201d becomes \u201ca shouty heading\u201d." },
     ],
-    related: ["word-counter", "youtube-title-generator", "instagram-bio-generator", "youtube-description-generator"]
+    related: ["word-counter", "youtube-title-generator", "instagram-bio-generator", "youtube-description-generator", "json-formatter"]
   },
   {
     slug: "percentage-calculator", name: "Percentage Calculator", category: "calculator-tools",
@@ -1064,7 +1066,7 @@ export const TOOLS = [
       { q: "How do I get the full 100-point live audit?", a: "Use the live demo link in the 'Full live audit by URL' section below, or run the free Python prototype on your own computer with python3 app.py. Both fetch the page server-side, so they can measure HTTPS, status and load time." },
       { q: "What is a good score?", a: "There is no pass mark that guarantees search rankings. Treat 60/70 or above as a solid page, fix every failed check first, and remember that useful content matters more than any single score." }
     ],
-    related: ["word-counter", "youtube-title-generator", "youtube-description-generator", "instagram-engagement-calculator"]
+    related: ["word-counter", "youtube-title-generator", "youtube-description-generator", "instagram-engagement-calculator", "meta-tag-generator"]
   },
   {
     slug: "access-check", name: "Website Accessibility Checker (AccessCheck)", category: "seo-tools",
@@ -1123,7 +1125,7 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up, and no row limit is set by the tool." },
       { q: "Should I trust the cleaned file without checking?", a: "No. Check the cleaned file before you use it for anything important — especially if it contains other people's personal data." }
     ],
-    related: ["word-counter", "text-case-converter", "site-check"]
+    related: ["word-counter", "text-case-converter", "site-check", "json-formatter"]
   },
   {
     slug: "youtube-title-description-analyzer", name: "YouTube Title and Description Analyzer", category: "youtube-tools",
@@ -1161,7 +1163,102 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up." },
       { q: "Do I need all four documents?", a: "Most small sites need at least a privacy policy and terms of use before running ads or collecting emails. The cookie policy matters if your site sets cookies, and the disclaimer matters if your site gives advice or information people might rely on." }
     ],
-    related: ["word-counter", "text-case-converter", "site-check"]
+    related: ["word-counter", "text-case-converter", "site-check", "password-generator"]
+  },
+  {
+    slug: "qr-code-generator", name: "QR Code Generator", category: "image-tools",
+    title: "Free QR Code Generator Online",
+    description: "Create a QR code from any text or link right in your browser, choose the size and error correction level, and download it as a PNG image. Free, no sign-up.",
+    keywords: "qr code generator, free qr code generator, qr code maker, create qr code online, qr code for link, qr code png download",
+    howTo: ["Type or paste the text or link the QR code should contain.", "Choose the image size and error correction level.", "Click Generate QR Code and check the preview.", "Download the QR code as a PNG image."],
+    formats: "Text or link input, up to 2,000 characters. Output: a PNG QR code at 256, 512 or 1,024 pixels. Very long text may not fit in one QR code — shorter links scan more reliably.",
+    examples: ["A shop's Instagram profile link → a 512-pixel QR code PNG for a counter card.", "A Wi-Fi network name and password as plain text → a QR code guests can scan to read the details."],
+    faqs: [
+      { q: "Does the QR code expire?", a: "No. The code contains your text or link directly, so it keeps working as long as the link itself works. There is no redirect service in between that could switch it off." },
+      { q: "What should I put in a QR code?", a: "A full web address starting with https:// is the right choice for links. You can also encode plain text, an email address, or a phone number written as tel:+92... so phones offer to call it." },
+      { q: "What does the error correction level do?", a: "It adds backup data so the code still scans if part of it is dirty or damaged. Higher levels survive more damage but make the pattern denser, so very long text may no longer fit." },
+      { q: "Which size should I download?", a: "256 pixels is fine on screen. Choose 512 or 1,024 pixels for print, so the edges stay sharp on paper, posters and packaging." },
+      { q: "Why will my long text not generate?", a: "A QR code has a fixed capacity. Long text needs a denser pattern, and past the limit it cannot be encoded at all. Shorten the text, or lower the error correction level, and try again." },
+      { q: "Is my text uploaded to a server?", a: "No. The QR code is drawn in your browser. Your text or link never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up and no watermark on the downloaded PNG." }
+    ],
+    related: ["image-compressor", "image-resizer", "jpg-to-png-converter", "webp-converter"]
+  },
+  {
+    slug: "webp-converter", name: "WebP Converter", category: "image-tools",
+    title: "Free WebP Converter Online",
+    description: "Convert JPG, PNG or GIF images to WebP in your browser with a quality slider, compare the file size before and after, and download it. Free, no upload.",
+    keywords: "webp converter, convert to webp, jpg to webp, png to webp, image to webp converter, webp converter online free",
+    howTo: ["Choose a JPG, PNG, GIF, BMP or WebP image up to 20 MB.", "Move the quality slider — 80 is a sensible start for photos.", "Click Convert to WebP and compare the new file size.", "Download the WebP image."],
+    formats: "Input: JPG, PNG, GIF, BMP or WebP up to 20 MB. Output: one WebP image at the same dimensions. Animation is not preserved — an animated GIF converts its first frame only. Transparency from a PNG is kept.",
+    examples: ["A 900 KB JPG product photo at quality 80 → a WebP file that is usually much smaller at similar visual quality.", "A PNG logo with a transparent background → a WebP that keeps the transparency."],
+    faqs: [
+      { q: "Why convert images to WebP?", a: "WebP files are usually smaller than JPG or PNG files of similar quality, so pages load faster. Modern browsers support WebP, which makes it a practical default for website images." },
+      { q: "Does converting to WebP lose quality?", a: "At quality settings below 100, WebP uses lossy compression like JPG, so some detail is discarded to save space. Quality 100 keeps the most detail but is not guaranteed to be fully lossless in the browser." },
+      { q: "What happens to an animated GIF?", a: "Only the first frame is converted. The browser canvas this tool uses cannot keep GIF animation, so use a dedicated GIF tool if the animation matters." },
+      { q: "Is transparency kept?", a: "Yes. If your PNG has a transparent background, the WebP output keeps it. JPG files have no transparency to keep." },
+      { q: "Which quality setting should I use?", a: "Start at 80 for photos and check the preview at full size. Lower it for smaller files, raise it if you see blur or blocky patches around edges and text." },
+      { q: "Is my image uploaded to a server?", a: "No. Conversion uses the Canvas API in your browser. Your image never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." }
+    ],
+    related: ["image-compressor", "jpg-to-png-converter", "image-resizer", "qr-code-generator"]
+  },
+  {
+    slug: "meta-tag-generator", name: "Meta Tag Generator", category: "seo-tools",
+    title: "Free Meta Tag Generator Online",
+    description: "Build title, description, Open Graph and Twitter meta tags for your page from a simple form, then copy or download the ready HTML. Free, right in your browser.",
+    keywords: "meta tag generator, meta tags generator, open graph generator, og tag generator, twitter card generator, seo meta tags",
+    howTo: ["Enter your page title and meta description.", "Add the page URL, share image URL and site name.", "Choose the page type, robots setting and Twitter card type.", "Click Generate Meta Tags, then copy or download the HTML."],
+    formats: "Form input: title, description, URLs and display options. Output: ready-to-paste HTML — title, description, canonical, robots, Open Graph and Twitter tags. Empty fields are left out instead of guessed.",
+    examples: ["A bakery homepage title and description → a full tag set with og:title, og:description and a summary_large_image Twitter card.", "A draft page set to noindex, follow → a robots tag that keeps it out of search results while links still count."],
+    faqs: [
+      { q: "Where do I paste the generated tags?", a: "Inside the <head> section of your page's HTML, before the closing </head> tag. Replace any existing title or description tags so the page does not carry duplicates." },
+      { q: "What are Open Graph tags for?", a: "They tell Facebook, WhatsApp, LinkedIn and similar apps what title, description and image to show when someone shares your link. Without them, the app guesses from the page content." },
+      { q: "How long should the title and description be?", a: "Keep the title short enough to show in full — around 60 characters is a common guide. A description of about 150–160 characters usually fits the space search results allow. The tool warns you when you go past these guides." },
+      { q: "What does the robots setting do?", a: "It tells search engines whether to index the page and follow its links. Use index, follow for normal pages, and noindex for drafts, thank-you pages or anything you do not want in search results." },
+      { q: "Do meta tags guarantee better rankings?", a: "No. Clear titles and descriptions help search engines and people understand the page, and can earn more clicks, but no tag can guarantee a position." },
+      { q: "Is my page information uploaded?", a: "No. The tags are built in your browser from what you type. Nothing is sent to a server." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." }
+    ],
+    related: ["site-check", "access-check", "word-counter", "privacy-policy-terms-generator"]
+  },
+  {
+    slug: "json-formatter", name: "JSON Formatter and Validator", category: "text-tools",
+    title: "Free JSON Formatter Online",
+    description: "Format, validate and minify JSON in your browser with clear error line and column numbers, key counts and nesting depth shown. Free, private, no sign-up.",
+    keywords: "json formatter, json validator, format json online, json beautifier, json minify, validate json",
+    howTo: ["Paste your JSON into the box, or load the sample.", "Choose an indent of 2 spaces, 4 spaces or a tab.", "Click Format to pretty-print, Minify to compress, or Validate to check it.", "Copy or download the result."],
+    formats: "Text input: any JSON value — object, array, string, number, boolean or null. Output: formatted or minified JSON, or a validation result with the error line and column, total key count and nesting depth.",
+    examples: ["A one-line API response pasted in → readable JSON with 2-space indent and sorted structure you can scan.", "JSON with a missing comma → an error message naming the exact line and column to fix."],
+    faqs: [
+      { q: "What does the validator check?", a: "That the text is legal JSON: matched brackets, quoted keys, commas in the right places and valid values. When it is not, the tool reports the line and column where parsing failed." },
+      { q: "What is the difference between format and minify?", a: "Format adds line breaks and indentation so people can read the structure. Minify removes all unnecessary whitespace so the file is as small as possible for sending or storing." },
+      { q: "Does formatting change my data?", a: "No. Formatting only changes whitespace between tokens. Keys, values and their order stay exactly as they were." },
+      { q: "Why does my JSON fail validation?", a: "Common causes are trailing commas, single quotes instead of double quotes, unquoted keys, and comments — none of which JSON allows. The error line and column point at the first problem found." },
+      { q: "What do key count and depth mean?", a: "Key count is the total number of object keys at every level. Depth is how deeply objects and arrays nest inside each other. Both help you judge the size and shape of a payload quickly." },
+      { q: "Is my JSON uploaded to a server?", a: "No. Parsing and formatting run in your browser. Your JSON — including any keys or tokens inside it — never leaves your device." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." }
+    ],
+    related: ["text-case-converter", "word-counter", "csv-data-cleaner", "password-generator"]
+  },
+  {
+    slug: "password-generator", name: "Password Generator", category: "text-tools",
+    title: "Free Password Generator Online",
+    description: "Generate a strong random password in your browser with your choice of length and character types. Nothing is sent or stored anywhere. Free, no sign-up needed.",
+    keywords: "password generator, strong password generator, random password generator, secure password generator, create password online",
+    howTo: ["Choose a length — 16 characters or more is a good default.", "Tick the character types to include: lowercase, uppercase, numbers and symbols.", "Optionally exclude look-alike characters such as 0, O, 1 and l.", "Click Generate Password, then copy it into your password manager."],
+    formats: "Options input: length from 8 to 64 characters and four character types. Output: one random password with an entropy estimate in bits. Generated with crypto.getRandomValues in your browser; never sent or stored.",
+    examples: ["Length 16 with all four types → a password like a mix of letters, digits and symbols, with an entropy estimate above 90 bits.", "Length 24 with symbols off → a long letters-and-numbers password for a system that rejects symbols."],
+    faqs: [
+      { q: "How is the password generated?", a: "With crypto.getRandomValues, the browser's cryptographic random source — the same kind of randomness used for security keys. It is not Math.random, and the result is not predictable from earlier passwords." },
+      { q: "What does the entropy estimate mean?", a: "It estimates how many bits of randomness the password contains, based on its length and the size of the character pool. More bits means more guesses an attacker would need. It is an estimate for comparing settings, not a promise about any one password." },
+      { q: "How long should my password be?", a: "Use at least 16 characters where the site allows it, and a different password for every account. Length matters more than clever substitutions like replacing a with @." },
+      { q: "What are ambiguous characters?", a: "Characters that look alike in many fonts, such as 0 and O or 1, l and I. Excluding them helps when you must read or type the password by hand, at a small cost in pool size." },
+      { q: "Is the password stored anywhere?", a: "No. It exists only on this page until you copy it. Nothing is sent to a server, saved in browser storage, or logged. Save it in a password manager, then close the tab." },
+      { q: "Should I reuse this password on other sites?", a: "No. Generate a fresh one for each account, so a leak on one site cannot unlock the others. Turn on two-factor authentication where it is offered." },
+      { q: "Is it free?", a: "Yes, free with no sign-up." }
+    ],
+    related: ["json-formatter", "text-case-converter", "word-counter", "privacy-policy-terms-generator"]
   }
 ];
 
@@ -1195,6 +1292,7 @@ export const publicPages = [
   { path: "/blog/how-to-calculate-instagram-engagement", priority: 0.6, changeFrequency: "monthly" },
   { path: "/blog/how-to-resize-images-for-social-media", priority: 0.6, changeFrequency: "monthly" },
   { path: "/blog/word-count-and-character-count-explained", priority: 0.6, changeFrequency: "monthly" },
+  ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.6, changeFrequency: "monthly" })),
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "monthly" },

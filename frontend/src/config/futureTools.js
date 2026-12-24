@@ -1,4 +1,4 @@
-// 43 FUTURE tools — Stage 2/3 CANDIDATES ONLY. Do not build them in Stage 1,
+// 38 FUTURE tools — Stage 2/3 CANDIDATES ONLY. Do not build them in Stage 1,
 // do not list them as working tools, and do not create pages for them.
 // Priority after the 21 launch tools are stable: SEO tools first, then developer tools.
 // Built 2026-11-10 and removed from this list: Percentage Calculator,
@@ -12,11 +12,13 @@
 // CSV Data Cleaner (/tools/csv-data-cleaner), YouTube Title and Description
 // Analyzer (/tools/youtube-title-description-analyzer), Privacy Policy and
 // Terms Generator (/tools/privacy-policy-terms-generator).
+// Built 2026-12-24 (patch 091, owner-approved roadmap gap tools) and
+// removed from this list: QR Code Generator, WebP Converter, Meta Tag
+// Generator, JSON Formatter, Password Generator.
 // Each entry: name, pillar, stage ("2" or "3"), note.
 export const FUTURE_TOOLS = [
   // SEO tools (priority)
   { name: "Keyword Research Tool", pillar: "seo-intelligence", stage: "2", note: "Free Google research methods; never invent search volume." },
-  { name: "Meta Tag Generator", pillar: "seo-intelligence", stage: "2", note: "Title/description/OG preview." },
   { name: "Robots.txt Generator", pillar: "seo-intelligence", stage: "2", note: "Rule builder with validation." },
   { name: "XML Sitemap Generator", pillar: "seo-intelligence", stage: "2", note: "From a URL list." },
   { name: "Page Speed Checker", pillar: "seo-intelligence", stage: "2", note: "Needs backend fetch; show real measured data only." },
@@ -25,19 +27,15 @@ export const FUTURE_TOOLS = [
   { name: "Schema Markup Generator", pillar: "seo-intelligence", stage: "2", note: "JSON-LD builder, validated output." },
   { name: "Keyword Density Checker", pillar: "seo-intelligence", stage: "2", note: "Local text analysis." },
   // Developer tools (priority)
-  { name: "JSON Formatter", pillar: "productivity-developer-tools", stage: "2", note: "Validate + pretty-print, local only." },
   { name: "HTML/CSS Formatter", pillar: "productivity-developer-tools", stage: "2", note: "Local formatting." },
   { name: "Base64 Encoder/Decoder", pillar: "productivity-developer-tools", stage: "2", note: "Local only." },
   { name: "URL Encoder/Decoder", pillar: "productivity-developer-tools", stage: "2", note: "Local only." },
   { name: "UUID Generator", pillar: "productivity-developer-tools", stage: "2", note: "Crypto-random, local." },
-  { name: "Password Generator", pillar: "productivity-developer-tools", stage: "2", note: "Local only; never store." },
   { name: "Regex Tester", pillar: "productivity-developer-tools", stage: "2", note: "Local test bench." },
   { name: "Markdown Converter", pillar: "productivity-developer-tools", stage: "2", note: "Markdown to HTML preview." },
   { name: "Color Palette Generator", pillar: "file-media-tools", stage: "2", note: "Harmony rules + copy hex." },
-  { name: "QR Code Generator", pillar: "file-media-tools", stage: "2", note: "Local generation." },
   // Image / file tools
   { name: "Image Metadata Viewer", pillar: "file-media-tools", stage: "2", note: "EXIF read, local only." },
-  { name: "WebP Converter", pillar: "file-media-tools", stage: "2", note: "Canvas-based, local." },
   { name: "Image Cropper", pillar: "file-media-tools", stage: "2", note: "Local canvas crop." },
   { name: "Barcode Generator", pillar: "file-media-tools", stage: "3", note: "Local generation." },
   { name: "Currency Converter (rates note)", pillar: "productivity-developer-tools", stage: "3", note: "Needs a rates source; label the source and date." },

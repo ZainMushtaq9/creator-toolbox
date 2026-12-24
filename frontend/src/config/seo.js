@@ -9,7 +9,7 @@ export function pageMeta({ title, description, path, type = "website" }) {
   };
 }
 // WebApplication properties per schema.org (patch 074): every value
-// is true of all 60 tools — free with no sign-up, runs in the browser
+// is true of all 65 tools — free with no sign-up, runs in the browser
 // (JavaScript required), English UI, published by the Organization
 // entity. No ratings/reviews: none exist, none invented.
 // applicationCategory per tool category (patch 083): schema.org /

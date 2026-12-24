@@ -45,6 +45,7 @@ import {
 } from "../frontend/src/config/tools.js";
 import { COLLECTIONS, getCollection } from "../frontend/src/config/collections.js";
 import { ARTICLES, getArticle } from "../frontend/src/config/blog.js";
+import { GUIDES, getGuide, guidesForTool } from "../frontend/src/config/guides.js";
 import {
   pageMeta,
   webAppJsonLd,
@@ -68,14 +69,14 @@ const STATIC_PAGES = {
     description:
       "Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools.",
     h1: "Create. Optimize. Convert. Grow.",
-    lede: "CreatorToolbox is a free collection of 60 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
+    lede: "CreatorToolbox is a free collection of 65 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
   },
   "/tools": {
     title: "All Free Tools",
     description:
-      "Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+      "Browse all 65 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
     h1: "All Tools",
-    lede: "Browse all 60 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+    lede: "Browse all 65 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
   },
   "/workflows": {
     title: "Workflows — Connected Tool Sequences",
@@ -249,6 +250,13 @@ function routeMeta(path, base) {
       (guide
         ? `<h2>Related guide</h2><p><a href="${esc(withBase(base, `/blog/${guide.slug}`))}">${esc(guide.title)}</a> — ${esc(guide.description)}</p>`
         : "") +
+      (guidesForTool(tool.slug).length
+        ? `<h2>Comparison guides</h2><ul>` +
+          guidesForTool(tool.slug)
+            .map((g) => `<li><a href="${esc(withBase(base, `/guides/${g.slug}`))}">${esc(g.h1)}</a></li>`)
+            .join("") +
+          `</ul>`
+        : "") +
       `<h2>Related tools</h2><ul>` +
       related
         .map(
@@ -390,15 +398,75 @@ function routeMeta(path, base) {
       ],
     };
   }
+  // Comparison guides: /guides/<slug> (patch 092). Mirror of
+  // GuidePage.jsx visible structure from the same guides.js data:
+  // direct answer lede, sections with tables/lists, FAQs, tool links,
+  // related guides. BreadcrumbList + FAQPage JSON-LD, WebPage node is
+  // added by main() like every page.
+  if (path.startsWith("/guides/")) {
+    const guide = getGuide(path.slice("/guides/".length));
+    if (!guide) throw new Error(`unknown guide route: ${path}`);
+    const guideTools = (guide.tools || []).map(getTool).filter(Boolean);
+    const relatedGuides = (guide.relatedGuides || []).map(getGuide).filter(Boolean);
+    const body =
+      `<p>By CreatorToolbox · Updated December 2026</p>` +
+      guide.sections.map((sec) =>
+        `<h2>${esc(sec.h2)}</h2>` +
+        (sec.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("") +
+        (sec.table
+          ? `<table><caption>${esc(sec.table.caption)}</caption><thead><tr>` +
+            sec.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("") +
+            `</tr></thead><tbody>` +
+            sec.table.rows.map((row) =>
+              `<tr>` + row.map((cell, k) => k === 0
+                ? `<th scope="row">${esc(cell)}</th>`
+                : `<td>${esc(cell)}</td>`).join("") + `</tr>`
+            ).join("") +
+            `</tbody></table>`
+          : "") +
+        (sec.list ? `<ul>${sec.list.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : "")
+      ).join("") +
+      `<h2>Frequently asked questions</h2>${faqHtml(guide.faqs)}` +
+      (guideTools.length
+        ? `<h2>Tools for this job</h2><ul>` +
+          guideTools.map((t) => `<li><a href="${esc(withBase(base, `/tools/${t.slug}`))}">${esc(t.name)}</a> — ${esc(t.description)}</li>`).join("") +
+          `</ul>`
+        : "") +
+      (relatedGuides.length
+        ? `<h2>More comparison guides</h2><ul>` +
+          relatedGuides.map((g) => `<li><a href="${esc(withBase(base, `/guides/${g.slug}`))}">${esc(g.h1)}</a></li>`).join("") +
+          `</ul>`
+        : "");
+    return {
+      title: guide.title,
+      description: guide.description,
+      h1: guide.h1,
+      lede: guide.directAnswer,
+      body,
+      jsonLd: [
+        breadcrumbJsonLd(
+          crumbsFor([["Guides", "/blog"], [guide.h1, null]]).filter((c) => c.path),
+          path,
+        ),
+        faqJsonLd(guide.faqs, path),
+      ],
+      links: [
+        { href: "/blog", label: "Guides" },
+        ...guideTools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+        ...relatedGuides.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 })),
+      ],
+    };
+  }
   // Static pages (home, indexes, legal).
   const page = STATIC_PAGES[path];
   if (!page) throw new Error(`no metadata for route: ${path}`);
   let links;
   if (path === "/") links = [
-    { href: "/tools", label: "Browse all 60 free tools" },
+    { href: "/tools", label: "Browse all 65 free tools" },
     { href: "/workflows", label: "See workflows" },
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
     ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+    ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 })),
   ];
   else if (path === "/tools") links = [
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
@@ -406,8 +474,8 @@ function routeMeta(path, base) {
   ];
   else if (path === "/workflows") links = [{ href: "/workflows/youtube-creator", label: "YouTube Creator Workflow" }];
   else if (path === "/collections") links = COLLECTIONS.map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
-  else if (path === "/blog") links = ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title }));
-  else links = [{ href: "/tools", label: "Browse all 60 free tools" }];
+  else if (path === "/blog") links = [...ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title })), ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 }))];
+  else links = [{ href: "/tools", label: "Browse all 65 free tools" }];
   // Homepage keeps the WebSite + Organization JSON-LD already in the
   // shell. FAQPage is prerendered too (patch 067 audit: it was
   // client-only, so no-JS crawlers/AI answers never saw it) using the

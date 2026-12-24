@@ -12,6 +12,7 @@ const About = lazy(() => import("../pages/About.jsx"));
 const Contact = lazy(() => import("../pages/Contact.jsx"));
 const Blog = lazy(() => import("../pages/Blog.jsx"));
 const BlogArticle = lazy(() => import("../pages/BlogArticle.jsx"));
+const GuidePage = lazy(() => import("../pages/GuidePage.jsx"));
 const Legal = lazy(() => import("../pages/Legal.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
 const Workflows = lazy(() => import("../pages/Workflows.jsx"));
@@ -67,6 +68,7 @@ export default function Router() {
         <Route path="/seo/experiments" element={<SeoExperiments />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
+        <Route path="/guides/:slug" element={<GuidePage />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<Legal page="privacy" />} />

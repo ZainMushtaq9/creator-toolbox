@@ -5,6 +5,7 @@ import SeoHead from "./SeoHead.jsx";
 import AdSlot from "./AdSlot.jsx";
 import { getCategory, relatedTools } from "../config/tools.js";
 import { ARTICLES } from "../config/blog.js";
+import { guidesForTool } from "../config/guides.js";
 import { webAppJsonLd, breadcrumbJsonLd, faqJsonLd, howToJsonLd } from "../config/seo.js";
 import { trackEvent } from "../services/analytics.js";
 
@@ -21,6 +22,7 @@ export default function ToolPageLayout({ tool, children }) {
   const related = relatedTools(tool);
   // The blog guide written for this tool, if one exists (blog.js `tool`).
   const guide = ARTICLES.find((a) => a.tool === tool.slug);
+  const comparisonGuides = guidesForTool(tool.slug);
   const boxRef = useRef(null);
   const startedRef = useRef(false);
   const completedRef = useRef(false);
@@ -105,6 +107,16 @@ export default function ToolPageLayout({ tool, children }) {
           <section aria-labelledby="related-guide">
             <h2 id="related-guide">Related guide</h2>
             <p><Link to={`/blog/${guide.slug}`}>{guide.title}</Link> — {guide.description}</p>
+          </section>
+        )}
+        {comparisonGuides.length > 0 && (
+          <section aria-labelledby="comparison-guides">
+            <h2 id="comparison-guides">Comparison guides</h2>
+            <ul>
+              {comparisonGuides.map((g) => (
+                <li key={g.slug}><Link to={`/guides/${g.slug}`}>{g.h1}</Link></li>
+              ))}
+            </ul>
           </section>
         )}
         <section aria-labelledby="related">
