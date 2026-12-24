@@ -52,6 +52,7 @@ import {
   breadcrumbJsonLd,
   itemListJsonLd,
   blogPostingJsonLd,
+  guideArticleJsonLd,
   blogJsonLd,
   faqJsonLd,
   howToJsonLd,
@@ -448,6 +449,7 @@ function routeMeta(path, base) {
           crumbsFor([["Guides", "/blog"], [guide.h1, null]]).filter((c) => c.path),
           path,
         ),
+        guideArticleJsonLd(guide),
         faqJsonLd(guide.faqs, path),
       ],
       links: [

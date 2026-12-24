@@ -285,6 +285,44 @@ export function blogPostingJsonLd(article) {
     }
   };
 }
+// Article node for comparison guides (patch 093, schema.org
+// Article + Google Search Central Article structured data): the
+// 10 /guides/<slug> pages are articles but carried only
+// BreadcrumbList + FAQPage. headline/description/datePublished
+// come from guides.js (published = real go-live date, patch 092),
+// wordCount is counted from the guide's own visible text
+// (direct answer, headings, paragraphs, lists, table cells, FAQ
+// questions/answers) — never estimated. Author is the
+// Organization, matching the visible "By CreatorToolbox" byline.
+// No image property, same reasoning as patch 084: guides have no
+// representative image and the branded og-image is not one.
+export function guideArticleJsonLd(guide) {
+  const parts = [guide.directAnswer || ""];
+  for (const sec of guide.sections || []) {
+    parts.push(sec.h2 || "", ...(sec.paragraphs || []), ...(sec.list || []));
+    if (sec.table) {
+      parts.push(sec.table.caption || "", ...(sec.table.head || []));
+      for (const row of sec.table.rows || []) parts.push(...row);
+    }
+  }
+  for (const f of guide.faqs || []) parts.push(f.q, f.a);
+  const url = `${SITE_URL}/guides/${guide.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.h1,
+    description: guide.description,
+    url,
+    datePublished: guide.published,
+    wordCount: parts.join(" ").split(/\s+/).filter(Boolean).length,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID }
+  };
+}
 // WebPage node per page (patch 076, schema.org WebPage): every page
 // declares itself once, with its own @id, pointing isPartOf at the
 // WebSite entity (patch 065) so search/AI systems read one connected
@@ -336,5 +374,7 @@ export function webPageJsonLd({ title, description, path }) {
     node.mainEntity = { "@id": `${url}#webapplication` };
   else if (/^\/blog\/[^/]+$/.test(path))
     node.mainEntity = { "@id": `${url}#blogposting` };
+  else if (/^\/guides\/[^/]+$/.test(path))
+    node.mainEntity = { "@id": `${url}#article` };
   return node;
 }

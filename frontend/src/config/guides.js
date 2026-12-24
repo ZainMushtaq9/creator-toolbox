@@ -4,6 +4,7 @@
 export const GUIDES = [
   {
     slug: "jpg-vs-png-vs-webp",
+    published: "2026-12-24",
     title: "JPG vs PNG vs WebP: Which Format to Use",
     h1: "JPG vs PNG vs WebP — which format for which job",
     description: "JPG, PNG or WebP? Compare lossy and lossless formats, transparency and typical file size, then pick the right format for photos, logos and web images.",
@@ -65,6 +66,7 @@ export const GUIDES = [
   },
   {
     slug: "compress-vs-resize-image",
+    published: "2026-12-24",
     title: "Compress vs Resize an Image: Which to Use",
     h1: "Compress vs resize an image — which one you actually need",
     description: "Compressing shrinks file size in KB, resizing changes pixel dimensions. Learn which job you need, when to do both, and in what order for a clear result.",
@@ -126,6 +128,7 @@ export const GUIDES = [
   },
   {
     slug: "youtube-tags-vs-hashtags",
+    published: "2026-12-24",
     title: "YouTube Tags vs Hashtags Explained",
     h1: "YouTube tags vs hashtags — what each field does",
     description: "YouTube tags and hashtags sit in different fields and do different jobs. Compare the 500-character tags field with hashtags, plus title and description tips.",
@@ -180,6 +183,7 @@ export const GUIDES = [
   },
   {
     slug: "thumbnail-size-guide",
+    published: "2026-12-24",
     title: "Thumbnail Size Guide in Pixels",
     h1: "Thumbnail size guide — YouTube, Instagram and TikTok dimensions in px",
     description: "YouTube thumbnails are 1280 x 720 px, Instagram posts start at 1080 px wide and vertical video is 1080 x 1920. Compare every size and ratio in one table.",
@@ -236,6 +240,7 @@ export const GUIDES = [
   },
   {
     slug: "merge-pdf-vs-split-pdf",
+    published: "2026-12-24",
     title: "Merge PDF vs Split PDF Explained",
     h1: "Merge PDF vs split PDF — common document jobs explained",
     description: "Merge PDF joins files into one document, split PDF pulls pages out. Compare common document jobs, page order, page ranges and when to compress the result.",
@@ -297,6 +302,7 @@ export const GUIDES = [
   },
   {
     slug: "pdf-to-word-vs-ocr-pdf",
+    published: "2026-12-24",
     title: "PDF to Word vs OCR PDF Explained",
     h1: "PDF to Word vs OCR PDF — text layer vs scanned pages",
     description: "PDF to Word extracts an existing text layer into editable paragraphs. OCR reads scanned pages with no text layer. Compare both routes and their limits here.",
@@ -352,6 +358,7 @@ export const GUIDES = [
   },
   {
     slug: "emi-vs-compound-interest",
+    published: "2026-12-24",
     title: "EMI vs Compound Interest Explained",
     h1: "EMI vs compound interest — loan cost vs savings growth",
     description: "EMI spreads a loan into equal monthly payments, while compound interest grows savings over time. Compare formulas, worked examples and total cost versus growth.",
@@ -407,6 +414,7 @@ export const GUIDES = [
   },
   {
     slug: "word-count-vs-character-count",
+    published: "2026-12-24",
     title: "Word Count vs Character Count",
     h1: "Word count vs character count — limits that matter per platform",
     description: "Word count measures length, character count measures space in a field. Compare platform limits for titles, bios and captions, with spaces counted correctly.",
@@ -464,6 +472,7 @@ export const GUIDES = [
   },
   {
     slug: "instagram-caption-vs-bio-vs-hashtags",
+    published: "2026-12-24",
     title: "Instagram Caption, Bio and Hashtags",
     h1: "Instagram caption vs bio vs hashtags — where each text goes",
     description: "An Instagram caption describes one post, the bio describes your profile in 150 characters, and hashtags label topics. Compare where each text belongs.",
@@ -519,6 +528,7 @@ export const GUIDES = [
   },
   {
     slug: "site-check-vs-accessibility-check",
+    published: "2026-12-24",
     title: "Site Check vs Accessibility Check",
     h1: "Site check vs accessibility check — what each audit covers",
     description: "A site check reviews on-page SEO basics, an accessibility check reviews barriers for disabled users. Compare the exact checks, scores and limits of each audit.",

@@ -3,7 +3,7 @@ import SeoHead from "../components/SeoHead.jsx";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import { getGuide, GUIDES } from "../config/guides.js";
 import { getTool } from "../config/tools.js";
-import { breadcrumbJsonLd, faqJsonLd } from "../config/seo.js";
+import { breadcrumbJsonLd, faqJsonLd, guideArticleJsonLd } from "../config/seo.js";
 
 // Comparison/guide pages (patch 092, owner-approved roadmap step 6
 // adaptation): unique honest comparisons of our own tools and formats.
@@ -28,6 +28,7 @@ export default function GuidePage() {
   ];
   const jsonLd = [
     breadcrumbJsonLd(crumbs.filter((c) => c.path), path),
+    guideArticleJsonLd(guide),
     faqJsonLd(guide.faqs, path)
   ];
   const tools = (guide.tools || []).map(getTool).filter(Boolean);
