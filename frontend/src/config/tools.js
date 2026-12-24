@@ -54,7 +54,7 @@ export const TOOLS = [
     slug: "youtube-hashtag-generator", name: "YouTube Hashtag Generator", category: "youtube-tools",
     title: "Free YouTube Hashtag Generator Online",
     description: "Generate relevant YouTube hashtags from your topic — ready to copy — so viewers can discover your video. Use up to 15 per video; YouTube ignores extras.",
-    keywords: "youtube hashtag generator, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
+    keywords: "youtube hashtag generator, youtube hashtags generator, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
     howTo: ["Enter your video topic.", "Click Generate Hashtags.", "Copy the hashtags and paste them into your description or title area."],
     formats: "Text output. Use up to 15 hashtags per video; YouTube ignores extras beyond that.",
     examples: ["Topic: home workout → #HomeWorkout #FitnessAtHome #NoEquipmentWorkout", "Topic: street food → #StreetFood #FoodVlog #Foodie"],
@@ -64,7 +64,8 @@ export const TOOLS = [
       { q: "Do hashtags guarantee discovery?", a: "No. They help categorise a video, but titles, thumbnails and watch time matter far more." },
       { q: "Is my topic uploaded anywhere?", a: "No, everything runs locally in your browser." },
       { q: "Can I use these hashtags for YouTube Shorts?", a: "Yes. The same hashtags work for Shorts — keep them short and relevant to the video, and put the most important one first." },
-      { q: "Where can I find YouTube hashtags to copy and paste?", a: "Right here — enter your topic and this tool generates video hashtags you can copy and paste into your description or title area. Keep them relevant to the video, and use no more than 15 per video." }
+      { q: "Where can I find YouTube hashtags to copy and paste?", a: "Right here — enter your topic and this tool generates video hashtags you can copy and paste into your description or title area. Keep them relevant to the video, and use no more than 15 per video." },
+      { q: "How does this YouTube hashtags generator work?", a: "Enter your video topic and click Generate Hashtags. The tool builds copy-ready hashtags from hand-written templates — not AI — and nothing is uploaded. Use up to 15 per video; YouTube ignores extras." }
     ],
     related: ["youtube-tag-generator", "youtube-title-generator", "instagram-hashtag-generator", "tiktok-hashtag-generator"]
   },
@@ -95,7 +96,7 @@ export const TOOLS = [
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG at exactly 1280 × 720 px. File size limit: 20 MB.",
     examples: ["A phone photo resized to a crisp 1280 × 720 thumbnail.", "A wide screenshot fitted to thumbnail size without stretching."],
     faqs: [
-      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
+      { q: "What image formats can I turn into a YouTube thumbnail?", a: "Upload a JPG, PNG or WebP image up to 20 MB. The tool outputs a JPG or PNG at exactly 1280 × 720 pixels, processed locally in your browser." },
       { q: "Is my image uploaded to a server?", a: "No. Resizing happens locally with the Canvas API. Your image never leaves your device." },
       { q: "What size does YouTube recommend?", a: "The standard YouTube thumbnail size is 1280 × 720 pixels (16:9). This tool resizes your image to a 1280x720 thumbnail at exactly that size, ready to upload." },
       { q: "Will the image be stretched?", a: "No. Cover mode crops the edges to fill the frame; contain mode keeps the whole image with padding." },
@@ -341,7 +342,7 @@ export const TOOLS = [
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG. High-quality resize via the Pica library, loaded on demand.",
     examples: ["A 4000 × 3000 photo resized to 1200 × 900 for a blog.", "A square profile picture cropped to 500 × 500."],
     faqs: [
-      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
+      { q: "What image formats does the resizer accept?", a: "Upload a JPG, PNG or WebP image and download the resized file as JPG or PNG. Resizing happens locally in your browser, so your image is never uploaded." },
       { q: "Is my image uploaded to a server?", a: "No. Resizing happens locally in your browser." },
       { q: "What does maintain aspect ratio do?", a: "It locks the width-to-height proportion, so entering a width automatically sets the matching height and the image is never stretched." },
       { q: "Fit vs crop — what is the difference?", a: "Fit keeps the whole image inside the target size with padding; crop fills the target size and trims the edges." },
@@ -363,7 +364,7 @@ export const TOOLS = [
     formats: "Input: JPG/JPEG. Output: PNG. Note: converting JPG to PNG does not restore quality lost in JPG compression, and PNG files are usually larger.",
     examples: ["A JPG photo converted to PNG for use in a design tool that needs PNG.", "A JPG logo converted to PNG before adding transparency in an editor."],
     faqs: [
-      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
+      { q: "Does converting JPG to PNG add transparency?", a: "No. A JPG has no transparent areas, so the PNG keeps the same solid background. Conversion changes the format only — it cannot restore detail or create transparency that was not in the original." },
       { q: "Is my image uploaded to a server?", a: "No. Conversion uses the Canvas API locally in your browser." },
       { q: "Will PNG look better than the JPG?", a: "No — conversion cannot add back detail lost when the JPG was compressed. PNG is lossless from this point on, but the starting quality stays the same." },
       { q: "Why is the PNG larger?", a: "PNG is a lossless format, so it stores more data than a compressed JPG. That is normal." },
@@ -896,7 +897,7 @@ export const TOOLS = [
     formats: "Input: JPG or PNG images (up to 20, 20 MB each). Output: one PDF, one image per A4 page, scaled to fit with a margin.",
     examples: ["Phone photos of handwritten notes turned into one PDF to share.", "Scanned receipts combined into a single PDF for expenses."],
     faqs: [
-      { q: "How do I compress an image to 50 KB or 20 KB?", a: "Upload your JPG, PNG or WebP image, tap the 50 KB or 20 KB button (or enter a custom KB target), then click Compress Image and download. Very small targets can reduce visible quality, especially for large photos. Compression runs entirely in your browser, so your image is never uploaded." },
+      { q: "What size is each PDF page?", a: "Each image is placed on its own A4 page, scaled to fit with a margin, so portrait and landscape images both fit without cropping." },
       { q: "Is my image uploaded to a server?", a: "No. Conversion runs entirely in your browser." },
       { q: "What image formats work?", a: "JPG and PNG. Each image becomes one A4 page, scaled to fit with a margin." },
       { q: "Can I change the page order?", a: "Yes. Use the up and down arrows to reorder the images before converting." },
