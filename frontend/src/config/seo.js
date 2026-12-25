@@ -273,6 +273,12 @@ export function blogPostingJsonLd(article) {
     description: article.description,
     datePublished: article.date,
     wordCount: (article.body || []).join(" ").split(/\s+/).filter(Boolean).length,
+    // isAccessibleForFree (patch 095, schema.org CreativeWork +
+    // Google paywalled-content structured data): the article is
+    // readable by everyone — no paywall, subscription or
+    // registration — so the flag is declared true instead of left
+    // for crawlers to guess. Same for guide Articles below.
+    isAccessibleForFree: true,
     inLanguage: "en",
     isPartOf: { "@id": BLOG_ID },
     mainEntityOfPage: { "@id": `${SITE_URL}/blog/${article.slug}#webpage` },
@@ -322,6 +328,9 @@ export function guideArticleJsonLd(guide) {
     url,
     datePublished: guide.published,
     wordCount: parts.join(" ").split(/\s+/).filter(Boolean).length,
+    // isAccessibleForFree (patch 095): see blogPostingJsonLd —
+    // guides are free to read, no paywall or registration.
+    isAccessibleForFree: true,
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: { "@id": `${url}#webpage` },
