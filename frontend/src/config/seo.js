@@ -46,6 +46,12 @@ export function webAppJsonLd(tool) {
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript. Requires HTML5.",
     isAccessibleForFree: true,
+    // featureList (patch 094, schema.org SoftwareApplication):
+    // features/modules this application provides. First entry mirrors
+    // the visible "Supported formats and limitations" line (tools.js
+    // formats) exactly, limits included; second is true of all 65
+    // tools. Nothing is claimed here that the page does not show.
+    featureList: [tool.formats, "Free to use, no sign-up required"],
     inLanguage: "en",
     image: `${SITE_URL}/og-image.png`,
     publisher: { "@id": ORGANIZATION_ID },
