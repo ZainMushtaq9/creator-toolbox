@@ -280,6 +280,14 @@ export function blogPostingJsonLd(article) {
     // for crawlers to guess. Same for guide Articles below.
     isAccessibleForFree: true,
     inLanguage: "en",
+    // mentions (patch 096, schema.org CreativeWork/mentions): the
+    // article references and links one real tool (blog.js tool
+    // slug), so the BlogPosting points at that tool's
+    // WebApplication entity (@id from patch 087) instead of
+    // leaving the connection as a plain visible link only.
+    ...(article.tool
+      ? { mentions: [{ "@id": `${SITE_URL}/tools/${article.tool}#webapplication` }] }
+      : {}),
     isPartOf: { "@id": BLOG_ID },
     mainEntityOfPage: { "@id": `${SITE_URL}/blog/${article.slug}#webpage` },
     author: {
@@ -332,6 +340,12 @@ export function guideArticleJsonLd(guide) {
     // guides are free to read, no paywall or registration.
     isAccessibleForFree: true,
     inLanguage: "en",
+    // mentions (patch 096): see blogPostingJsonLd — each guide
+    // references and links its tools (guides.js tools list), so
+    // the Article points at those WebApplication entities.
+    mentions: (guide.tools || []).map((slug) => ({
+      "@id": `${SITE_URL}/tools/${slug}#webapplication`
+    })),
     isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: { "@id": `${url}#webpage` },
     author: { "@id": ORGANIZATION_ID },
