@@ -32,6 +32,10 @@ export const TOOLS = [
       { q: "Where can I find video title ideas for my next video?", a: "Enter your topic here — this generator gives you video title ideas in four styles (how-to, list, curiosity or question) that you can copy and adapt to fit your video." },
       { q: "Is this a YouTube video title generator?", a: "Yes. It turns your topic into catchy YouTube titles and YouTube title ideas using hand-written templates — free, instant and private, with nothing uploaded to a server." }
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "youtube-thumbnail-resizer", anchor: "free thumbnail resizer", before: "Title and thumbnail work as one unit, so after picking a title, fit the artwork with the ", after: " before you upload." },
+    ],
     related: ["youtube-description-generator", "youtube-hashtag-generator", "youtube-tag-generator", "youtube-shorts-title-generator"]
   },
   {
@@ -49,6 +53,10 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up." },
       { q: "How long can a YouTube description be?", a: "YouTube allows up to 5,000 characters. Only the first 1–2 lines (about 150 characters) show in search results, so put the topic and the benefit first." },
       { q: "Can I use this as a YouTube description template?", a: "Yes. This tool works as a YouTube description template and a video description template in one — it gives you a structured layout with a hook, summary, timestamps placeholder and call to action that you can reuse for every video." }
+    ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "word-counter", anchor: "word counter", before: "Descriptions have a character limit, so run the finished text through the ", after: " to count characters before pasting it into YouTube Studio." },
     ],
     related: ["youtube-title-generator", "youtube-hashtag-generator", "youtube-tag-generator", "word-counter"]
   },
@@ -126,6 +134,10 @@ export const TOOLS = [
       { q: "How do I find the aspect ratio of an image?", a: "Enter the image's width and height and the calculator shows the simplified ratio — for example 1920 × 1080 becomes 16:9." },
       { q: "Does this work as a 16:9 calculator, or as an image aspect ratio calculator?", a: "Both. It works as a 16:9 calculator, a 9:16 calculator, a 4:3 calculator and a 21:9 calculator — enter a width and height, or pick a preset ratio, and it works out the other side and the simplified ratio for any video or image size." }
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "youtube-thumbnail-resizer", anchor: "thumbnail size converter", before: "Once you know the frame is 16:9, the ", after: " fits your image to the 1280 × 720 pixels YouTube recommends." },
+    ],
     related: ["youtube-thumbnail-resizer", "instagram-post-size-calculator", "image-resizer", "youtube-earnings-calculator"]
   },
   {
@@ -182,6 +194,10 @@ export const TOOLS = [
       { q: "Can I use these captions for Reels?", a: "Yes. The same captions work for Reels — keep the hook in the first line, since only about the first 125 characters show before the “more” cut." },
       { q: "Where can I find caption ideas for Instagram?", a: "Use this generator to get caption ideas for posts and Reels — enter your topic, pick a mood, and copy the line that fits. These captions for Instagram work as an Instagram Reels caption too: keep the hook in the first line, since only about the first 125 characters show before the “more” cut." }
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "word-counter", anchor: "character counter", before: "Captions are cut off in the feed, so check the length with the ", after: " and trim the opening line if it runs long." },
+    ],
     related: ["instagram-hashtag-generator", "instagram-bio-generator", "tiktok-caption-generator", "instagram-engagement-calculator"]
   },
   {
@@ -234,6 +250,10 @@ export const TOOLS = [
       { q: "Does Instagram compress my photos?", a: "Yes, Instagram compresses uploads, so starting from the recommended size gives the best result." },
       { q: "Is this calculator free?", a: "Yes, free with no sign-up." },
       { q: "What are the Instagram dimensions for an image, a Story and a Reel?", a: "The Instagram dimensions in this calculator are: Instagram image size 1080 × 1080 for a square feed post (or 1080 × 1350 portrait), Instagram story size 1080 × 1920 (9:16), and Instagram reel size 1080 × 1920 (9:16). Pick the format first, then resize your image to match before uploading." }
+    ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail size tool", before: "Posting the same artwork on YouTube as well? Use the ", after: " to fit it to 1280 × 720." },
     ],
     related: ["image-resizer", "video-aspect-ratio-calculator", "youtube-thumbnail-resizer", "instagram-engagement-calculator"]
   },
@@ -355,6 +375,11 @@ export const TOOLS = [
       { q: "Is this a photo resizer?", a: "Yes. Upload an image, enter a target width and/or height, and download the resized file. Resizing happens locally in your browser, with no sign-up." },
       { q: "Can I resize photo online for free?", a: "Yes. The tool is free with no sign-up, and resizing happens locally in your browser." },
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "image-compressor", anchor: "compress the image online", before: "Resizing changes the pixel dimensions, not the file weight. If the resized image is still too heavy to upload, ", after: " to shrink the file size while keeping the new dimensions." },
+      { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail resizer", before: "For a YouTube thumbnail you do not need to type the dimensions yourself — the ", after: " fits any image to exactly 1280 × 720." },
+    ],
     related: ["image-compressor", "jpg-to-png-converter", "youtube-thumbnail-resizer", "instagram-post-size-calculator"]
   },
   {
@@ -376,6 +401,10 @@ export const TOOLS = [
       { q: "Is this a JPEG to PNG converter?", a: "Yes. JPG and JPEG are the same format with a different file extension, so JPEG files work in this converter too." },
       { q: "Can I convert JPEG to PNG here?", a: "Yes. Upload a JPEG image, click Convert to PNG, and download the PNG file. The PNG is lossless from this point on, but it cannot add back detail lost when the JPG was compressed." },
       { q: "Is this JPEG to PNG converter free?", a: "Yes — this JPEG to PNG converter is free with no sign-up. Upload a JPG or JPEG image, click Convert to PNG, and download the PNG file. Conversion runs locally in your browser, so your image is never uploaded." }
+    ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "image-compressor", anchor: "reduce the image file size", before: "PNG files are often larger than the JPG they came from. If the converted file is too big to upload, ", after: " with the compressor instead of converting back and forth." },
     ],
     related: ["image-compressor", "image-resizer", "youtube-thumbnail-resizer", "word-counter", "webp-converter"]
   },
@@ -421,6 +450,10 @@ export const TOOLS = [
       { q: "Can I use this as a title case converter?", a: "Yes. Click Title Case to capitalise each word of your text. For formal titles, check style-guide rules for small words before publishing." },
       { q: "Can I use this as a sentence case converter?", a: "Yes. Click Sentence case to capitalise only the first letter of each sentence \u2014 the rest stays lowercase." },
       { q: "Can I use this as an uppercase to lowercase converter?", a: "Yes. Paste text in capitals and click lowercase \u2014 for example, \u201cA SHOUTY HEADING\u201d becomes \u201ca shouty heading\u201d." },
+    ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "word-counter", anchor: "online word counter", before: "After converting the case, paste the result into the ", after: " to check the word and character count before you publish." },
     ],
     related: ["word-counter", "youtube-title-generator", "instagram-bio-generator", "youtube-description-generator", "json-formatter"]
   },
@@ -906,6 +939,10 @@ export const TOOLS = [
       { q: "How many images can I convert at once?", a: "Up to 20 images, 20 MB each." },
       { q: "Is it free?", a: "Yes, free with no sign-up." }
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "image-compressor", anchor: "compress each image first", before: "Large photos make a large PDF. If the finished PDF is too heavy to email, ", after: ", then build the PDF again from the smaller files." },
+    ],
     related: ["pdf-to-images", "merge-pdf", "image-compressor", "image-resizer"]
   },
   {
@@ -1201,6 +1238,10 @@ export const TOOLS = [
       { q: "Is my image uploaded to a server?", a: "No. Conversion uses the Canvas API in your browser. Your image never leaves your device." },
       { q: "Is it free?", a: "Yes, free with no sign-up." }
     ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "image-compressor", anchor: "compress the image", before: "WebP is usually smaller, but a large photo can still be heavy. To shrink it further, ", after: " to a target size in KB." },
+    ],
     related: ["image-compressor", "jpg-to-png-converter", "image-resizer", "qr-code-generator"]
   },
   {
@@ -1219,6 +1260,10 @@ export const TOOLS = [
       { q: "Do meta tags guarantee better rankings?", a: "No. Clear titles and descriptions help search engines and people understand the page, and can earn more clicks, but no tag can guarantee a position." },
       { q: "Is my page information uploaded?", a: "No. The tags are built in your browser from what you type. Nothing is sent to a server." },
       { q: "Is it free?", a: "Yes, free with no sign-up." }
+    ],
+    // Contextual in-body links to related tools (patch 097).
+    contextLinks: [
+      { slug: "word-counter", anchor: "word and character counter", before: "Drafting the title and description text first? The ", after: " counts it live, so you can keep each tag within the length search engines show." },
     ],
     related: ["site-check", "access-check", "word-counter", "privacy-policy-terms-generator"]
   },

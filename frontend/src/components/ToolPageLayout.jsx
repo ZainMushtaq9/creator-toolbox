@@ -84,6 +84,9 @@ export default function ToolPageLayout({ tool, children }) {
           <p>{tool.formats}</p>
           <h2>Example use cases</h2>
           <ul>{tool.examples.map((s, i) => (<li key={i}>{s}</li>))}</ul>
+          {(tool.contextLinks || []).map((l, i) => (
+            <p key={i}>{l.before}<Link to={`/tools/${l.slug}`}>{l.anchor}</Link>{l.after}</p>
+          ))}
         </section>
         <section aria-labelledby="tool-facts">
           <h2 id="tool-facts">Tool facts</h2>

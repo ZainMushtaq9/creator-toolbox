@@ -6,7 +6,7 @@ export default function About() {
     <div className="container section">
       <SeoHead title="About CreatorToolbox" description="CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI." path="/about" />
       <h1>About CreatorToolbox</h1>
-      <p className="lede">CreatorToolbox is a free, all-in-one tools platform for content creators and website owners. The idea is simple: the small jobs that slow creators down — a title, a caption, a resized image, a word count — should take seconds, not a new app install or a subscription.</p>
+      <p className="lede"><Link to="/">CreatorToolbox</Link> is a free, all-in-one tools platform for content creators and website owners. The idea is simple: the small jobs that slow creators down — a title, a caption, a resized image, a word count — should take seconds, not a new app install or a subscription.</p>
       <h2>Who it is for</h2>
       <p>Content creators first — YouTubers, Instagram and TikTok creators — and website owners second: bloggers, small businesses, students and developers who need reliable utilities without friction.</p>
       <h2>What makes it different</h2>

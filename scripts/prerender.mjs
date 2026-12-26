@@ -241,6 +241,12 @@ function routeMeta(path, base) {
       `<h2>Supported formats and limitations</h2><p>${esc(tool.formats)}</p>` +
       `<h2>Example use cases</h2>` +
       `<ul>${tool.examples.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` +
+      (tool.contextLinks || [])
+        .map(
+          (l) =>
+            `<p>${esc(l.before)}<a href="${esc(withBase(base, `/tools/${l.slug}`))}">${esc(l.anchor)}</a>${esc(l.after)}</p>`,
+        )
+        .join("") +
       `<h2>Tool facts</h2><table><tbody>` +
       `<tr><th scope="row">What it does</th><td>${esc(tool.description)}</td></tr>` +
       `<tr><th scope="row">Cost</th><td>Free — no subscription and no sign-up.</td></tr>` +

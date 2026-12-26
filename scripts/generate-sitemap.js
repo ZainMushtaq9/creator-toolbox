@@ -14,7 +14,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // 2026-12-15: patch 069 changed visible content (More articles /
 // Related guide interlinking) and the prerendered body on blog, tool
 // and home pages. LASTMOD is one global constant, so every URL moves.
-const LASTMOD = "2026-12-24";
+// 2026-12-26: patch 097 changed visible content (contextual internal
+// links) on 11 tool pages plus /about and /tools.
+const LASTMOD = "2026-12-26";
 // Image sitemap extension (Google Search Central "Image Sitemaps"):
 // each URL lists its og:image so image search can find the page's
 // representative image. Only image:loc — image:title/caption are
