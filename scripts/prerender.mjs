@@ -316,6 +316,7 @@ function routeMeta(path, base) {
             name: t.name,
             path: `/tools/${t.slug}`,
           })),
+          path,
         ),
       ],
       links: toolsByCategory(cat.slug).map((t) => ({
@@ -347,6 +348,7 @@ function routeMeta(path, base) {
             .map(getTool)
             .filter(Boolean)
             .map((t) => ({ name: t.name, path: `/tools/${t.slug}` })),
+          path,
         ),
       ],
       links: (col.tools || [])
@@ -502,6 +504,7 @@ function routeMeta(path, base) {
       itemListJsonLd(
         "All Free Tools",
         TOOLS.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })),
+        path,
       ),
     );
   else if (path === "/collections")
@@ -512,6 +515,7 @@ function routeMeta(path, base) {
           name: c.name,
           path: `/collections/${c.slug}`,
         })),
+        path,
       ),
     );
   else if (path === "/blog")
@@ -519,6 +523,7 @@ function routeMeta(path, base) {
       itemListJsonLd(
         "CreatorToolbox Blog",
         ARTICLES.map((a) => ({ name: a.title, path: `/blog/${a.slug}` })),
+        path,
       ),
       blogJsonLd(ARTICLES),
     );

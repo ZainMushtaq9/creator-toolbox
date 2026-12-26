@@ -17,7 +17,7 @@ export default function Category({ slug }) {
   const tools = toolsByCategory(slug);
   return (
     <div className="container section">
-      <SeoHead title={cat.name} description={cat.description} path={cat.path} jsonLd={itemListJsonLd(cat.name, tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })))} />
+      <SeoHead title={cat.name} description={cat.description} path={cat.path} jsonLd={itemListJsonLd(cat.name, tools.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })), cat.path)} />
       <Breadcrumb items={[{ name: "Home", path: "/" }, { name: "All Tools", path: "/tools" }, { name: cat.name, path: null }]} />
       <h1>{cat.name}</h1>
       <p className="lede">{cat.description}</p>

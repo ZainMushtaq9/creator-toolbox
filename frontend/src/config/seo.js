@@ -88,10 +88,24 @@ export function breadcrumbJsonLd(items, pagePath) {
 // index) so search engines and AI crawlers can read the page as an
 // ordered list of the real tools/articles it links to (schema.org
 // ItemList; Google carousel docs use the same position + url shape).
-export function itemListJsonLd(name, items) {
+export function itemListJsonLd(name, items, pagePath) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    // ItemList entity link (patch 098, schema.org ItemList): the
+    // list was a loose block with no identity. It now carries its
+    // own #itemlist @id, declares inLanguage, and points
+    // mainEntityOfPage at the page's WebPage @id (patch 076), so
+    // search/AI systems read the list as part of that page's
+    // graph — same pattern as FAQPage (patch 089). Items and
+    // order are unchanged; nothing is invented.
+    ...(pagePath
+      ? {
+          "@id": `${SITE_URL}${pagePath}#itemlist`,
+          inLanguage: "en",
+          mainEntityOfPage: { "@id": `${SITE_URL}${pagePath}#webpage` }
+        }
+      : {}),
     name,
     // itemListOrder (patch 088): positions run 1..n in the order the
     // page lists the items, so ascending is the true order type.

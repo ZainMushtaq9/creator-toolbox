@@ -6,7 +6,7 @@ import { itemListJsonLd } from "../config/seo.js";
 export default function Collections() {
   return (
     <div className="container section">
-      <SeoHead title="Tool Collections — Curated Kits" description="Curated tool kits for one job: YouTube Starter, Instagram Growth, Blogger SEO, Website Launch, Developer Starter, Image Optimization, Student Productivity and Small Business." path="/collections" jsonLd={itemListJsonLd("Tool Collections", COLLECTIONS.map((c) => ({ name: c.name, path: `/collections/${c.slug}` })))} />
+      <SeoHead title="Tool Collections — Curated Kits" description="Curated tool kits for one job: YouTube Starter, Instagram Growth, Blogger SEO, Website Launch, Developer Starter, Image Optimization, Student Productivity and Small Business." path="/collections" jsonLd={itemListJsonLd("Tool Collections", COLLECTIONS.map((c) => ({ name: c.name, path: `/collections/${c.slug}` })), "/collections")} />
       <h1>Collections</h1>
       <p className="lede">Curated bundles of existing tools for one job — pick your kit and follow the steps.</p>
       <div className="grid">
