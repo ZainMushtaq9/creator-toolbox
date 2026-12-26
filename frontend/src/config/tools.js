@@ -11,7 +11,7 @@ export const CATEGORIES = [
   { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Free text tools in your browser: count words, convert case, format JSON, generate passwords, clean CSV data and check a CV. No sign-up." },
   { slug: "calculator-tools", path: "/calculator-tools", name: "Calculator Tools", icon: "Calculator", description: "Free everyday calculators — percentages, age, BMI, loan EMI and unit conversion — that run in your browser with the formula shown." },
   { slug: "pdf-tools", path: "/pdf-tools", name: "PDF Tools", icon: "FileText", description: "Merge, split, compress, rotate, watermark, sign and convert PDF files in your browser — free, no sign-up, and nothing is ever uploaded to a server." },
-  { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO tools for your website — audit a page, check accessibility and generate meta tags, right in your browser." }
+  { slug: "seo-tools", path: "/seo-tools", name: "SEO Tools", icon: "Search", description: "Free SEO tools for your website — a small SEO toolbox to audit a page, check accessibility and generate meta tags, right in your browser." }
 ];
 
 export const TOOLS = [
@@ -64,7 +64,7 @@ export const TOOLS = [
     slug: "youtube-hashtag-generator", name: "YouTube Hashtag Generator", category: "youtube-tools",
     title: "Free YouTube Hashtag Generator Online",
     description: "Generate relevant YouTube hashtags from your topic — ready to copy — so viewers can discover your video. Use up to 15 per video; YouTube ignores extras.",
-    keywords: "youtube hashtag generator, youtube hashtags generator, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
+    keywords: "youtube hashtag generator, youtube hashtags generator, hashtag generator youtube, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
     howTo: ["Enter your video topic.", "Click Generate Hashtags.", "Copy the hashtags and paste them into your description or title area."],
     formats: "Text output. Use up to 15 hashtags per video; YouTube ignores extras beyond that.",
     examples: ["Topic: home workout → #HomeWorkout #FitnessAtHome #NoEquipmentWorkout", "Topic: street food → #StreetFood #FoodVlog #Foodie"],
@@ -298,7 +298,7 @@ export const TOOLS = [
     slug: "tiktok-caption-generator", name: "TikTok Caption Generator", category: "tiktok-tools",
     title: "Free TikTok Caption Generator Online",
     description: "Generate short TikTok captions from your topic — conversational, punchy and under the 2,200-character limit. Pick a funny, casual or informative tone.",
-    keywords: "tiktok caption generator, tiktok captions, tiktok caption ideas, caption for tiktok",
+    keywords: "tiktok caption generator, tik tok caption generator, tiktok captions, tik tok captions, tiktok caption ideas, caption for tiktok",
     howTo: ["Enter your video topic.", "Pick a tone (funny, casual or informative).", "Click Generate Captions.", "Copy one and add 3–5 hashtags."],
     formats: "Text output. TikTok captions can be up to 2,200 characters, but short captions usually perform better.",
     examples: ["Topic: morning coffee → “POV: the first sip hits different.”", "Topic: study tips → “Study smarter, not longer. Save this.”"],
@@ -308,7 +308,8 @@ export const TOOLS = [
       { q: "Can I use these on Reels or Shorts too?", a: "Yes, short casual captions transfer well across short-video platforms." },
       { q: "Is it free?", a: "Yes, free with no sign-up." },
       { q: "How long can a TikTok caption be?", a: "TikTok captions for videos can be up to 2,200 characters — that is the limit in TikTok's Content Posting API reference for the video caption field. The 4,000-character figure applies to photo-post descriptions, not video captions. Short captions of one or two lines usually work better than long ones." },
-      { q: "Where can I find TikTok caption ideas?", a: "Use this generator to get a caption for TikTok from your topic and tone — conversational, punchy and short. Try a few TikTok caption ideas, then copy the one that fits your video and add 3–5 hashtags." }
+      { q: "Where can I find TikTok caption ideas?", a: "Use this generator to get a caption for TikTok from your topic and tone — conversational, punchy and short. Try a few TikTok caption ideas, then copy the one that fits your video and add 3–5 hashtags." },
+      { q: "Is this tik tok caption generator free to use?", a: "Yes. This TikTok caption generator is free with no sign-up — enter your topic, pick a tone, and copy a caption. Everything runs in your browser." }
     ],
     related: ["tiktok-hook-generator", "tiktok-hashtag-generator", "instagram-caption-generator", "youtube-shorts-title-generator"]
   },
