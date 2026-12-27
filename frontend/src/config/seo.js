@@ -54,6 +54,13 @@ export function webAppJsonLd(tool) {
     featureList: [tool.formats, "Free to use, no sign-up required"],
     inLanguage: "en",
     image: `${SITE_URL}/og-image.png`,
+    // isPartOf (patch 100, schema.org CreativeWork/isPartOf): the
+    // tool declared its page and publisher but not the WebSite it
+    // belongs to, unlike BlogPosting/Article/WebPage nodes. Point
+    // at the WebSite @id (patch 065) so all 65 tools read as part
+    // of one site graph. Entity accuracy only, not a documented
+    // ranking signal.
+    isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORGANIZATION_ID },
     offers: {
       "@type": "Offer",
