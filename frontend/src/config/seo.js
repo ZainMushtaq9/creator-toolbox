@@ -84,7 +84,19 @@ export function breadcrumbJsonLd(items, pagePath) {
     // run 1..n from homepage to current page, so the order type is
     // ascending — declared instead of left for crawlers to guess.
     itemListOrder: "https://schema.org/ItemListOrderAscending",
-    ...(pagePath ? { "@id": `${SITE_URL}${pagePath}#breadcrumb` } : {}),
+    // Breadcrumb entity link (patch 102, schema.org BreadcrumbList):
+    // the trail carried its #breadcrumb @id (patch 086) but no
+    // language or page link, unlike FAQPage/ItemList/HowTo. Declare
+    // inLanguage and mainEntityOfPage -> the page's WebPage @id so
+    // search/AI systems read the trail as part of that page's graph.
+    // Items and order are unchanged; nothing is invented.
+    ...(pagePath
+      ? {
+          "@id": `${SITE_URL}${pagePath}#breadcrumb`,
+          inLanguage: "en",
+          mainEntityOfPage: { "@id": `${SITE_URL}${pagePath}#webpage` }
+        }
+      : {}),
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem", position: i + 1,
       name: it.name, item: `${SITE_URL}${it.path}`
