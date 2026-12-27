@@ -360,7 +360,7 @@ export const TOOLS = [
     slug: "image-resizer", name: "Image Resizer", category: "image-tools",
     title: "Free Image Resizer Online (No Upload)",
     description: "Resize images to exact dimensions with maintain-aspect-ratio, fit or crop options — processed locally, no upload. Enter width or height and download the result.",
-    keywords: "image resizer, resize image online, resize photo, photo resizer, resize photo online",
+    keywords: "image resizer, resize image online, resize photo, photo resizer, resize photo online, resize image for instagram without cropping online free",
     howTo: ["Upload an image (JPG, PNG or WebP).", "Enter a target width and/or height.", "Choose maintain aspect ratio, fit or crop.", "Download the resized image."],
     formats: "Input: JPG, PNG, WebP. Output: JPG or PNG. High-quality resize via the Pica library, loaded on demand.",
     examples: ["A 4000 × 3000 photo resized to 1200 × 900 for a blog.", "A square profile picture cropped to 500 × 500."],
@@ -375,11 +375,13 @@ export const TOOLS = [
       { q: "Can I resize photo files with this tool?", a: "Yes. Upload a JPG, PNG or WebP photo, enter a target width and/or height, choose maintain aspect ratio, fit or crop, and download the resized image." },
       { q: "Is this a photo resizer?", a: "Yes. Upload an image, enter a target width and/or height, and download the resized file. Resizing happens locally in your browser, with no sign-up." },
       { q: "Can I resize photo online for free?", a: "Yes. The tool is free with no sign-up, and resizing happens locally in your browser." },
+      { q: "How do I resize an image for Instagram without cropping it, free online?", a: "Use Fit mode — it keeps the whole image and adds white padding to reach the Instagram size, so nothing is cropped, and it is free with no sign-up. Upload your image, untick Maintain aspect ratio, enter 1080 × 1080 for a square post, 1080 × 1350 for portrait (4:5) or 1080 × 566 for landscape, choose Fit, then download. Resizing runs in your browser, so your image is never uploaded." },
     ],
     // Contextual in-body links to related tools (patch 097).
     contextLinks: [
       { slug: "image-compressor", anchor: "compress the image online", before: "Resizing changes the pixel dimensions, not the file weight. If the resized image is still too heavy to upload, ", after: " to shrink the file size while keeping the new dimensions." },
       { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail resizer", before: "For a YouTube thumbnail you do not need to type the dimensions yourself — the ", after: " fits any image to exactly 1280 × 720." },
+      { slug: "instagram-post-size-calculator", anchor: "Instagram post size calculator", before: "Not sure which Instagram size to enter above? The ", after: " lists the square, portrait, landscape and Story/Reel sizes before you resize." },
     ],
     related: ["image-compressor", "jpg-to-png-converter", "youtube-thumbnail-resizer", "instagram-post-size-calculator"]
   },
