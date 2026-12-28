@@ -226,6 +226,13 @@ export function websiteJsonLd() {
     alternateName: "Creator Toolbox",
     url: SITE_URL,
     description: "Free online tools for content creators, developers, designers, students and digital marketers.",
+    // WebSite inLanguage (patch 103, schema.org WebSite/CreativeWork):
+    // every page-level node already declares inLanguage en, but the
+    // site-level WebSite node did not. The whole site is English
+    // (html lang="en"), so declare it once here and in the static
+    // index.html mirror. Entity accuracy only, not a documented
+    // ranking signal.
+    inLanguage: "en",
     publisher: { "@id": ORGANIZATION_ID },
     // Real site search: /tools reads the q parameter (AllTools.jsx).
     potentialAction: {
