@@ -172,6 +172,14 @@ export function faqJsonLd(faqs, pagePath = "/") {
     "@type": "FAQPage",
     "@id": `${url}#faq`,
     inLanguage: "en",
+    // FAQPage isPartOf (patch 104, schema.org CreativeWork/isPartOf):
+    // FAQPage is a WebPage/CreativeWork subtype, and every other
+    // CreativeWork node (WebApplication, BlogPosting, guide Article,
+    // WebPage, Blog) already declares isPartOf -> WebSite; the FAQ
+    // node did not. Point it at the WebSite @id (patch 065) so the
+    // questions read as part of one site graph. Questions unchanged;
+    // entity accuracy only, not a documented ranking signal.
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: { "@id": `${url}#webpage` },
     mainEntity: (faqs || []).map((f) => ({
       "@type": "Question",
