@@ -94,6 +94,13 @@ export function breadcrumbJsonLd(items, pagePath) {
       ? {
           "@id": `${SITE_URL}${pagePath}#breadcrumb`,
           inLanguage: "en",
+          // Breadcrumb isPartOf (patch 106, schema.org
+          // CreativeWork/isPartOf): every other CreativeWork node
+          // (WebApplication 100, FAQPage 104, HowTo 105, WebPage,
+          // BlogPosting, guide Article, Blog) declares isPartOf ->
+          // WebSite; the breadcrumb trail did not. Items and order
+          // are unchanged; nothing is invented.
+          isPartOf: { "@id": WEBSITE_ID },
           mainEntityOfPage: { "@id": `${SITE_URL}${pagePath}#webpage` }
         }
       : {}),
