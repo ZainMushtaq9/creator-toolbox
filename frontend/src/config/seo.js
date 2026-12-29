@@ -151,6 +151,12 @@ export function howToJsonLd(tool) {
     name: `How to use the ${tool.name}`,
     description: tool.description,
     inLanguage: "en",
+    // HowTo isPartOf (patch 105, schema.org CreativeWork/isPartOf):
+    // HowTo is a CreativeWork subtype; every other CreativeWork node
+    // already declares isPartOf -> WebSite (WebApplication patch 100,
+    // FAQPage patch 104, BlogPosting, guide Article, WebPage, Blog),
+    // but the HowTo node did not. Steps unchanged, nothing invented.
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: { "@id": `${url}#webpage` },
     step: (tool.howTo || []).map((text, i) => ({
       "@type": "HowToStep",
