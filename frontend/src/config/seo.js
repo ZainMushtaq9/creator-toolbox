@@ -128,6 +128,12 @@ export function itemListJsonLd(name, items, pagePath) {
     ...(pagePath
       ? {
           "@id": `${SITE_URL}${pagePath}#itemlist`,
+          // ItemList url (patch 107, schema.org Thing/url): the
+          // list named its page only through @id/mainEntityOfPage;
+          // it now also declares the page's canonical url directly,
+          // like WebPage/Blog/BlogPosting nodes do. Items and
+          // order are unchanged; nothing is invented.
+          url: `${SITE_URL}${pagePath}`,
           inLanguage: "en",
           mainEntityOfPage: { "@id": `${SITE_URL}${pagePath}#webpage` }
         }
