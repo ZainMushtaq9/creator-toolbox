@@ -336,6 +336,12 @@ export function blogPostingJsonLd(article) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${SITE_URL}/blog/${article.slug}#blogposting`,
+    // BlogPosting url (patch 110, schema.org Thing/url): the main
+    // article node named its page only through @id/mainEntityOfPage,
+    // unlike the guide Article node and the Blog node's blogPost
+    // stubs, which both declare url directly. Declare the canonical
+    // article url here too; nothing is invented.
+    url: `${SITE_URL}/blog/${article.slug}`,
     headline: article.title,
     description: article.description,
     datePublished: article.date,
