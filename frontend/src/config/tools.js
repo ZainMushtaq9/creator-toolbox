@@ -63,19 +63,24 @@ export const TOOLS = [
   {
     slug: "youtube-hashtag-generator", name: "YouTube Hashtag Generator", category: "youtube-tools",
     title: "Free YouTube Hashtag Generator Online",
-    description: "Generate relevant YouTube hashtags from your topic — ready to copy — so viewers can discover your video. Use up to 15 per video; YouTube ignores extras.",
-    keywords: "youtube hashtag generator, youtube hashtags generator, hashtag generator youtube, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
+    description: "Generate relevant YouTube hashtags from your topic, ready to copy into your description. YouTube shows up to three by your title, so a few good ones beat a long list.",
+    keywords: "youtube hashtag generator, youtube hashtags generator, hashtag generator youtube, hashtag generator for youtube, youtube hashtags, video hashtags, hashtags for youtube shorts, youtube hashtags to copy and paste",
     howTo: ["Enter your video topic.", "Click Generate Hashtags.", "Copy the hashtags and paste them into your description or title area."],
-    formats: "Text output. Use up to 15 hashtags per video; YouTube ignores extras beyond that.",
+    formats: "Text output, ready to paste. YouTube shows up to three hashtags by your title; more than 60 on one video and it ignores all of them.",
     examples: ["Topic: home workout → #HomeWorkout #FitnessAtHome #NoEquipmentWorkout", "Topic: street food → #StreetFood #FoodVlog #Foodie"],
     faqs: [
       { q: "Does this tool use AI?", a: "No. Hashtags are matched from keyword templates, not AI." },
-      { q: "How many hashtags should I use?", a: "YouTube allows up to 15; using 3–8 relevant ones is usually enough. Irrelevant hashtags do not help." },
+      { q: "How many hashtags should I use?", a: "Three to five relevant ones is a good number. YouTube shows up to three by your title, and if a video has more than 60 hashtags it ignores every one of them. Irrelevant hashtags do not help." },
       { q: "Do hashtags guarantee discovery?", a: "No. They help categorise a video, but titles, thumbnails and watch time matter far more." },
       { q: "Is my topic uploaded anywhere?", a: "No, everything runs locally in your browser." },
       { q: "Can I use these hashtags for YouTube Shorts?", a: "Yes. The same hashtags work for Shorts — keep them short and relevant to the video, and put the most important one first." },
-      { q: "Where can I find YouTube hashtags to copy and paste?", a: "Right here — enter your topic and this tool generates video hashtags you can copy and paste into your description or title area. Keep them relevant to the video, and use no more than 15 per video." },
-      { q: "How does this YouTube hashtags generator work?", a: "Enter your video topic and click Generate Hashtags. The tool builds copy-ready hashtags from hand-written templates — not AI — and nothing is uploaded. Use up to 15 per video; YouTube ignores extras." }
+      { q: "Where can I find YouTube hashtags to copy and paste?", a: "Right here — enter your topic and this tool generates video hashtags you can copy and paste into your description or title area. Keep them relevant to the video — three to five good ones is plenty." },
+      { q: "How does this YouTube hashtags generator work?", a: "Enter your video topic and click Generate Hashtags. The tool builds copy-ready hashtags from hand-written templates — not AI — and nothing is uploaded. Three to five relevant ones is plenty; YouTube shows up to three by your title." },
+      { q: "Should hashtags go in the title or the description?", a: "Either works, and both become clickable links. Most creators put them at the end of the description to keep the title clean — YouTube still shows up to three of them by the title. If you add one to the title itself, keep the title easy to read." }
+    ],
+    // Contextual in-body link to the tags tool (patch 109).
+    contextLinks: [
+      { slug: "youtube-tag-generator", anchor: "YouTube tag generator", before: "Hashtags are the visible labels viewers can click. The hidden keywords in YouTube Studio are a different field — use the ", after: " for those." },
     ],
     related: ["youtube-tag-generator", "youtube-title-generator", "instagram-hashtag-generator", "tiktok-hashtag-generator"]
   },

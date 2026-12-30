@@ -25,7 +25,7 @@ export default function YoutubeHashtagGenerator() {
       <ResultList items={results} onCopy={copy} />
       {results.length > 0 && <p className="output">{results.join(" ")}</p>}
       <Actions hasResult={results.length > 0} onCopyAll={() => copy(results.join(" "))} onDownload={() => downloadText("youtube-hashtags.txt", results.join(" "))} onReset={() => { setTopic(""); setResults([]); setError(""); }} />
-      <p className="notice">YouTube allows up to 15 hashtags per video. 3–8 relevant ones is usually enough.</p>
+      <p className="notice">YouTube shows up to three hashtags by your title. 3–5 relevant ones is usually enough.</p>
     </div>
   );
 }

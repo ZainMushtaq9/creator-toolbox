@@ -137,7 +137,7 @@ export const GUIDES = [
       {
         h2: "Different fields, different limits",
         paragraphs: [
-          "The tags field holds 500 characters in total, commas included, and you paste a comma-separated list into YouTube Studio. Hashtags have a count limit instead: YouTube allows up to 15 hashtags per video and ignores extras beyond that. The title field is separate again and allows 100 characters.",
+          "The tags field holds 500 characters in total, commas included, and you paste a comma-separated list into YouTube Studio. Hashtags have a count limit instead: if a video has more than 60 hashtags, YouTube ignores every one of them, and it shows up to three by the title. The title field is separate again and allows 100 characters.",
           "Because the limits are measured differently, the work is different. With tags you are budgeting characters, so long phrases cost more room. With hashtags you are choosing a small set of labels, so each one should earn its place."
         ],
         table: {
@@ -145,7 +145,7 @@ export const GUIDES = [
           head: ["Field", "Where it goes", "Limit", "Main job"],
           rows: [
             ["Tags", "Tags field in YouTube Studio", "500 characters total", "Topic keywords and misspellings"],
-            ["Hashtags", "Title or description, with #", "Up to 15 per video", "Topic labels for discovery"],
+            ["Hashtags", "Title or description, with #", "Up to 3 shown by title; over 60 ignored", "Topic labels for discovery"],
             ["Title", "Title field", "100 characters", "Tell viewers what the video is"]
           ]
         }
@@ -160,7 +160,7 @@ export const GUIDES = [
       {
         h2: "What hashtags do, and how many to use",
         paragraphs: [
-          "Hashtags categorise a video by topic so viewers can find related content. Using 3 to 8 relevant hashtags is usually enough, even though up to 15 are allowed. Irrelevant hashtags do not help, and a long block of them makes a description harder to read.",
+          "Hashtags categorise a video by topic so viewers can find related content. Using 3 to 5 relevant hashtags is usually enough, even though YouTube only ignores them all past 60. Irrelevant hashtags do not help, and a long block of them makes a description harder to read.",
           "Put the most important hashtag first and keep the set close to the actual content. The same hashtags work for Shorts, so a short-video upload does not need a separate system."
         ]
       },
@@ -173,7 +173,7 @@ export const GUIDES = [
     ],
     faqs: [
       { q: "Do YouTube tags still matter?", a: "A little. They mainly help with misspelled searches. Titles, descriptions and the video itself matter much more, so do not spend long on tags." },
-      { q: "How many hashtags should one video have?", a: "YouTube allows up to 15 and ignores extras. In practice 3 to 8 relevant hashtags are usually enough." },
+      { q: "How many hashtags should one video have?", a: "Three to five relevant hashtags is a good number. YouTube shows up to three by the title, and more than 60 on one video means it ignores all of them." },
       { q: "Can hashtags go in the title instead of the description?", a: "Yes, the hashtag generator here is built for pasting into the description or title area. Keep the title readable, because viewers see it first." },
       { q: "Why did my tag list get cut off?", a: "The tags field holds 500 characters in total, commas included. Shorten or remove the least relevant tags until the list fits." },
       { q: "Should tags repeat the exact title?", a: "One tag matching the main phrase is fine, but the field is more useful for variations and related phrases a viewer might type instead." }
