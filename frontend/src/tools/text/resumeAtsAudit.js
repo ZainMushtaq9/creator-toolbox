@@ -219,10 +219,10 @@ Projects
 Aiclinix — Multi-Disease Detection System, 2024
 - Designed and built a Flask web application that runs 5 disease prediction models from one page.
 - Tested the models on patient records and compared their accuracy.
-- Presented the project to university staff and received the University Merit Award.
+- Presented the project to university staff.
 
 Education
-BS Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College — 2020 to 2024. Final-year project: multi-disease detection using Python Flask.
+BS Information Technology, Bahauddin Zakariya University (BZU), Multan, through Legend College. Final-year project: multi-disease detection using Python Flask.
 
 Skills
 Python, Flask, machine learning, data analysis, SQL, Git, GitHub, scikit-learn, TensorFlow, Jupyter, web development, NLP, computer vision.`;
