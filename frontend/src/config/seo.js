@@ -93,6 +93,12 @@ export function breadcrumbJsonLd(items, pagePath) {
     ...(pagePath
       ? {
           "@id": `${SITE_URL}${pagePath}#breadcrumb`,
+          // BreadcrumbList url (patch 112, schema.org Thing/url):
+          // the trail named its page only through @id/mainEntityOfPage;
+          // it now also declares the page's canonical url directly,
+          // like ItemList (107), BlogPosting (110) and FAQPage (111)
+          // do. Items and order are unchanged; nothing is invented.
+          url: `${SITE_URL}${pagePath}`,
           inLanguage: "en",
           // Breadcrumb isPartOf (patch 106, schema.org
           // CreativeWork/isPartOf): every other CreativeWork node
