@@ -190,6 +190,12 @@ export function faqJsonLd(faqs, pagePath = "/") {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${url}#faq`,
+    // FAQPage url (patch 111, schema.org Thing/url): the FAQ node
+    // named its page only through @id/mainEntityOfPage; it now also
+    // declares the page's canonical url directly, like ItemList
+    // (patch 107) and BlogPosting (patch 110) do. Questions and
+    // answers unchanged; nothing is invented.
+    url,
     inLanguage: "en",
     // FAQPage isPartOf (patch 104, schema.org CreativeWork/isPartOf):
     // FAQPage is a WebPage/CreativeWork subtype, and every other
