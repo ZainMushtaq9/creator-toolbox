@@ -13,16 +13,16 @@ p{text-wrap:pretty}
 .site-header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.18);border-bottom:1px solid rgba(255,255,255,.08)}
 .site-header .container{display:flex;align-items:center;gap:0 16px;min-height:60px;flex-wrap:wrap}
 .brand{color:#fff;font-weight:800;font-size:1.25rem;white-space:nowrap}
-.brand span{color:var(--accent)}
+.brand span{color:#fff}
 /* Nav gets its own full-width row: 13 links never fit beside the brand,
    and a horizontally-scrolling nav hid links on desktop and tablet. */
 .nav{display:flex;gap:2px;flex-wrap:wrap;width:100%;margin-left:0;padding:2px 0 8px;border-top:1px solid rgba(255,255,255,.08)}
 .nav a{color:#d7e3de;padding:8px 9px;border-radius:8px;font-size:.92rem;white-space:nowrap;transition:background .16s cubic-bezier(.23,1,.32,1),color .16s cubic-bezier(.23,1,.32,1)}
 .nav a:hover,.nav a.active{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
 .nav-toggle{display:none;background:none;border:1px solid #456;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;margin-left:auto}
-.hero{background:radial-gradient(720px 320px at 85% -10%,rgba(232,168,56,.30),transparent 60%),radial-gradient(560px 300px at 8% 110%,rgba(58,185,141,.35),transparent 60%),linear-gradient(135deg,var(--primary),var(--dark));color:#fff;padding:72px 0 56px}
+.hero{background:radial-gradient(560px 300px at 8% 110%,rgba(58,185,141,.35),transparent 60%),linear-gradient(135deg,var(--primary),var(--dark));color:#fff;padding:72px 0 56px}
 .hero h1{color:#fff;font-size:2.9rem;margin:0 0 14px;letter-spacing:-.02em;line-height:1.15}
-.hero h1 .accent{color:var(--accent)}
+.hero h1 .accent{color:#a7e3c8}
 .hero p{font-size:1.15rem;opacity:.92;max-width:640px}
 .hero .search{margin-top:24px;max-width:560px}
 .hero .search input{border:none;border-radius:999px;padding:14px 18px 14px 46px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
@@ -139,9 +139,9 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 [data-theme="dark"] .notice.info{background:#142e26;border-color:#2b403a}
 [data-theme="dark"] .error{color:#ffb4b4;background:#3a1d1d;border-color:#6b2f2f}
 [data-theme="dark"] .success{color:#9ed8ae;background:#142e1d;border-color:#2c5238}
-[data-theme="dark"] .btn:hover{background:#2a8f6d}
+[data-theme="dark"] .btn:hover{background:#45c79b}
 [data-theme="dark"] .btn.secondary{color:var(--primary)}
-[data-theme="dark"] .hero{background:radial-gradient(720px 320px at 85% -10%,rgba(232,168,56,.16),transparent 60%),radial-gradient(560px 300px at 8% 110%,rgba(58,185,141,.22),transparent 60%),linear-gradient(135deg,#0f3d2f,var(--dark))}
+[data-theme="dark"] .hero{background:radial-gradient(560px 300px at 8% 110%,rgba(58,185,141,.22),transparent 60%),linear-gradient(135deg,#0f3d2f,var(--dark))}
 [data-theme="dark"] .card:hover{border-color:#3a5a4e;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .theme-toggle{background:none;border:1px solid #456;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin-left:auto}
 .theme-toggle:hover{background:rgba(255,255,255,.12)}
@@ -181,7 +181,7 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
    progress bar while real work runs; label already swaps to the
    working verb and success notices follow as before. */
 .btn.is-busy{position:relative;overflow:hidden;opacity:.85;cursor:progress}
-.btn.is-busy::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:var(--accent);border-radius:0 3px 3px 0;animation:btn-progress 1s ease-in-out infinite}
+.btn.is-busy::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:rgba(255,255,255,.85);border-radius:0 3px 3px 0;animation:btn-progress 1s ease-in-out infinite}
 @keyframes btn-progress{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 /* 9. Hold to confirm: fill sweeps across Delete Project while held. */
 .hold-btn{position:relative;overflow:hidden}
@@ -192,3 +192,18 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 /* .section padding shorthand was wiping .container side padding on
    container+section pages, leaving text edge-to-edge on mobile. */
 .container.section{padding-left:16px;padding-right:16px}
+
+/* Patch 118 — palette 2+1 rule (owner order 1 Jan 2027, reel
+   Dik4qJDuYXI): base navy #102A43 + green #176B58 carry the page;
+   gold accent #E8A838 is reserved for the primary CTA button only
+   (.btn-accent, hero "Browse all 65 free tools"). Gold removed from
+   brand span, hero headline/glow, busy progress bar and signature
+   drag handles. Dark-theme button text fixed: white on #3ab98d was
+   2.47:1 (AA fail); ink #0b1f18 on #3ab98d is 6.95:1. */
+.btn-accent{background:var(--accent);color:var(--dark)}
+.btn-accent:hover{background:#d99a2b}
+[data-theme="dark"] .btn{color:#0b1f18}
+[data-theme="dark"] .btn.secondary{color:var(--primary)}
+[data-theme="dark"] .btn.ghost{color:var(--heading)}
+[data-theme="dark"] .hero .btn.secondary{color:#fff}
+[data-theme="dark"] .chip.active{color:#0b1f18}

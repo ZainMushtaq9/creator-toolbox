@@ -40,7 +40,7 @@ export default function Home() {
           <h1>Create. Optimize. Convert. <span className="accent">Grow.</span></h1>
           <p>CreatorToolbox is a free collection of 65 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.</p>
           <form onSubmit={submitSearch}><SearchBar value={query} onChange={goSearch} /></form>
-          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn" style={{ background: "var(--accent)", color: "#102A43" }}>Browse all 65 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
+          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn btn-accent">Browse all 65 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
           <p style={{ fontSize: ".95rem", opacity: .85 }}>No sign-up for the core tools. Most tools run in your browser — nothing is uploaded.</p>
           <div className="hero-stats">
             <div><b>65</b><span>free tools</span></div>

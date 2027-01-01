@@ -425,7 +425,7 @@ export default function SignPdf() {
                   position: "absolute",
                   left: `${box.left * 100}%`, top: `${box.top * 100}%`,
                   width: `${box.widthFrac * 100}%`,
-                  outline: "2px dashed var(--accent, #176b58)", cursor: "move", touchAction: "none",
+                  outline: "2px dashed var(--primary)", cursor: "move", touchAction: "none",
                 }}
                 onMouseDown={startDrag("move")}
                 onTouchStart={startDrag("move")}
@@ -435,7 +435,7 @@ export default function SignPdf() {
                   aria-hidden="true"
                   style={{
                     position: "absolute", right: -8, bottom: -8, width: 16, height: 16,
-                    background: "var(--accent, #176b58)", borderRadius: 3, cursor: "nwse-resize", touchAction: "none",
+                    background: "var(--primary)", borderRadius: 3, cursor: "nwse-resize", touchAction: "none",
                   }}
                   onMouseDown={(e) => { e.stopPropagation(); startDrag("resize")(e); }}
                   onTouchStart={(e) => { e.stopPropagation(); startDrag("resize")(e); }}
