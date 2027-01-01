@@ -43,7 +43,7 @@ export default function CompressPdf() {
       <label htmlFor="cp-file">Upload a PDF (up to 20 MB)</label>
       <input id="cp-file" type="file" accept="application/pdf,.pdf" onChange={onFile} />
       {file && <p>Original: {file.name} — {formatBytes(file.size)}</p>}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={compress}>{busy ? "Compressing…" : "Compress PDF"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={compress}>{busy ? "Compressing…" : "Compress PDF"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

@@ -83,7 +83,7 @@ export default function OcrPdf() {
       <label htmlFor="oc-file">Upload a scanned PDF, JPG or PNG (up to 20 MB)</label>
       <input id="oc-file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" onChange={onFile} />
       {file && <p>{file.name} — {formatBytes(file.size)}{kind === "pdf" ? ` · first ${MAX_OCR_PAGES} pages are read` : ""}</p>}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={runOcr}>{busy ? "Reading…" : "Read Text (OCR)"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={runOcr}>{busy ? "Reading…" : "Read Text (OCR)"}</button></div>
       {progress && <p role="status">{progress}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {empty && (

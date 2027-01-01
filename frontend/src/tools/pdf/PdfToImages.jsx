@@ -86,7 +86,7 @@ export default function PdfToImages() {
       </div>
       <label htmlFor="pi-range">Pages (optional — leave blank for all pages, e.g. 1-3, 5)</label>
       <input id="pi-range" type="text" placeholder="All pages" value={range} onChange={(e) => setRange(e.target.value)} />
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={convert}>{busy ? "Converting…" : "Convert PDF to Images"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={convert}>{busy ? "Converting…" : "Convert PDF to Images"}</button></div>
       {progress && <p role="status">{progress}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {out && (

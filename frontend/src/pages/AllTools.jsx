@@ -21,6 +21,20 @@ export default function AllTools() {
     );
   }, [query, category]);
   const filteredCount = filtered.length;
+  // Tab pill glide: one pill slides behind the active category chip.
+  const chipsRef = useRef(null);
+  const [pill, setPill] = useState(null);
+  useEffect(() => {
+    const measure = () => {
+      const bar = chipsRef.current;
+      const active = bar?.querySelector(".chip.active");
+      if (!bar || !active) { setPill(null); return; }
+      setPill({ left: active.offsetLeft, top: active.offsetTop, width: active.offsetWidth, height: active.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [category]);
   useEffect(() => {
     if (!query.trim()) return undefined;
     if (firstSearch.current) { firstSearch.current = false; return undefined; }
@@ -33,7 +47,8 @@ export default function AllTools() {
       <h1>All Tools</h1>
       <p className="lede">65 free tools on <Link to="/">CreatorToolbox</Link>. Most run entirely in your browser — no upload, no sign-up.</p>
       <SearchBar value={query} onChange={setQuery} />
-      <div className="toolbar" role="group" aria-label="Filter by category">
+      <div className="toolbar chip-bar" role="group" aria-label="Filter by category" ref={chipsRef}>
+        {pill && <span className="chip-pill" aria-hidden="true" style={{ transform: `translate(${pill.left}px, ${pill.top}px)`, width: pill.width, height: pill.height }} />}
         <button type="button" className={`chip${category === "all" ? " active" : ""}`} onClick={() => setCategory("all")}>All ({TOOLS.length})</button>
         {CATEGORIES.map((c) => (
           <button key={c.slug} type="button" className={`chip${category === c.slug ? " active" : ""}`} onClick={() => setCategory(c.slug)}>{c.name}</button>

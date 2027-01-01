@@ -49,7 +49,7 @@ export default function ImageCompressor() {
       <p className="notice info">Choose 20, 50, 100, 200 or 500 KB, or type your own target. Smaller targets compress faster and may reduce dimensions.</p>
       <label htmlFor="ic-quality">Quality: {Math.round(quality * 100)}%</label>
       <input id="ic-quality" type="range" min="0.3" max="0.95" step="0.05" value={quality} onChange={(e) => setQuality(Number(e.target.value))} style={{ width: "100%" }} />
-      <div className="toolbar"><button type="button" className="btn" disabled={busy} onClick={compress}>{busy ? "Compressing…" : "Compress Image"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy} onClick={compress}>{busy ? "Compressing…" : "Compress Image"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {file && <p>Original: {file.name} — {(file.size / 1024).toFixed(0)} KB {preview && <span>· <img className="preview" src={preview} alt="Original upload preview" /></span>}</p>}
       {out && (

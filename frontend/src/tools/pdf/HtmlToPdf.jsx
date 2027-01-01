@@ -61,7 +61,7 @@ export default function HtmlToPdf() {
           <option value="portrait">Portrait</option>
           <option value="landscape">Landscape</option>
         </select>
-        <button type="button" className="btn" disabled={busy} onClick={convert}>{busy ? "Converting…" : "Convert HTML to PDF"}</button>
+        <button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy} onClick={convert}>{busy ? "Converting…" : "Convert HTML to PDF"}</button>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       {done && <p className="success output">PDF downloaded. If the layout looks off, simplify the CSS — the renderer handles basic layouts best.</p>}

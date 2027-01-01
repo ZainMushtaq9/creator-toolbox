@@ -57,7 +57,7 @@ export default function WatermarkPdf() {
         <option value={48}>Medium (48 pt)</option>
         <option value={64}>Large (64 pt)</option>
       </select>
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={apply}>{busy ? "Applying…" : "Add Watermark"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={apply}>{busy ? "Applying…" : "Add Watermark"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

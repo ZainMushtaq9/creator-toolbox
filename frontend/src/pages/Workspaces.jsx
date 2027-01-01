@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead.jsx";
 import { downloadText } from "../utils/format.js";
@@ -7,6 +7,43 @@ const KEY = "ct-workspaces";
 function load() {
   try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : { projects: [] }; }
   catch { return { projects: [] }; }
+}
+
+// Hold to confirm: press and hold 900ms to delete a project (fill shows
+// progress). Keyboard and short clicks get a two-step alternative —
+// first click arms, second click deletes — so nobody is trapped.
+function HoldToDelete({ onConfirm }) {
+  const [holding, setHolding] = useState(false);
+  const [armed, setArmed] = useState(false);
+  const timer = useRef(null);
+  const fired = useRef(false);
+  const cancel = () => { clearTimeout(timer.current); setHolding(false); };
+  const start = () => {
+    fired.current = false;
+    setHolding(true);
+    timer.current = setTimeout(() => { fired.current = true; setHolding(false); onConfirm(); }, 900);
+  };
+  const click = () => {
+    if (fired.current) { fired.current = false; return; }
+    if (armed) { setArmed(false); onConfirm(); return; }
+    setArmed(true);
+    setTimeout(() => setArmed(false), 3000);
+  };
+  return (
+    <button
+      type="button"
+      className={`btn ghost btn-sm hold-btn${holding ? " holding" : ""}${armed ? " armed" : ""}`}
+      aria-label={armed ? "Click again to delete this project" : "Delete project — press and hold to confirm, or click twice"}
+      onPointerDown={start}
+      onPointerUp={cancel}
+      onPointerLeave={cancel}
+      onPointerCancel={cancel}
+      onClick={click}
+    >
+      <span className="hold-fill" aria-hidden="true" />
+      <span className="hold-label">{armed ? "Click again to delete" : "Delete Project (hold)"}</span>
+    </button>
+  );
 }
 
 export default function Workspaces() {
@@ -78,7 +115,7 @@ export default function Workspaces() {
           ))}
           <div className="toolbar">
             <button type="button" className="btn secondary btn-sm" onClick={() => exportProject(p)}>Export Project (JSON)</button>
-            <button type="button" className="btn ghost btn-sm" onClick={() => deleteProject(p.id)}>Delete Project</button>
+            <HoldToDelete onConfirm={() => deleteProject(p.id)} />
           </div>
         </article>
       ))}

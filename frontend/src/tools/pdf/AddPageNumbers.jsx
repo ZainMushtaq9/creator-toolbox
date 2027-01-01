@@ -66,7 +66,7 @@ export default function AddPageNumbers() {
         <label htmlFor="pn-start">Start at</label>
         <input id="pn-start" type="number" min="0" max="9999" value={startAt} onChange={(e) => setStartAt(Number(e.target.value))} style={{ width: 80 }} />
       </div>
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={apply}>{busy ? "Numbering…" : "Add Page Numbers"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={apply}>{busy ? "Numbering…" : "Add Page Numbers"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

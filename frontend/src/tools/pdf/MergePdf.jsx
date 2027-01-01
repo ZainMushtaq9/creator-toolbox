@@ -78,7 +78,7 @@ export default function MergePdf() {
           ))}
         </ol>
       )}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || files.length < 2} onClick={merge}>{busy ? "Merging…" : "Merge PDFs"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || files.length < 2} onClick={merge}>{busy ? "Merging…" : "Merge PDFs"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

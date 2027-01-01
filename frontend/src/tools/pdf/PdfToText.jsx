@@ -47,7 +47,7 @@ export default function PdfToText() {
       <label htmlFor="pt-file">Upload a PDF (up to 20 MB)</label>
       <input id="pt-file" type="file" accept="application/pdf,.pdf" onChange={onFile} />
       {file && <p>{file.name} — {formatBytes(file.size)}</p>}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={extract}>{busy ? "Extracting…" : "Extract Text"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={extract}>{busy ? "Extracting…" : "Extract Text"}</button></div>
       {progress && <p role="status">{progress}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {empty && (

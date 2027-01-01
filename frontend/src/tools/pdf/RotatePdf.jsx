@@ -68,7 +68,7 @@ export default function RotatePdf() {
           <input id="rp-to" type="number" min="1" max={pageCount} value={to} onChange={(e) => setTo(Number(e.target.value))} style={{ width: 80 }} />
         </div>
       )}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={rotate}>{busy ? "Rotating…" : "Rotate PDF"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={rotate}>{busy ? "Rotating…" : "Rotate PDF"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

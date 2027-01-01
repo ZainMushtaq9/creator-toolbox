@@ -97,7 +97,7 @@ export default function ImageResizer() {
       <select id="ir-fmt" className="input" value={format} onChange={(e) => setFormat(e.target.value)}>
         <option value="jpeg">JPG</option><option value="png">PNG</option>
       </select>
-      <div className="toolbar"><button type="button" className="btn" disabled={busy} onClick={resize}>{busy ? "Resizing…" : "Resize Image"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy} onClick={resize}>{busy ? "Resizing…" : "Resize Image"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {outUrl && <div><p><img className="preview" src={outUrl} alt="Resized image preview" /></p><div className="toolbar"><button type="button" className="btn" onClick={download}>Download Resized Image</button></div></div>}
     </div>

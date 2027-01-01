@@ -449,7 +449,7 @@ export default function SignPdf() {
       )}
 
       <h3>4. Sign and download</h3>
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={sign}>{busy ? "Signing…" : "Sign PDF"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={sign}>{busy ? "Signing…" : "Sign PDF"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

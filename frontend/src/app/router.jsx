@@ -36,7 +36,14 @@ const SeoSettings = lazy(() => import("../seo/pages/Settings.jsx"));
 
 export default function Router() {
   return (
-    <Suspense fallback={<div className="container section"><p>Loading…</p></div>}>
+    <Suspense fallback={(
+      <div className="container section" aria-busy="true" aria-label="Loading page">
+        <div className="skeleton skeleton-title" aria-hidden="true" />
+        <div className="skeleton skeleton-line" aria-hidden="true" />
+        <div className="skeleton skeleton-line short" aria-hidden="true" />
+        <div className="skeleton skeleton-box" aria-hidden="true" />
+      </div>
+    )}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tools" element={<AllTools />} />

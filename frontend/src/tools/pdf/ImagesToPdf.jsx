@@ -69,7 +69,7 @@ export default function ImagesToPdf() {
           ))}
         </ol>
       )}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !files.length} onClick={convert}>{busy ? "Converting…" : "Convert Images to PDF"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !files.length} onClick={convert}>{busy ? "Converting…" : "Convert Images to PDF"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

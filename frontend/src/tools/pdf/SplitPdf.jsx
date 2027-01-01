@@ -76,7 +76,7 @@ export default function SplitPdf() {
           <input id="sp-range" type="text" inputMode="text" placeholder="1-3, 5" value={range} onChange={(e) => setRange(e.target.value)} />
         </div>
       )}
-      <div className="toolbar"><button type="button" className="btn" disabled={busy || !file} onClick={split}>{busy ? "Splitting…" : "Split PDF"}</button></div>
+      <div className="toolbar"><button type="button" className={busy ? "btn is-busy" : "btn"} aria-busy={busy} disabled={busy || !file} onClick={split}>{busy ? "Splitting…" : "Split PDF"}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
       {out && (
         <div className="output">

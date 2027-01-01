@@ -145,3 +145,50 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 [data-theme="dark"] .card:hover{border-color:#3a5a4e;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .theme-toggle{background:none;border:1px solid #456;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin-left:auto}
 .theme-toggle:hover{background:rgba(255,255,255,.12)}
+
+/* Patch 117 — UI micro-interactions (Shah Fahid.Dev reel list, owner
+   order 1 Jan 2027). Motion 160-220ms ease-out; the reduced-motion
+   block above neutralises every transition/animation here. */
+/* 1. Search expand: field grows from its left edge on focus, shadow
+   deepens; transform only, so nothing around it shifts. */
+.search{transition:transform .2s cubic-bezier(.23,1,.32,1);transform-origin:left center}
+@media (min-width:761px){.search:focus-within{transform:scale(1.015)}} /* desktop only: full-width mobile search would overflow sideways */
+.hero .search input{transition:box-shadow .2s cubic-bezier(.23,1,.32,1)}
+.hero .search:focus-within input{box-shadow:0 14px 38px rgba(0,0,0,.38)}
+/* 2. Skeleton handoff: lazy-route placeholder reserves page height so
+   real content replaces it without a layout jump. */
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--border) 50%,var(--surface) 75%);background-size:200% 100%;border-radius:8px;animation:skeleton-shimmer 1.2s ease-in-out infinite}
+.skeleton-title{height:40px;max-width:420px;margin-bottom:16px}
+.skeleton-line{height:16px;max-width:640px;margin-bottom:10px}
+.skeleton-line.short{max-width:380px}
+.skeleton-box{height:320px;margin-top:20px;border-radius:var(--radius)}
+@keyframes skeleton-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* 3. Tab pill glide: one pill slides behind the active category chip
+   on /tools; chips keep their own colours until the pill measures. */
+.chip-bar{position:relative}
+.chip-pill{position:absolute;left:0;top:0;background:var(--primary);border-radius:999px;transition:transform .22s cubic-bezier(.23,1,.32,1),width .22s cubic-bezier(.23,1,.32,1),height .22s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.chip-bar .chip{position:relative;z-index:1}
+.chip-bar .chip.active{background:transparent;border-color:transparent}
+/* 4. Toggle squash: Dark/Light and Menu buttons squash on press. */
+.theme-toggle,.nav-toggle{transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s cubic-bezier(.23,1,.32,1)}
+.theme-toggle:active,.nav-toggle:active{transform:scaleX(1.07) scaleY(.9)}
+/* 5. Origin-aware menu: mobile nav grows from the Menu button corner. */
+@media (max-width:760px){
+  .nav.open{animation:menu-grow .2s cubic-bezier(.23,1,.32,1);transform-origin:top right}
+}
+@keyframes menu-grow{0%{opacity:0;transform:scale(.96) translateY(-6px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+/* 7. Button to progress: busy tool buttons carry an indeterminate
+   progress bar while real work runs; label already swaps to the
+   working verb and success notices follow as before. */
+.btn.is-busy{position:relative;overflow:hidden;opacity:.85;cursor:progress}
+.btn.is-busy::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:var(--accent);border-radius:0 3px 3px 0;animation:btn-progress 1s ease-in-out infinite}
+@keyframes btn-progress{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+/* 9. Hold to confirm: fill sweeps across Delete Project while held. */
+.hold-btn{position:relative;overflow:hidden}
+.hold-fill{position:absolute;inset:0;width:0;background:rgba(170,17,17,.18);pointer-events:none}
+.hold-btn.holding .hold-fill{width:100%;transition:width .9s linear}
+.hold-btn.armed{border-color:#a11;color:#a11}
+.hold-label{position:relative}
+/* .section padding shorthand was wiping .container side padding on
+   container+section pages, leaving text edge-to-edge on mobile. */
+.container.section{padding-left:16px;padding-right:16px}
