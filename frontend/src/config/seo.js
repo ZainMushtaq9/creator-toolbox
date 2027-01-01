@@ -167,6 +167,13 @@ export function howToJsonLd(tool) {
     "@context": "https://schema.org",
     "@type": "HowTo",
     "@id": `${url}#howto`,
+    // HowTo url (patch 114, schema.org Thing/url): the HowTo node
+    // named its page only through @id/mainEntityOfPage, unlike
+    // ItemList (107), BlogPosting (110), FAQPage (111) and
+    // BreadcrumbList (112), which all declare the canonical url
+    // directly. Declare it here too; steps are unchanged and
+    // nothing is invented.
+    url,
     name: `How to use the ${tool.name}`,
     description: tool.description,
     inLanguage: "en",
