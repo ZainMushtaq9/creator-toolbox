@@ -452,6 +452,14 @@ function routeMeta(path, base) {
       h1: guide.h1,
       lede: guide.directAnswer,
       body,
+      // ogp.me article metadata from the guide's own data (patch
+      // 115), mirroring GuidePage.jsx. No modified date exists in
+      // guides.js, so none is claimed.
+      article: {
+        publishedTime: guide.published,
+        author: "https://zainmushtaq9.github.io/",
+        section: "Guides",
+      },
       jsonLd: [
         breadcrumbJsonLd(
           crumbsFor([["Guides", "/blog"], [guide.h1, null]]).filter((c) => c.path),

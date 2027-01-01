@@ -37,7 +37,7 @@ export default function GuidePage() {
     .filter(Boolean);
   return (
     <div className="container section">
-      <SeoHead title={guide.title} description={guide.description} path={path} jsonLd={jsonLd} />
+      <SeoHead title={guide.title} description={guide.description} path={path} jsonLd={jsonLd} article={{ publishedTime: guide.published, author: "https://zainmushtaq9.github.io/", section: "Guides" }} />
       <Breadcrumb items={crumbs} />
       <article style={{ maxWidth: 760 }}>
         <h1>{guide.h1}</h1>
