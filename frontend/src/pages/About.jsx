@@ -4,7 +4,7 @@ import SeoHead from "../components/SeoHead.jsx";
 export default function About() {
   return (
     <div className="container section">
-      <SeoHead title="About CreatorToolbox" description="CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI." path="/about" />
+      <SeoHead title="About CreatorToolbox" description="CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest limits." path="/about" />
       <h1>About CreatorToolbox</h1>
       <p className="lede"><Link to="/">CreatorToolbox</Link> is a free, all-in-one tools platform for content creators and website owners. The idea is simple: the small jobs that slow creators down — a title, a caption, a resized image, a word count — should take seconds, not a new app install or a subscription.</p>
       <h2>Who it is for</h2>

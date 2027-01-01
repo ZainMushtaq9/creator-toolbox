@@ -117,9 +117,9 @@ const STATIC_PAGES = {
   "/about": {
     title: "About CreatorToolbox",
     description:
-      "CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI.",
+      "CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest limits.",
     h1: "About CreatorToolbox",
-    lede: "CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI.",
+    lede: "CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest limits.",
   },
   "/contact": {
     title: "Contact CreatorToolbox",

@@ -26,6 +26,7 @@
 - [Split PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/split-pdf)
 - [Compress PDF](https://zainmushtaq9.github.io/creator-toolbox/tools/compress-pdf)
 - [PDF to Word](https://zainmushtaq9.github.io/creator-toolbox/tools/pdf-to-word)
+- [Workflows](https://zainmushtaq9.github.io/creator-toolbox/workflows): Step-by-step creator workflows combining the tools.
 - [YouTube creator workflow](https://zainmushtaq9.github.io/creator-toolbox/workflows/youtube-creator)
 - [Blog](https://zainmushtaq9.github.io/creator-toolbox/blog)
 
@@ -137,8 +138,8 @@ Every tool page, with its URL:
 ## Site pages
 
 - [Workspaces](https://zainmushtaq9.github.io/creator-toolbox/workspaces): Save generated results into projects on your own device. No signup, no account sync — browser local storage only.
-- [About CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/about): CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest AI.
-- [Contact CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/contact): Contact the CreatorToolbox publisher with feedback, corrections or tool requests.
+- [About CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/about): CreatorToolbox is a free all-in-one tools platform for content creators and website owners — connected workflows, privacy-first processing, honest limits.
+- [Contact CreatorToolbox](https://zainmushtaq9.github.io/creator-toolbox/contact): Contact the CreatorToolbox publisher with feedback, corrections or tool requests: zainmushtaq5439@gmail.com.
 - [Privacy Policy](https://zainmushtaq9.github.io/creator-toolbox/privacy-policy): CreatorToolbox is designed to collect as little as possible. Most tools run entirely in your browser: your text and images are processed locally and are never uploaded to our servers.
 - [Terms of Use](https://zainmushtaq9.github.io/creator-toolbox/terms): By using CreatorToolbox you agree to these terms. The tools are provided free of charge, as-is, without warranties.
 - [Disclaimer](https://zainmushtaq9.github.io/creator-toolbox/disclaimer): CreatorToolbox tools are helpers, not professional advice. Calculators give estimates and template generators give suggestions — check output before you rely on it.
