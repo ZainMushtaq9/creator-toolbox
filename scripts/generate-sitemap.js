@@ -16,7 +16,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // and home pages. LASTMOD is one global constant, so every URL moves.
 // 2026-12-26: patch 097 changed visible content (contextual internal
 // links) on 11 tool pages plus /about and /tools.
-const LASTMOD = "2026-12-30";
+// 2027-01-01: patch 119 added the Video Link Toolkit (66 tools,
+// 112 pages) and updated tool counts site-wide.
+const LASTMOD = "2027-01-01";
 // Image sitemap extension (Google Search Central "Image Sitemaps"):
 // each URL lists its og:image so image search can find the page's
 // representative image. Only image:loc — image:title/caption are

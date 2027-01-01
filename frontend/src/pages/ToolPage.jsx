@@ -69,7 +69,8 @@ const MAP = {
   "webp-converter": lazy(() => import("../tools/image/WebpConverter.jsx")),
   "meta-tag-generator": lazy(() => import("../tools/seo/MetaTagGenerator.jsx")),
   "json-formatter": lazy(() => import("../tools/text/JsonFormatter.jsx")),
-  "password-generator": lazy(() => import("../tools/text/PasswordGenerator.jsx"))
+  "password-generator": lazy(() => import("../tools/text/PasswordGenerator.jsx")),
+  "video-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx"))
 };
 
 export default function ToolPage() {
@@ -83,7 +84,7 @@ export default function ToolPage() {
     return (
       <div className="container section">
         <h1>Tool not found</h1>
-        <p>There is no tool at this address. <Link to="/tools">Browse all 65 tools</Link>.</p>
+        <p>There is no tool at this address. <Link to="/tools">Browse all 66 tools</Link>.</p>
       </div>
     );
   }

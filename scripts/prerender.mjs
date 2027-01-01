@@ -70,14 +70,14 @@ const STATIC_PAGES = {
     description:
       "Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools.",
     h1: "Create. Optimize. Convert. Grow.",
-    lede: "CreatorToolbox is a free collection of 65 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
+    lede: "CreatorToolbox is a free collection of 66 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
   },
   "/tools": {
     title: "All Free Tools",
     description:
-      "Browse all 65 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+      "Browse all 66 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
     h1: "All Tools",
-    lede: "Browse all 65 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+    lede: "Browse all 66 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
   },
   "/workflows": {
     title: "Workflows — Connected Tool Sequences",
@@ -480,7 +480,7 @@ function routeMeta(path, base) {
   if (!page) throw new Error(`no metadata for route: ${path}`);
   let links;
   if (path === "/") links = [
-    { href: "/tools", label: "Browse all 65 free tools" },
+    { href: "/tools", label: "Browse all 66 free tools" },
     { href: "/workflows", label: "See workflows" },
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
     ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
@@ -493,7 +493,7 @@ function routeMeta(path, base) {
   else if (path === "/workflows") links = [{ href: "/workflows/youtube-creator", label: "YouTube Creator Workflow" }];
   else if (path === "/collections") links = COLLECTIONS.map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
   else if (path === "/blog") links = [...ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title })), ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 }))];
-  else links = [{ href: "/tools", label: "Browse all 65 free tools" }];
+  else links = [{ href: "/tools", label: "Browse all 66 free tools" }];
   // Homepage keeps the WebSite + Organization JSON-LD already in the
   // shell. FAQPage is prerendered too (patch 067 audit: it was
   // client-only, so no-JS crawlers/AI answers never saw it) using the

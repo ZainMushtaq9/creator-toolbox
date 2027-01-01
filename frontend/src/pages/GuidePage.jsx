@@ -16,7 +16,7 @@ export default function GuidePage() {
     return (
       <div className="container section">
         <h1>Guide not found</h1>
-        <p>There is no guide at this address. <Link to="/tools">Browse all 65 tools</Link> or <Link to="/blog">read the blog</Link>.</p>
+        <p>There is no guide at this address. <Link to="/tools">Browse all 66 tools</Link> or <Link to="/blog">read the blog</Link>.</p>
       </div>
     );
   }

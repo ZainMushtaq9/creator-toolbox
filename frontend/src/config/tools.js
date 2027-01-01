@@ -121,7 +121,10 @@ export const TOOLS = [
       { q: "How does YouTube thumbnail resize work here?", a: "Upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and the tool resizes it to exactly 1280 × 720 pixels — the size YouTube recommends for thumbnails. Resizing happens locally in your browser, free with no sign-up." },
       { q: "What is the YouTube thumbnail size in px?", a: "The YouTube thumbnail size in px is 1280 × 720 pixels (16:9). This tool resizes your image to exactly 1280 × 720 — upload a JPG, PNG or WebP image (up to 20 MB), choose fit (cover) or contain (letterboxed), and download the resized thumbnail. Resizing happens locally in your browser, free with no sign-up." }
     ],
-    related: ["image-resizer", "image-compressor", "video-aspect-ratio-calculator", "jpg-to-png-converter"]
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit", before: "Need the thumbnail from an existing video link first? The ", after: " reads a YouTube link and gives you its thumbnail images, clean share link and embed code." },
+    ],
+    related: ["image-resizer", "image-compressor", "video-aspect-ratio-calculator", "jpg-to-png-converter", "video-link-toolkit"]
   },
   {
     slug: "video-aspect-ratio-calculator", name: "Video Aspect Ratio Calculator", category: "youtube-tools",
@@ -1312,6 +1315,28 @@ export const TOOLS = [
       { q: "Is it free?", a: "Yes, free with no sign-up." }
     ],
     related: ["json-formatter", "text-case-converter", "word-counter", "privacy-policy-terms-generator"]
+  },
+  {
+    slug: "video-link-toolkit", name: "Video Link Toolkit", category: "youtube-tools",
+    title: "Free Video Link Toolkit Online",
+    description: "Paste a YouTube, TikTok, Facebook, Pinterest or Instagram link to get its ID, a clean share link, YouTube thumbnail and embed code. Free, in your browser.",
+    keywords: "video link toolkit, youtube thumbnail download, youtube embed code generator, clean share link, remove tracking parameters, youtube timestamp link, playlist link extractor, video id finder",
+    howTo: ["Paste a video link — YouTube, TikTok, Facebook, Pinterest, Instagram, X or Vimeo — or up to 50 links, one per line.", "Click Analyze Link to see the platform, ID and clean share link with tracking parameters removed.", "For YouTube, download the thumbnail image, copy the embed code, or build a link that starts at a set second.", "Copy the clean links, or download the whole batch as CSV or TXT."],
+    formats: "Link input: YouTube (watch, Shorts, live, youtu.be, playlist), TikTok, Facebook, Pinterest, Instagram, X and Vimeo links, up to 50 at once; or a direct .mp4, .webm, .mov or .mp3 file link for a file you own. Output: platform, ID, clean share link, YouTube thumbnail images, embed code, playlist and timestamp links, CSV/TXT export. This tool does not download videos from any platform.",
+    examples: ["A youtu.be link with a si tracking code → the video ID, a clean youtube.com/watch link, thumbnail downloads and responsive embed code.", "A batch of TikTok, Instagram Reel and Facebook links → one clean link each, exported as a CSV for your content calendar."],
+    faqs: [
+      { q: "Does this tool download videos from YouTube or TikTok?", a: "No. It never downloads or rips videos from any platform and it does not remove watermarks. It reads the structure of a link you paste — platform, ID, clean share link, YouTube thumbnail, embed code, playlist and timestamp links. To save a video, use the platform's official options, and only for content you own or have permission for." },
+      { q: "How do I download my own YouTube video?", a: "Open YouTube Studio, go to Content, open the video's menu and choose Download. YouTube gives you the file you uploaded. The tool page lists the official own-content steps for TikTok, Facebook, Instagram and Pinterest as well; menu names may vary slightly by app version." },
+      { q: "Why is the max-resolution thumbnail missing?", a: "Older or low-resolution uploads have no 1280 × 720 thumbnail on YouTube's image server, so maxresdefault can return a placeholder or nothing. The high-quality (480 × 360) and medium (320 × 180) sizes exist for nearly every video." },
+      { q: "What does the clean share link remove?", a: "Tracking parameters such as si, utm_source, fbclid and igsh, plus anything the video does not need. The clean link points at the same video and is safe to share in documents, descriptions and messages." },
+      { q: "Can it read a whole playlist?", a: "It extracts the playlist ID and gives you the clean playlist link from any watch or playlist address. It does not list or download the videos inside a playlist — open the playlist on YouTube for that, and use batch mode here to clean up to 50 links at once." },
+      { q: "What is the direct file download for?", a: "If you paste a direct link to your own .mp4, .webm, .mov or .mp3 file — for example a file on your own website or storage — the tool shows the file name and a download button. Only download files you own or have permission to use." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded. The only network request is the YouTube thumbnail preview, which your browser loads from YouTube's image server." }
+    ],
+    contextLinks: [
+      { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail resizer", before: "Downloaded a thumbnail that needs resizing for a new upload? Fit it to 1280 × 720 with the ", after: "." },
+    ],
+    related: ["youtube-thumbnail-resizer", "youtube-title-generator", "video-aspect-ratio-calculator", "qr-code-generator"]
   }
 ];
 

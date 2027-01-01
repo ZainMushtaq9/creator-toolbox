@@ -281,3 +281,77 @@ test("qualityLabel describes the slider range in plain words", () => {
   assert.match(qualityLabel(80), /High/);
   assert.match(qualityLabel(100), /Very high/);
 });
+
+// --- Video Link Toolkit (patch 119) ---
+import { parseVideoLink, parseBatchLinks, buildTimestampLink, youtubeEmbedCode, linksToCsv } from "../../frontend/src/tools/youtube/videoLinkToolkit.js";
+
+test("parseVideoLink reads a YouTube watch link and strips tracking", () => {
+  const r = parseVideoLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123&utm_source=share");
+  assert.equal(r.ok, true);
+  assert.equal(r.platform, "youtube");
+  assert.equal(r.id, "dQw4w9WgXcQ");
+  assert.equal(r.cleanUrl, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  assert.equal(r.thumbnails.length, 3);
+  assert.match(r.thumbnails[0].url, /maxresdefault\.jpg$/);
+});
+
+test("parseVideoLink reads Shorts, youtu.be, playlist and timestamp", () => {
+  const shorts = parseVideoLink("https://www.youtube.com/shorts/dQw4w9WgXcQ?feature=share");
+  assert.equal(shorts.kind, "Short");
+  assert.equal(shorts.id, "dQw4w9WgXcQ");
+  const short = parseVideoLink("https://youtu.be/dQw4w9WgXcQ?si=xyz&t=1m30s");
+  assert.equal(short.id, "dQw4w9WgXcQ");
+  assert.equal(short.startSeconds, 90);
+  const pl = parseVideoLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc123_-XYZ");
+  assert.equal(pl.playlistId, "PLabc123_-XYZ");
+  assert.equal(pl.playlistUrl, "https://www.youtube.com/playlist?list=PLabc123_-XYZ");
+  const only = parseVideoLink("https://www.youtube.com/playlist?list=PLabc123_-XYZ");
+  assert.equal(only.kind, "Playlist");
+  assert.equal(buildTimestampLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ", 90),
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=90s");
+  assert.match(youtubeEmbedCode("dQw4w9WgXcQ", true), /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/);
+});
+
+test("parseVideoLink reads TikTok, Instagram, Facebook, Pinterest, X, Vimeo", () => {
+  const tt = parseVideoLink("https://www.tiktok.com/@creator/video/7300000000000000000?_r=1&_t=abc");
+  assert.equal(tt.platform, "tiktok");
+  assert.equal(tt.id, "7300000000000000000");
+  assert.equal(tt.cleanUrl, "https://www.tiktok.com/@creator/video/7300000000000000000");
+  const ig = parseVideoLink("https://www.instagram.com/reel/Cabc123XYZ_/?igsh=tracking");
+  assert.equal(ig.platform, "instagram");
+  assert.equal(ig.kind, "Reel");
+  assert.equal(ig.cleanUrl, "https://www.instagram.com/reel/Cabc123XYZ_/");
+  const fb = parseVideoLink("https://www.facebook.com/watch/?v=1234567890&fbclid=zzz");
+  assert.equal(fb.platform, "facebook");
+  assert.equal(fb.id, "1234567890");
+  const fbr = parseVideoLink("https://www.facebook.com/reel/9876543210");
+  assert.equal(fbr.kind, "Reel");
+  const pin = parseVideoLink("https://www.pinterest.com/pin/123456789012345678/?utm_medium=share");
+  assert.equal(pin.platform, "pinterest");
+  assert.equal(pin.cleanUrl, "https://www.pinterest.com/pin/123456789012345678/");
+  const x = parseVideoLink("https://twitter.com/user/status/1700000000000000000?s=20");
+  assert.equal(x.cleanUrl, "https://x.com/user/status/1700000000000000000");
+  const vm = parseVideoLink("https://vimeo.com/123456789");
+  assert.equal(vm.platform, "vimeo");
+  assert.match(vm.embedCode, /player\.vimeo\.com\/video\/123456789/);
+});
+
+test("parseVideoLink detects direct media files and rejects invalid input", () => {
+  const f = parseVideoLink("https://example.com/media/my-video.mp4?utm_source=x");
+  assert.equal(f.platform, "direct-file");
+  assert.equal(f.fileName, "my-video.mp4");
+  assert.equal(f.extension, "mp4");
+  assert.equal(parseVideoLink("not a link at all").ok, false);
+  assert.equal(parseVideoLink("").ok, false);
+  assert.equal(parseVideoLink("https://www.youtube.com/feed/subscriptions").ok, false);
+});
+
+test("parseBatchLinks deduplicates and linksToCsv exports clean rows", () => {
+  const results = parseBatchLinks(
+    "https://youtu.be/dQw4w9WgXcQ?si=a\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\nhttps://www.tiktok.com/@c/video/7300000000000000000"
+  );
+  assert.equal(results.length, 2);
+  const csv = linksToCsv(results);
+  assert.match(csv, /^platform,type,id,clean_url,playlist_url/);
+  assert.match(csv, /YouTube,Video,dQw4w9WgXcQ/);
+});
