@@ -300,7 +300,19 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: "CreatorToolbox — free online tools for creators.",
-    logo: `${SITE_URL}/favicon-192.png`,
+    // Organization logo ImageObject (patch 122, schema.org
+    // Organization/logo + Google Search Central Organization
+    // structured data): logo was a plain URL string; Google accepts
+    // an ImageObject with url/width/height and requires at least
+    // 112x112 px — favicon-192.png is a real 192x192 PNG, so the
+    // dimensions are declared exactly. Same node in the static
+    // index.html mirror and the BlogPosting publisher below.
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/favicon-192.png`,
+      width: 192,
+      height: 192
+    },
     // Same address shown on the contact page (patch 066).
     contactPoint: {
       "@type": "ContactPoint",
@@ -394,7 +406,14 @@ export function blogPostingJsonLd(article) {
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/favicon-192.png`
+      // Publisher logo ImageObject (patch 122): same logo node as
+      // organizationJsonLd — see the comment there.
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/favicon-192.png`,
+        width: 192,
+        height: 192
+      }
     }
   };
 }
