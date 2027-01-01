@@ -12,7 +12,7 @@ const TRACKING_PARAMS = new Set([
   "is_from_webapp", "web_id", "checksum", "previous_page", "mid",
 ]);
 
-export const MAX_BATCH_LINKS = 50;
+export const MAX_BATCH_LINKS = 1000;
 
 function stripTracking(url) {
   const clean = new URL(url.toString());
@@ -60,7 +60,7 @@ function result(fields) {
     ok: true, error: "", platform: "", platformLabel: "", kind: "",
     id: null, cleanUrl: "", playlistId: null, playlistUrl: "",
     startSeconds: null, thumbnails: [], embedCode: "", embedNote: "",
-    fileName: "", extension: "", note: "", ...fields,
+    fileName: "", extension: "", username: "", note: "", ...fields,
   };
 }
 
@@ -132,7 +132,7 @@ export function parseVideoLink(input) {
       return result({
         platform: "tiktok", platformLabel: "TikTok",
         kind: videoMatch[2] === "photo" ? "Photo post" : "Video",
-        id: videoMatch[3],
+        id: videoMatch[3], username: `@${videoMatch[1]}`,
         cleanUrl: `https://www.tiktok.com/@${videoMatch[1]}/${videoMatch[2]}/${videoMatch[3]}`,
         embedNote: "Use Share → Embed on TikTok for the official embed code.",
       });
@@ -150,12 +150,13 @@ export function parseVideoLink(input) {
 
   // Instagram
   if (["instagram.com", "m.instagram.com"].includes(host)) {
-    const m = path.match(/^\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+    const m = path.match(/^(?:\/([^/]+))?\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
     if (m) {
-      const kind = m[1] === "p" ? "Post" : "Reel";
+      const kind = m[2] === "p" ? "Post" : "Reel";
       return result({
-        platform: "instagram", platformLabel: "Instagram", kind, id: m[2],
-        cleanUrl: `https://www.instagram.com/${m[1] === "p" ? "p" : "reel"}/${m[2]}/`,
+        platform: "instagram", platformLabel: "Instagram", kind, id: m[3],
+        username: m[1] && !["reel","reels","p","tv","explore","accounts"].includes(m[1]) ? `@${m[1]}` : "",
+        cleanUrl: `https://www.instagram.com/${m[2] === "p" ? "p" : "reel"}/${m[3]}/`,
         embedNote: "Use the post's ••• menu → Embed on Instagram for the official embed code.",
       });
     }
@@ -174,6 +175,7 @@ export function parseVideoLink(input) {
     }
     const watchId = url.searchParams.get("v");
     const pathMatch = path.match(/\/(reel|videos)\/(\d+)/) || path.match(/^\/share\/(v|r)\/([A-Za-z0-9]+)/);
+    const pageMatch = path.match(/^\/([^/]+)\/videos\/(\d+)/);
     if (path === "/watch" && watchId) {
       return result({
         platform: "facebook", platformLabel: "Facebook", kind: "Video", id: watchId,
@@ -187,6 +189,7 @@ export function parseVideoLink(input) {
         platform: "facebook", platformLabel: "Facebook",
         kind: pathMatch[1] === "reel" || pathMatch[1] === "r" ? "Reel" : "Video",
         id: pathMatch[2],
+        username: pageMatch && !["watch","reel","share"].includes(pageMatch[1]) ? pageMatch[1] : "",
         cleanUrl: isShare
           ? `https://www.facebook.com/share/${pathMatch[1]}/${pathMatch[2]}/`
           : `https://www.facebook.com/${pathMatch[1]}/${pathMatch[2]}/`,
@@ -197,7 +200,7 @@ export function parseVideoLink(input) {
   }
 
   // Pinterest
-  if (host === "pinterest.com" || host.endsWith(".pinterest.com") || host === "pin.it") {
+  if (/^(?:[a-z]+\.)?pinterest\.[a-z.]+$/.test(host) || host === "pin.it") {
     const pinMatch = path.match(/^\/pin\/(\d+)/);
     if (pinMatch) {
       return result({
@@ -284,4 +287,20 @@ export function linksToCsv(results) {
 
 export function linksToTxt(results) {
   return results.filter((r) => r.ok).map((r) => r.cleanUrl).join("\n");
+}
+
+export function countBatchInput(text) {
+  return String(text || "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean).length;
+}
+
+// Selection modes for bulk actions: "all" | "selected" | "none".
+// selected is a Set (or array) of row indexes. Bulk actions then work
+// one by one on the returned rows — no zip/archive is ever created.
+export function selectResults(results, mode, selected) {
+  if (mode === "none") return [];
+  if (mode === "selected") {
+    const set = selected instanceof Set ? selected : new Set(selected || []);
+    return results.filter((r, i) => set.has(i));
+  }
+  return [...results];
 }

@@ -1321,23 +1321,134 @@ export const TOOLS = [
     title: "Free Video Link Toolkit Online",
     description: "Paste a YouTube, TikTok, Facebook, Pinterest or Instagram link to get its ID, a clean share link, YouTube thumbnail and embed code. Free, in your browser.",
     keywords: "video link toolkit, youtube thumbnail download, youtube embed code generator, clean share link, remove tracking parameters, youtube timestamp link, playlist link extractor, video id finder",
-    howTo: ["Paste a video link — YouTube, TikTok, Facebook, Pinterest, Instagram, X or Vimeo — or up to 50 links, one per line.", "Click Analyze Link to see the platform, ID and clean share link with tracking parameters removed.", "For YouTube, download the thumbnail image, copy the embed code, or build a link that starts at a set second.", "Copy the clean links, or download the whole batch as CSV or TXT."],
-    formats: "Link input: YouTube (watch, Shorts, live, youtu.be, playlist), TikTok, Facebook, Pinterest, Instagram, X and Vimeo links, up to 50 at once; or a direct .mp4, .webm, .mov or .mp3 file link for a file you own. Output: platform, ID, clean share link, YouTube thumbnail images, embed code, playlist and timestamp links, CSV/TXT export. This tool does not download videos from any platform.",
+    howTo: ["Paste a video link — YouTube, TikTok, Facebook, Pinterest, Instagram, X or Vimeo — or up to 1000 links, one per line.", "Click Analyze Link to see the platform, ID and clean share link with tracking parameters removed.", "For YouTube, download the thumbnail image, copy the embed code, or build a link that starts at a set second.", "Copy the clean links, or download the whole batch as CSV or TXT."],
+    formats: "Link input: YouTube (watch, Shorts, live, youtu.be, playlist), TikTok, Facebook, Pinterest, Instagram, X and Vimeo links, up to 1000 at once; or a direct .mp4, .webm, .mov or .mp3 file link for a file you own. Output: platform, ID, clean share link, YouTube thumbnail images, embed code, playlist and timestamp links, CSV/TXT export. This tool does not download videos from any platform.",
     examples: ["A youtu.be link with a si tracking code → the video ID, a clean youtube.com/watch link, thumbnail downloads and responsive embed code.", "A batch of TikTok, Instagram Reel and Facebook links → one clean link each, exported as a CSV for your content calendar."],
     faqs: [
       { q: "Does this tool download videos from YouTube or TikTok?", a: "No. It never downloads or rips videos from any platform and it does not remove watermarks. It reads the structure of a link you paste — platform, ID, clean share link, YouTube thumbnail, embed code, playlist and timestamp links. To save a video, use the platform's official options, and only for content you own or have permission for." },
       { q: "How do I download my own YouTube video?", a: "Open YouTube Studio, go to Content, open the video's menu and choose Download. YouTube gives you the file you uploaded. The tool page lists the official own-content steps for TikTok, Facebook, Instagram and Pinterest as well; menu names may vary slightly by app version." },
       { q: "Why is the max-resolution thumbnail missing?", a: "Older or low-resolution uploads have no 1280 × 720 thumbnail on YouTube's image server, so maxresdefault can return a placeholder or nothing. The high-quality (480 × 360) and medium (320 × 180) sizes exist for nearly every video." },
       { q: "What does the clean share link remove?", a: "Tracking parameters such as si, utm_source, fbclid and igsh, plus anything the video does not need. The clean link points at the same video and is safe to share in documents, descriptions and messages." },
-      { q: "Can it read a whole playlist?", a: "It extracts the playlist ID and gives you the clean playlist link from any watch or playlist address. It does not list or download the videos inside a playlist — open the playlist on YouTube for that, and use batch mode here to clean up to 50 links at once." },
+      { q: "Can it read a whole playlist?", a: "It extracts the playlist ID and gives you the clean playlist link from any watch or playlist address. It does not list or download the videos inside a playlist — open the playlist on YouTube for that, and use batch mode here to clean up to 1000 links at once, select rows, and export or copy the clean links, or download YouTube thumbnails one by one as separate image files — no zip file is created." },
       { q: "What is the direct file download for?", a: "If you paste a direct link to your own .mp4, .webm, .mov or .mp3 file — for example a file on your own website or storage — the tool shows the file name and a download button. Only download files you own or have permission to use." },
       { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded. The only network request is the YouTube thumbnail preview, which your browser loads from YouTube's image server." }
     ],
     contextLinks: [
       { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail resizer", before: "Downloaded a thumbnail that needs resizing for a new upload? Fit it to 1280 × 720 with the ", after: "." },
     ],
-    related: ["youtube-thumbnail-resizer", "youtube-title-generator", "video-aspect-ratio-calculator", "qr-code-generator"]
+    related: ["youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
+  },
+  {
+    slug: "youtube-link-toolkit", name: "YouTube Link Toolkit", category: "youtube-tools",
+    title: "Free YouTube Link Toolkit Online",
+    description: "Paste a YouTube watch, Shorts, live or playlist link to get the video ID, clean share link, thumbnail images, embed code and timestamp links. Free.",
+    keywords: "youtube link toolkit, youtube thumbnail download, youtube video id finder, youtube embed code generator, youtube timestamp link, youtube playlist link, clean youtube link",
+    howTo: ["Paste a YouTube watch, Shorts, live, youtu.be or playlist link — or up to 1000 links, one per line.", "Click Analyze Link to see the video or playlist ID and the clean share link with tracking parameters removed.", "Download the thumbnail image, copy the responsive embed code, or build a link that starts at a set second.", "In batch mode, select rows and export CSV/TXT, copy clean links, or download thumbnails one by one as separate image files."],
+    formats: "Link input: YouTube watch, Shorts, live, embed, youtu.be and playlist links, up to 1000 at once in batch mode. Output: video/playlist ID, clean share link, thumbnail images in three sizes, youtube-nocookie embed code, playlist and timestamp links, CSV/TXT export. This tool does not download YouTube videos and creates no zip files.",
+    examples: ["A youtu.be link with a si tracking code → the 11-character video ID, a clean youtube.com/watch link and thumbnail downloads.", "A watch link with a list parameter → the video ID plus the clean playlist link, ready to share without the tracking codes."],
+    faqs: [
+      { q: "Does this tool download YouTube videos?", a: "No. It never downloads or rips YouTube videos. It reads the structure of a link you paste — video ID, clean share link, thumbnail image, embed code, playlist and timestamp links. To save your own upload, use YouTube Studio → Content → the video's menu → Download." },
+      { q: "How do I find a YouTube video ID from a link?", a: "Paste the link here. The ID is the 11-character code after v= in a watch link, or after the slash in youtu.be, Shorts and live links. The tool shows it next to the clean share link." },
+      { q: "Why is the max-resolution thumbnail missing?", a: "Older or low-resolution uploads have no 1280 × 720 thumbnail on YouTube's image server, so maxresdefault can return a placeholder or nothing. The high-quality (480 × 360) and medium (320 × 180) sizes exist for nearly every video." },
+      { q: "How do I make a YouTube link that starts at a set time?", a: "Paste the link, type the start second in the Start at box, and copy the timestamp link. It adds a t parameter, for example t=90s for 1 minute 30 seconds." },
+      { q: "Can it clean a whole playlist of links?", a: "Paste up to 1000 links, one per line. Duplicates are removed, you can select rows with the checkboxes, and then export CSV or TXT, copy the clean links, or download the thumbnails one by one as separate image files. No zip file is created, and your browser may ask permission for multiple downloads. A single playlist link gives you the clean playlist address; the tool does not list the videos inside it." },
+      { q: "What embed code does it generate?", a: "A privacy-enhanced youtube-nocookie iframe, responsive by default so it keeps 16:9 and fills its container. Untick the responsive box for a fixed 560 × 315 player." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI. The only network request is the thumbnail preview, which your browser loads from YouTube's image server." }
+    ],
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Working with TikTok, Facebook, Instagram or Pinterest links as well? The ", after: " reads every platform in one batch." },
+    ],
+    related: ["video-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
+  },
+  {
+    slug: "tiktok-link-toolkit", name: "TikTok Link Toolkit", category: "tiktok-tools",
+    title: "Free TikTok Link Toolkit Online",
+    description: "Paste a TikTok video link to get the video ID, creator username and a clean share link with tracking parameters removed. Free, in your browser.",
+    keywords: "tiktok link toolkit, tiktok video id finder, clean tiktok link, remove tracking parameters tiktok, tiktok embed code, tiktok share link",
+    howTo: ["Copy the full TikTok link from the address bar or the Share menu — the @user/video form works best.", "Paste it here and click Analyze Link.", "Read the video ID and creator username, then copy the clean share link with tracking parameters removed.", "For an embed, use Share → Embed on TikTok for the official code."],
+    formats: "Link input: full TikTok @user/video or @user/photo links; vm/vt short links are recognised but their ID cannot be read without following them, which this tool does not do. Output: video ID, creator username, clean share link, embed guidance. This tool does not download TikTok videos or remove watermarks.",
+    examples: ["A @creator/video link with _r and _t tracking codes → the numeric video ID, the @creator username and a clean tiktok.com link.", "A vm.tiktok.com short link → an honest note that the ID is hidden until TikTok resolves it, plus the clean short link."],
+    faqs: [
+      { q: "Does this tool download TikTok videos or remove the watermark?", a: "No. It never downloads TikTok videos and it does not remove watermarks. It reads the structure of a link you paste — video ID, creator username and clean share link. To save your own video, open it in the TikTok app and use Share → Save video." },
+      { q: "Why can it not read my vm.tiktok.com link?", a: "vm and vt links are short redirects: the video ID only appears after TikTok resolves them. This tool does not follow redirects, so open the link first, then paste the full @user/video address it lands on." },
+      { q: "Where is the TikTok video ID in a link?", a: "In a full link it is the long number after /video/ — for example tiktok.com/@creator/video/7300000000000000000. The tool shows it next to the creator username." },
+      { q: "What does the clean share link remove?", a: "Tracking parameters such as _r, _t, share_id and utm codes. The clean link opens the same video and is safe to put in documents, descriptions and messages." },
+      { q: "How do I embed a TikTok video on my website?", a: "Use TikTok's official route: open the video, tap Share, then Embed, and copy the code TikTok gives you. This tool does not invent embed code, because TikTok's official snippet carries the attribution TikTok requires." },
+      { q: "Can I clean many TikTok links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link TikTok view." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
+    ],
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Cleaning links from several platforms together? The ", after: " handles up to 1000 mixed links in one batch." },
+    ],
+    related: ["video-link-toolkit", "youtube-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
+  },
+  {
+    slug: "facebook-link-toolkit", name: "Facebook Link Toolkit", category: "seo-tools",
+    title: "Free Facebook Link Toolkit Online",
+    description: "Paste a Facebook watch, reel or share link to get the video ID and a clean share link with tracking parameters removed. Free, in your browser.",
+    keywords: "facebook link toolkit, facebook video id finder, clean facebook link, facebook reel link, remove fbclid, facebook embed guidance",
+    howTo: ["Copy a Facebook watch, reel or share link from the address bar or the Share menu.", "Paste it here and click Analyze Link.", "Read the video or Reel ID and copy the clean share link with fbclid and other tracking removed.", "For an embed, use Share → Embed on Facebook for the official code."],
+    formats: "Link input: Facebook watch (?v=), /reel/, /videos/ and /share/v or /share/r links; fb.watch short links are recognised but their ID cannot be read without following them, which this tool does not do. Output: video/Reel ID, page name where the link carries one, clean share link, embed guidance. This tool does not download Facebook videos.",
+    examples: ["A watch link with an fbclid tracking code → the numeric video ID and a clean facebook.com/watch link.", "A /share/r link from the mobile app → the share code and a clean share link, with the Reel marked as a Reel."],
+    faqs: [
+      { q: "Does this tool download Facebook videos?", a: "No. It never downloads Facebook videos or Reels. It reads the structure of a link you paste — ID and clean share link. For your own content, use the video's menu → Download video where offered, or Settings → Download Your Information." },
+      { q: "Why can it not read my fb.watch link?", a: "fb.watch links are short redirects: the real video ID only appears after Facebook resolves them. This tool does not follow redirects, so open the link first, then paste the watch or reel address it lands on." },
+      { q: "Where is the Facebook video ID in a link?", a: "In a watch link it is the number after v=; in a reel or videos link it is the number at the end of the path. The tool shows it next to the clean share link, plus the page name when the link carries one." },
+      { q: "What does the clean share link remove?", a: "Tracking parameters such as fbclid and utm codes. The clean link opens the same video or Reel and is safe to share in documents, descriptions and messages." },
+      { q: "How do I embed a Facebook video on my website?", a: "Use Facebook's official route: open the video, choose Share → Embed, and copy the code Facebook gives you. This tool does not invent embed code, because the official snippet handles permissions and attribution correctly." },
+      { q: "Can I clean many Facebook links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link Facebook view." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
+    ],
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Cleaning links from several platforms together? The ", after: " handles up to 1000 mixed links in one batch." },
+    ],
+    related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
+  },
+  {
+    slug: "instagram-link-toolkit", name: "Instagram Link Toolkit", category: "instagram-tools",
+    title: "Free Instagram Link Toolkit Online",
+    description: "Paste an Instagram Reel or post link to get its shortcode, username where present, and a clean share link with tracking removed. Free, in your browser.",
+    keywords: "instagram link toolkit, instagram reel link, instagram shortcode finder, clean instagram link, remove igsh, instagram embed guidance",
+    howTo: ["Copy an Instagram Reel or post link from the address bar or the Share menu.", "Paste it here and click Analyze Link.", "Read the shortcode and username where the link carries one, then copy the clean share link with igsh tracking removed.", "For an embed, use the post's ••• menu → Embed on Instagram for the official code."],
+    formats: "Link input: Instagram /reel/, /reels/, /p/ and /tv/ links, with or without the username in the path. Output: shortcode, username where present, clean share link, embed guidance. This tool does not download Instagram Reels, posts or stories.",
+    examples: ["A Reel link with an igsh tracking code → the shortcode and a clean instagram.com/reel link.", "A username/reel link copied from a profile → the shortcode plus the @username read from the path."],
+    faqs: [
+      { q: "Does this tool download Instagram Reels or posts?", a: "No. It never downloads Instagram content. It reads the structure of a link you paste — shortcode, username where present, and clean share link. For your own content, use Accounts Centre → Your information and permissions → Download your information." },
+      { q: "What is an Instagram shortcode?", a: "It is the letter-and-number code in a Reel or post link, for example the Cabc123XYZ_ in instagram.com/reel/Cabc123XYZ_/. It identifies the post; it is not the numeric media ID Instagram uses internally." },
+      { q: "Why is no username shown for my link?", a: "Most shared Reel and post links contain only the shortcode, not the account name. When the link carries the username in its path, the tool shows it; otherwise open the link on Instagram to see the account." },
+      { q: "What does the clean share link remove?", a: "Tracking parameters such as igsh and utm codes. The clean link opens the same Reel or post and is safe to share in documents, descriptions and messages." },
+      { q: "How do I embed an Instagram post on my website?", a: "Use Instagram's official route: open the post, tap the ••• menu, choose Embed, and copy the code Instagram gives you. Private accounts cannot be embedded. This tool does not invent embed code." },
+      { q: "Can I clean many Instagram links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link Instagram view." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
+    ],
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Cleaning links from several platforms together? The ", after: " handles up to 1000 mixed links in one batch." },
+    ],
+    related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "pinterest-link-toolkit"]
+  },
+  {
+    slug: "pinterest-link-toolkit", name: "Pinterest Link Toolkit", category: "image-tools",
+    title: "Free Pinterest Link Toolkit Online",
+    description: "Paste a Pinterest Pin link to get the Pin ID and a clean share link with tracking parameters removed, plus embed and save-button guidance. Free.",
+    keywords: "pinterest link toolkit, pinterest pin id finder, clean pinterest link, pin.it link, pinterest embed, pinterest save button",
+    howTo: ["Copy a Pinterest Pin link from the address bar or the share menu.", "Paste it here and click Analyze Link.", "Read the Pin ID and copy the clean share link with tracking parameters removed.", "For an embed or Save button on your site, use Pinterest's official share and developer options."],
+    formats: "Link input: Pinterest /pin/ links on any country domain; pin.it short links are recognised but their Pin ID cannot be read without following them, which this tool does not do. Output: Pin ID, clean share link, embed and Save-button guidance. This tool does not download Pins or Pin videos.",
+    examples: ["A /pin/ link with utm tracking codes → the numeric Pin ID and a clean pinterest.com/pin link.", "A pin.it short link → an honest note that the Pin ID is hidden until Pinterest resolves it, plus the clean short link."],
+    faqs: [
+      { q: "Does this tool download Pinterest Pins or videos?", a: "No. It never downloads Pins, images or Pin videos. It reads the structure of a link you paste — Pin ID and clean share link. For your own Pins, use the options Pinterest offers on the Pin, or the original file from where you created it." },
+      { q: "Why can it not read my pin.it link?", a: "pin.it links are short redirects: the Pin ID only appears after Pinterest resolves them. This tool does not follow redirects, so open the link first, then paste the full /pin/ address it lands on." },
+      { q: "Where is the Pin ID in a link?", a: "It is the long number after /pin/ — for example pinterest.com/pin/123456789012345678/. The tool shows it next to the clean share link." },
+      { q: "What does the clean share link remove?", a: "Tracking parameters such as utm codes and share identifiers, and it normalises country domains to pinterest.com. The clean link opens the same Pin and is safe to share anywhere." },
+      { q: "How do I add a Pinterest Save button or embed to my website?", a: "Use Pinterest's official developer tools for the Save button and Pin embeds, so the attribution and link back to the Pin stay correct. This tool does not invent embed code." },
+      { q: "Can I clean many Pinterest links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link Pinterest view." },
+      { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
+    ],
+    contextLinks: [
+      { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Cleaning links from several platforms together? The ", after: " handles up to 1000 mixed links in one batch." },
+    ],
+    related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit"]
   }
+
 ];
 
 export const getTool = (slug) => TOOLS.find((t) => t.slug === slug);

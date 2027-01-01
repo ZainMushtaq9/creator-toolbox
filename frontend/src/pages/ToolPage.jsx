@@ -70,7 +70,12 @@ const MAP = {
   "meta-tag-generator": lazy(() => import("../tools/seo/MetaTagGenerator.jsx")),
   "json-formatter": lazy(() => import("../tools/text/JsonFormatter.jsx")),
   "password-generator": lazy(() => import("../tools/text/PasswordGenerator.jsx")),
-  "video-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx"))
+  "video-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx")),
+  "youtube-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.YoutubeLinkToolkit }))),
+  "tiktok-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.TiktokLinkToolkit }))),
+  "facebook-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.FacebookLinkToolkit }))),
+  "instagram-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.InstagramLinkToolkit }))),
+  "pinterest-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.PinterestLinkToolkit })))
 };
 
 export default function ToolPage() {
@@ -84,7 +89,7 @@ export default function ToolPage() {
     return (
       <div className="container section">
         <h1>Tool not found</h1>
-        <p>There is no tool at this address. <Link to="/tools">Browse all 66 tools</Link>.</p>
+        <p>There is no tool at this address. <Link to="/tools">Browse all 71 tools</Link>.</p>
       </div>
     );
   }

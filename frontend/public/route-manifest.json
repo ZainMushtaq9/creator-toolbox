@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:49:20.927Z",
+  "generatedAt": "2027-01-01T05:02:41.139Z",
   "tools": [
     "/tools/youtube-title-generator",
     "/tools/youtube-description-generator",
@@ -66,7 +66,12 @@
     "/tools/meta-tag-generator",
     "/tools/json-formatter",
     "/tools/password-generator",
-    "/tools/video-link-toolkit"
+    "/tools/video-link-toolkit",
+    "/tools/youtube-link-toolkit",
+    "/tools/tiktok-link-toolkit",
+    "/tools/facebook-link-toolkit",
+    "/tools/instagram-link-toolkit",
+    "/tools/pinterest-link-toolkit"
   ],
   "categories": [
     "/youtube-tools",
@@ -186,6 +191,11 @@
     "/tools/json-formatter",
     "/tools/password-generator",
     "/tools/video-link-toolkit",
+    "/tools/youtube-link-toolkit",
+    "/tools/tiktok-link-toolkit",
+    "/tools/facebook-link-toolkit",
+    "/tools/instagram-link-toolkit",
+    "/tools/pinterest-link-toolkit",
     "/workflows",
     "/workflows/youtube-creator",
     "/workspaces",

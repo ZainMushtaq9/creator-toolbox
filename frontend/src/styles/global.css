@@ -196,7 +196,7 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 /* Patch 118 — palette 2+1 rule (owner order 1 Jan 2027, reel
    Dik4qJDuYXI): base navy #102A43 + green #176B58 carry the page;
    gold accent #E8A838 is reserved for the primary CTA button only
-   (.btn-accent, hero "Browse all 66 free tools"). Gold removed from
+   (.btn-accent, hero "Browse all 71 free tools"). Gold removed from
    brand span, hero headline/glow, busy progress bar and signature
    drag handles. Dark-theme button text fixed: white on #3ab98d was
    2.47:1 (AA fail); ink #0b1f18 on #3ab98d is 6.95:1. */

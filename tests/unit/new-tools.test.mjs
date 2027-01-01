@@ -283,7 +283,7 @@ test("qualityLabel describes the slider range in plain words", () => {
 });
 
 // --- Video Link Toolkit (patch 119) ---
-import { parseVideoLink, parseBatchLinks, buildTimestampLink, youtubeEmbedCode, linksToCsv } from "../../frontend/src/tools/youtube/videoLinkToolkit.js";
+import { parseVideoLink, parseBatchLinks, countBatchInput, selectResults, buildTimestampLink, youtubeEmbedCode, linksToCsv, linksToTxt, MAX_BATCH_LINKS } from "../../frontend/src/tools/youtube/videoLinkToolkit.js";
 
 test("parseVideoLink reads a YouTube watch link and strips tracking", () => {
   const r = parseVideoLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123&utm_source=share");
@@ -354,4 +354,49 @@ test("parseBatchLinks deduplicates and linksToCsv exports clean rows", () => {
   const csv = linksToCsv(results);
   assert.match(csv, /^platform,type,id,clean_url,playlist_url/);
   assert.match(csv, /YouTube,Video,dQw4w9WgXcQ/);
+});
+
+test("per-platform parsing: usernames, short links, country domains", () => {
+  const tt = parseVideoLink("https://www.tiktok.com/@creator/video/7300000000000000000");
+  assert.equal(tt.username, "@creator");
+  const ig = parseVideoLink("https://www.instagram.com/some.user/reel/Cabc123XYZ_/");
+  assert.equal(ig.username, "@some.user");
+  assert.equal(ig.id, "Cabc123XYZ_");
+  const fb = parseVideoLink("https://www.facebook.com/SomePage/videos/1234567890");
+  assert.equal(fb.username, "SomePage");
+  const pin = parseVideoLink("https://www.pinterest.co.uk/pin/123456789012345678/");
+  assert.equal(pin.platform, "pinterest");
+  assert.equal(pin.cleanUrl, "https://www.pinterest.com/pin/123456789012345678/");
+  assert.equal(parseVideoLink("https://vm.tiktok.com/ZMabc123/").kind, "Short link");
+  assert.equal(parseVideoLink("https://fb.watch/abc123/").kind, "Short link");
+  assert.equal(parseVideoLink("https://pin.it/abc123").kind, "Short link");
+});
+
+test("batch mode handles over 500 links, dedupes, caps at 1000", () => {
+  assert.equal(MAX_BATCH_LINKS, 1000);
+  const lines = [];
+  for (let i = 0; i < 600; i++) lines.push(`https://www.tiktok.com/@c/video/${7300000000000000000n + BigInt(i)}`);
+  lines.push(lines[0], lines[1]);
+  const results = parseBatchLinks(lines.join("\n"));
+  assert.equal(results.length, 600);
+  assert.equal(countBatchInput(lines.join("\n")), 602);
+  const big = Array.from({ length: 1200 }, (_, i) => `https://youtu.be/${String(i).padStart(11, "0")}`).join("\n");
+  assert.equal(parseBatchLinks(big).length, 1000);
+});
+
+test("selection modes filter bulk export rows", () => {
+  const results = parseBatchLinks([
+    "https://youtu.be/dQw4w9WgXcQ",
+    "https://www.tiktok.com/@c/video/7300000000000000000",
+    "https://www.instagram.com/reel/Cabc123XYZ_/",
+  ].join("\n"));
+  assert.equal(selectResults(results, "all", new Set()).length, 3);
+  assert.equal(selectResults(results, "none", new Set([0, 1])).length, 0);
+  const picked = selectResults(results, "selected", new Set([0, 2]));
+  assert.equal(picked.length, 2);
+  const csv = linksToCsv(picked);
+  assert.match(csv, /YouTube/);
+  assert.match(csv, /Instagram/);
+  assert.doesNotMatch(csv, /TikTok/);
+  assert.equal(linksToTxt(picked).split("\n").length, 2);
 });

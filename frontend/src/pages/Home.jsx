@@ -36,14 +36,14 @@ export default function Home() {
       {/* Hero — strategy tagline */}
       <section className="hero">
         <div className="container">
-          <p className="hero-badge">✦ 66 free tools · No sign-up · Privacy-first</p>
+          <p className="hero-badge">✦ 71 free tools · No sign-up · Privacy-first</p>
           <h1>Create. Optimize. Convert. <span className="accent">Grow.</span></h1>
-          <p>CreatorToolbox is a free collection of 66 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.</p>
+          <p>CreatorToolbox is a free collection of 71 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.</p>
           <form onSubmit={submitSearch}><SearchBar value={query} onChange={goSearch} /></form>
-          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn btn-accent">Browse all 66 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
+          <p style={{ marginTop: 16 }}><Link to="/tools" className="btn btn-accent">Browse all 71 free tools <ArrowRight size={16} style={{ verticalAlign: "-2px" }} /></Link> <Link to="/workflows" className="btn secondary" style={{ marginLeft: 8 }}>See workflows</Link></p>
           <p style={{ fontSize: ".95rem", opacity: .85 }}>No sign-up for the core tools. Most tools run in your browser — nothing is uploaded.</p>
           <div className="hero-stats">
-            <div><b>66</b><span>free tools</span></div>
+            <div><b>71</b><span>free tools</span></div>
             <div><b>8</b><span>categories</span></div>
             <div><b>0</b><span>sign-up needed</span></div>
             <div><b>100%</b><span>browser-local</span></div>
@@ -106,8 +106,8 @@ export default function Home() {
       {/* All tools */}
       <section className="section container">
         <p className="kicker">Directory</p>
-        <h2>All 66 free online tools</h2>
-        <p className="lede">Searchable directory of all 66 free tools.</p>
+        <h2>All 71 free online tools</h2>
+        <p className="lede">Searchable directory of all 71 free tools.</p>
         <div className="grid">{TOOLS.map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
         <p style={{ marginTop: 16 }}><Link to="/tools">Open the searchable tool directory →</Link> · <Link to="/collections">Browse tool collections →</Link></p>
       </section>
@@ -116,7 +116,7 @@ export default function Home() {
       <section className="section container">
         <p className="kicker">New</p>
         <h2>Recently added</h2>
-        <p className="lede">New: Video Link Toolkit — clean share links, YouTube thumbnails and embed codes from any video link — plus QR code generator, WebP converter, meta tag generator, JSON formatter, password generator and 10 comparison guides. Everything runs in your browser; nothing is uploaded.</p>
+        <p className="lede">New: per-platform link toolkits for YouTube, TikTok, Facebook, Instagram and Pinterest, plus the all-platform Video Link Toolkit hub with batch cleaning for up to 1000 links — clean share links, YouTube thumbnails and embed codes — plus QR code generator, WebP converter, meta tag generator, JSON formatter, password generator and 10 comparison guides. Everything runs in your browser; nothing is uploaded.</p>
         <div className="grid">
           <article className="card"><h3><Link to="/workflows/youtube-creator">YouTube Creator Workflow</Link></h3><p>One topic carried through title, description, tags, thumbnail and a final check.</p></article>
           <article className="card"><h3><Link to="/workspaces">Workspaces</Link></h3><p>Save tool results into projects on your own device — no account needed.</p></article>

@@ -17,7 +17,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // 2026-12-26: patch 097 changed visible content (contextual internal
 // links) on 11 tool pages plus /about and /tools.
 // 2027-01-01: patch 119 added the Video Link Toolkit (66 tools,
-// 112 pages) and updated tool counts site-wide.
+// 112 pages); patch 120 split it into 5 per-platform toolkits
+// (71 tools, 117 pages) and updated tool counts site-wide.
 const LASTMOD = "2027-01-01";
 // Image sitemap extension (Google Search Central "Image Sitemaps"):
 // each URL lists its og:image so image search can find the page's
