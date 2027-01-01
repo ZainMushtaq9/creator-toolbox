@@ -75,7 +75,17 @@ const MAP = {
   "tiktok-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.TiktokLinkToolkit }))),
   "facebook-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.FacebookLinkToolkit }))),
   "instagram-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.InstagramLinkToolkit }))),
-  "pinterest-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.PinterestLinkToolkit })))
+  "pinterest-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.PinterestLinkToolkit }))),
+  "x-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.XLinkToolkit }))),
+  "snapchat-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.SnapchatLinkToolkit }))),
+  "reddit-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.RedditLinkToolkit }))),
+  "linkedin-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.LinkedinLinkToolkit }))),
+  "vimeo-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.VimeoLinkToolkit }))),
+  "dailymotion-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.DailymotionLinkToolkit }))),
+  "twitch-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.TwitchLinkToolkit }))),
+  "threads-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.ThreadsLinkToolkit }))),
+  "likee-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.LikeeLinkToolkit }))),
+  "rumble-link-toolkit": lazy(() => import("../tools/youtube/VideoLinkToolkit.jsx").then((m) => ({ default: m.RumbleLinkToolkit })))
 };
 
 export default function ToolPage() {
@@ -89,7 +99,7 @@ export default function ToolPage() {
     return (
       <div className="container section">
         <h1>Tool not found</h1>
-        <p>There is no tool at this address. <Link to="/tools">Browse all 71 tools</Link>.</p>
+        <p>There is no tool at this address. <Link to="/tools">Browse all 81 tools</Link>.</p>
       </div>
     );
   }

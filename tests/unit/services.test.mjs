@@ -30,9 +30,9 @@ test("slugify normalises titles to slugs", () => {
 });
 
 // --- tool registry / route metadata ---
-test("registry has 71 tools in 8 categories", () => {
-  assert.equal(TOOLS.length, 71);
-  assert.equal(CATEGORIES.length, 8);
+test("registry has 81 tools in 9 categories", () => {
+  assert.equal(TOOLS.length, 81);
+  assert.equal(CATEGORIES.length, 9);
   for (const t of TOOLS) {
     assert.ok(t.slug && t.title && t.description, t.slug);
     assert.ok(t.description.length >= 40, t.slug);
@@ -43,10 +43,10 @@ test("registry has 71 tools in 8 categories", () => {
 });
 
 test("tool slugs are unique and public pages are unique", () => {
-  assert.equal(new Set(TOOLS.map((t) => t.slug)).size, 71);
+  assert.equal(new Set(TOOLS.map((t) => t.slug)).size, 81);
   const paths = publicPages.map((p) => p.path);
   assert.equal(new Set(paths).size, paths.length);
-  assert.equal(publicPages.length, 117);
+  assert.equal(publicPages.length, 128);
 });
 
 test("pageMeta builds unique canonicals from SITE_URL + path", () => {

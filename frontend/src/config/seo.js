@@ -9,7 +9,7 @@ export function pageMeta({ title, description, path, type = "website" }) {
   };
 }
 // WebApplication properties per schema.org (patch 074): every value
-// is true of all 71 tools — free with no sign-up, runs in the browser
+// is true of all 81 tools — free with no sign-up, runs in the browser
 // (JavaScript required), English UI, published by the Organization
 // entity. No ratings/reviews: none exist, none invented.
 // applicationCategory per tool category (patch 083): schema.org /
@@ -22,6 +22,7 @@ const APP_CATEGORY = {
   "youtube-tools": ["MultimediaApplication", "YouTube Tools"],
   "instagram-tools": ["SocialNetworkingApplication", "Instagram Tools"],
   "tiktok-tools": ["SocialNetworkingApplication", "TikTok Tools"],
+  "social-video-tools": ["SocialNetworkingApplication", "Social Video Tools"],
   "image-tools": ["DesignApplication", "Image Tools"],
   "text-tools": ["UtilitiesApplication", "Text Tools"],
   "calculator-tools": ["UtilitiesApplication", "Calculator Tools"],
@@ -49,7 +50,7 @@ export function webAppJsonLd(tool) {
     // featureList (patch 094, schema.org SoftwareApplication):
     // features/modules this application provides. First entry mirrors
     // the visible "Supported formats and limitations" line (tools.js
-    // formats) exactly, limits included; second is true of all 71
+    // formats) exactly, limits included; second is true of all 81
     // tools. Nothing is claimed here that the page does not show.
     featureList: [tool.formats, "Free to use, no sign-up required"],
     inLanguage: "en",
@@ -57,7 +58,7 @@ export function webAppJsonLd(tool) {
     // isPartOf (patch 100, schema.org CreativeWork/isPartOf): the
     // tool declared its page and publisher but not the WebSite it
     // belongs to, unlike BlogPosting/Article/WebPage nodes. Point
-    // at the WebSite @id (patch 065) so all 71 tools read as part
+    // at the WebSite @id (patch 065) so all 81 tools read as part
     // of one site graph. Entity accuracy only, not a documented
     // ranking signal.
     isPartOf: { "@id": WEBSITE_ID },

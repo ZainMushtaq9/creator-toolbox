@@ -43,9 +43,9 @@ export default function AllTools() {
   }, [query, filteredCount]);
   return (
     <div className="container section">
-      <SeoHead title="All Free Tools" description="Browse all 71 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up." path="/tools" jsonLd={itemListJsonLd("All Free Tools", TOOLS.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })), "/tools")} />
+      <SeoHead title="All Free Tools" description="Browse all 81 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up." path="/tools" jsonLd={itemListJsonLd("All Free Tools", TOOLS.map((t) => ({ name: t.name, path: `/tools/${t.slug}` })), "/tools")} />
       <h1>All Tools</h1>
-      <p className="lede">71 free tools on <Link to="/">CreatorToolbox</Link>. Most run entirely in your browser — no upload, no sign-up.</p>
+      <p className="lede">81 free tools on <Link to="/">CreatorToolbox</Link>. Most run entirely in your browser — no upload, no sign-up.</p>
       <SearchBar value={query} onChange={setQuery} />
       <div className="toolbar chip-bar" role="group" aria-label="Filter by category" ref={chipsRef}>
         {pill && <span className="chip-pill" aria-hidden="true" style={{ transform: `translate(${pill.left}px, ${pill.top}px)`, width: pill.width, height: pill.height }} />}

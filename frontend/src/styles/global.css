@@ -196,7 +196,7 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 /* Patch 118 — palette 2+1 rule (owner order 1 Jan 2027, reel
    Dik4qJDuYXI): base navy #102A43 + green #176B58 carry the page;
    gold accent #E8A838 is reserved for the primary CTA button only
-   (.btn-accent, hero "Browse all 71 free tools"). Gold removed from
+   (.btn-accent, hero "Browse all 81 free tools"). Gold removed from
    brand span, hero headline/glow, busy progress bar and signature
    drag handles. Dark-theme button text fixed: white on #3ab98d was
    2.47:1 (AA fail); ink #0b1f18 on #3ab98d is 6.95:1. */
@@ -207,3 +207,19 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
 [data-theme="dark"] .btn.ghost{color:var(--heading)}
 [data-theme="dark"] .hero .btn.secondary{color:#fff}
 [data-theme="dark"] .chip.active{color:#0b1f18}
+
+/* Social Video Tools directory (own-content download links). Uses the
+   existing palette variables only, so light/dark both work; motion is
+   the shared card transition, neutralised by reduced-motion above. */
+.svd-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.svd-card{display:flex;flex-direction:column;gap:8px}
+.svd-card p{margin:0}
+.svd-head{display:flex;align-items:center;gap:10px}
+.svd-head h3{margin:0}
+.svd-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--primary);font-weight:800;font-size:.95rem}
+.svd-card details{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.svd-card summary{font-weight:600;cursor:pointer;color:var(--heading)}
+.svd-card details ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.svd-verified{font-size:.85rem}
+.svd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+@media (max-width:760px){.svd-grid{grid-template-columns:1fr}.svd-actions .btn{flex:1;text-align:center}}

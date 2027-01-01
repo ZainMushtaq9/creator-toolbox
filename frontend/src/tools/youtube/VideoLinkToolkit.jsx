@@ -6,6 +6,7 @@ import {
 } from "./videoLinkToolkit.js";
 import { useCopy } from "../shared.jsx";
 import { downloadText } from "../../utils/format.js";
+import { SOCIAL_VIDEO_PLATFORMS, getSocialPlatform } from "../../config/socialVideoDirectory.js";
 
 // Legal link tools only. Nothing here downloads videos from any
 // platform, removes watermarks, or creates zip/archive files. Bulk
@@ -18,6 +19,16 @@ const PLATFORM_SLUGS = {
   facebook: "facebook-link-toolkit",
   instagram: "instagram-link-toolkit",
   pinterest: "pinterest-link-toolkit",
+  x: "x-link-toolkit",
+  snapchat: "snapchat-link-toolkit",
+  reddit: "reddit-link-toolkit",
+  linkedin: "linkedin-link-toolkit",
+  vimeo: "vimeo-link-toolkit",
+  dailymotion: "dailymotion-link-toolkit",
+  twitch: "twitch-link-toolkit",
+  threads: "threads-link-toolkit",
+  likee: "likee-link-toolkit",
+  rumble: "rumble-link-toolkit",
 };
 
 const CONFIGS = {
@@ -25,44 +36,42 @@ const CONFIGS = {
     platform: null, label: "video",
     placeholder: "https://www.youtube.com/watch?v=dQw4w9WgXcQ\nhttps://www.tiktok.com/@user/video/1234567890",
     batch: true,
-    steps: [
-      ["YouTube (your own videos)", "Open YouTube Studio → Content → open the video's ⋮ menu → Download. YouTube gives you the file you uploaded (up to 720p for older uploads). Steps may vary slightly by app version."],
-      ["TikTok (your own videos)", "Open your video in the TikTok app → Share → Save video. If Save is missing, check the video's privacy settings — saving can be switched off per video."],
-      ["Facebook (your own videos)", "Open the video → ••• menu → Download video where offered, or use Settings → Download Your Information to export your own content in bulk."],
-      ["Instagram (your own content)", "Use Accounts Centre → Your information and permissions → Download your information to export your own posts and Reels."],
-      ["Pinterest (your own Pins)", "Open your Pin and use the share/download options Pinterest offers for your own content, or download the original file from where you created it."],
-    ],
   },
   youtube: {
     platform: "youtube", label: "YouTube",
     placeholder: "https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=tracking\nhttps://www.youtube.com/shorts/dQw4w9WgXcQ",
     batch: true,
-    steps: [["YouTube (your own videos)", "Open YouTube Studio → Content → open the video's ⋮ menu → Download. YouTube gives you the file you uploaded (up to 720p for older uploads). Steps may vary slightly by app version."]],
   },
   tiktok: {
     platform: "tiktok", label: "TikTok",
     placeholder: "https://www.tiktok.com/@creator/video/7300000000000000000?_r=1",
     batch: false,
-    steps: [["TikTok (your own videos)", "Open your video in the TikTok app → Share → Save video. If Save is missing, check the video's privacy settings — saving can be switched off per video."]],
   },
   facebook: {
     platform: "facebook", label: "Facebook",
     placeholder: "https://www.facebook.com/watch/?v=1234567890&fbclid=tracking",
     batch: false,
-    steps: [["Facebook (your own videos)", "Open the video → ••• menu → Download video where offered, or use Settings → Download Your Information to export your own content in bulk."]],
   },
   instagram: {
     platform: "instagram", label: "Instagram",
     placeholder: "https://www.instagram.com/reel/Cabc123XYZ_/?igsh=tracking",
     batch: false,
-    steps: [["Instagram (your own content)", "Use Accounts Centre → Your information and permissions → Download your information to export your own posts and Reels."]],
   },
   pinterest: {
     platform: "pinterest", label: "Pinterest",
     placeholder: "https://www.pinterest.com/pin/123456789012345678/?utm_medium=share",
     batch: false,
-    steps: [["Pinterest (your own Pins)", "Open your Pin and use the share/download options Pinterest offers for your own content, or download the original file from where you created it."]],
   },
+  x: { platform: "x", label: "X", placeholder: "https://x.com/user/status/1700000000000000000?s=20", batch: false },
+  snapchat: { platform: "snapchat", label: "Snapchat", placeholder: "https://www.snapchat.com/@creator/spotlight/abc123", batch: false },
+  reddit: { platform: "reddit", label: "Reddit", placeholder: "https://www.reddit.com/r/videos/comments/abc123/title/", batch: false },
+  linkedin: { platform: "linkedin", label: "LinkedIn", placeholder: "https://www.linkedin.com/posts/user_activity-1234567890-abcd", batch: false },
+  vimeo: { platform: "vimeo", label: "Vimeo", placeholder: "https://vimeo.com/123456789", batch: false },
+  dailymotion: { platform: "dailymotion", label: "Dailymotion", placeholder: "https://www.dailymotion.com/video/x7abc12", batch: false },
+  twitch: { platform: "twitch", label: "Twitch", placeholder: "https://www.twitch.tv/videos/123456789", batch: false },
+  threads: { platform: "threads", label: "Threads", placeholder: "https://www.threads.net/@creator/post/Cabc123XYZ_", batch: false },
+  likee: { platform: "likee", label: "Likee", placeholder: "https://likee.video/@creator/video/123456", batch: false },
+  rumble: { platform: "rumble", label: "Rumble", placeholder: "https://rumble.com/vabc12-my-title.html", batch: false },
 };
 
 function ResultCard({ r, copy, expectedPlatform, selectable, checked, onToggle }) {
@@ -243,7 +252,7 @@ function Toolkit({ configKey }) {
   return (
     <div>
       <p className="notice">
-        This tool does <strong>not</strong> download videos from {config.platform ? config.label : "YouTube, TikTok, Facebook, Pinterest, Instagram"} or
+        This tool does <strong>not</strong> download videos from {config.platform ? config.label : "YouTube, TikTok, Facebook, Instagram, Pinterest, X, Snapchat, Reddit, LinkedIn, Vimeo, Dailymotion, Twitch, Threads, Likee, Rumble"} or
         any other platform, and it does not remove watermarks. It reads the structure of a
         link you paste — platform, ID, clean share link{config.platform === "youtube" || !config.platform ? ", YouTube thumbnail, embed code, playlist and timestamp links" : " and embed guidance"}.
         Respect copyright: only download content you own or have permission for, using
@@ -322,11 +331,16 @@ function Toolkit({ configKey }) {
           </ul>
         </div>
       )}
-      <h3>Download your own content — official steps</h3>
-      {config.steps.map(([title, steps]) => (
-        <details key={title}>
-          <summary>{title}</summary>
-          <p>{steps}</p>
+      <h3>Official download/export — your own content</h3>
+      {(config.platform ? [getSocialPlatform(config.platform)].filter(Boolean) : SOCIAL_VIDEO_PLATFORMS).map((pl) => (
+        <details key={pl.slug}>
+          <summary>{pl.name} (your own content) — {pl.route}</summary>
+          <ol>{pl.ownSteps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+          <p>{pl.officialOption} {pl.exportOption}</p>
+          <p>
+            <a href={pl.officialUrl} target="_blank" rel="noopener noreferrer">Official {pl.name} page</a>
+            {" "}(verified {pl.verified}). Menu names may vary slightly by app version.
+          </p>
         </details>
       ))}
       {config.platform && (
@@ -337,7 +351,18 @@ function Toolkit({ configKey }) {
           <Link to="/tools/tiktok-link-toolkit">TikTok</Link>,{" "}
           <Link to="/tools/facebook-link-toolkit">Facebook</Link>,{" "}
           <Link to="/tools/instagram-link-toolkit">Instagram</Link>,{" "}
-          <Link to="/tools/pinterest-link-toolkit">Pinterest</Link>.
+          <Link to="/tools/pinterest-link-toolkit">Pinterest</Link>,{" "}
+          <Link to="/tools/x-link-toolkit">X</Link>,{" "}
+          <Link to="/tools/snapchat-link-toolkit">Snapchat</Link>,{" "}
+          <Link to="/tools/reddit-link-toolkit">Reddit</Link>,{" "}
+          <Link to="/tools/linkedin-link-toolkit">LinkedIn</Link>,{" "}
+          <Link to="/tools/vimeo-link-toolkit">Vimeo</Link>,{" "}
+          <Link to="/tools/dailymotion-link-toolkit">Dailymotion</Link>,{" "}
+          <Link to="/tools/twitch-link-toolkit">Twitch</Link>,{" "}
+          <Link to="/tools/threads-link-toolkit">Threads</Link>,{" "}
+          <Link to="/tools/likee-link-toolkit">Likee</Link>,{" "}
+          <Link to="/tools/rumble-link-toolkit">Rumble</Link>. See all of them in the{" "}
+          <Link to="/social-video-tools">Social Video Tools category</Link>.
         </p>
       )}
       <p className="notice info">
@@ -366,3 +391,14 @@ export function InstagramLinkToolkit() {
 export function PinterestLinkToolkit() {
   return <Toolkit configKey="pinterest" />;
 }
+
+export function XLinkToolkit() { return <Toolkit configKey="x" />; }
+export function SnapchatLinkToolkit() { return <Toolkit configKey="snapchat" />; }
+export function RedditLinkToolkit() { return <Toolkit configKey="reddit" />; }
+export function LinkedinLinkToolkit() { return <Toolkit configKey="linkedin" />; }
+export function VimeoLinkToolkit() { return <Toolkit configKey="vimeo" />; }
+export function DailymotionLinkToolkit() { return <Toolkit configKey="dailymotion" />; }
+export function TwitchLinkToolkit() { return <Toolkit configKey="twitch" />; }
+export function ThreadsLinkToolkit() { return <Toolkit configKey="threads" />; }
+export function LikeeLinkToolkit() { return <Toolkit configKey="likee" />; }
+export function RumbleLinkToolkit() { return <Toolkit configKey="rumble" />; }

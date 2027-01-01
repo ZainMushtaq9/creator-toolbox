@@ -224,7 +224,7 @@ export function parseVideoLink(input) {
     const m = path.match(/^\/([^/]+)\/status\/(\d+)/);
     if (m) {
       return result({
-        platform: "x", platformLabel: "X (Twitter)", kind: "Post", id: m[2],
+        platform: "x", platformLabel: "X (Twitter)", kind: "Post", id: m[2], username: "@" + m[1],
         cleanUrl: `https://x.com/${m[1]}/status/${m[2]}`,
         embedNote: "Use the post's share menu → Embed post on X for the official embed code.",
       });
@@ -234,16 +234,203 @@ export function parseVideoLink(input) {
 
   // Vimeo
   if (["vimeo.com", "player.vimeo.com"].includes(host)) {
-    const m = path.match(/^\/(?:video\/)?(\d+)/);
+    const m = path.match(/^\/(?:video\/)?(\d+)(?:\/([A-Za-z0-9]+))?/);
     if (m) {
+      const hash = m[2] || url.searchParams.get("h") || "";
       return result({
         platform: "vimeo", platformLabel: "Vimeo", kind: "Video", id: m[1],
-        cleanUrl: `https://vimeo.com/${m[1]}`,
-        embedCode: `<iframe src="https://player.vimeo.com/video/${m[1]}" width="640" height="360" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vimeo video player"></iframe>`,
+        cleanUrl: `https://vimeo.com/${m[1]}${hash ? `/${hash}` : ""}`,
+        embedCode: `<iframe src="https://player.vimeo.com/video/${m[1]}${hash ? `?h=${hash}` : ""}" width="640" height="360" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vimeo video player"></iframe>`,
+        note: hash ? "This link carries a privacy hash for an unlisted video; the clean link and embed keep it, so share them only with people who may watch." : "",
       });
     }
     return { ok: false, error: "This Vimeo link does not contain a video ID this tool can read." };
   }
+
+  // Snapchat
+  if (["snapchat.com", "t.snapchat.com"].includes(host)) {
+    const spot = path.match(/^\/@([^/]+)\/spotlight\/([A-Za-z0-9_-]+)/) || path.match(/^\/spotlight\/([A-Za-z0-9_-]+)/);
+    if (spot) {
+      const user = spot.length === 3 ? spot[1] : "";
+      const id = spot.length === 3 ? spot[2] : spot[1];
+      return result({
+        platform: "snapchat", platformLabel: "Snapchat", kind: "Spotlight", id,
+        username: user ? `@${user}` : "",
+        cleanUrl: user ? `https://www.snapchat.com/@${user}/spotlight/${id}` : `https://www.snapchat.com/spotlight/${id}`,
+        embedNote: "Snapchat does not offer a general public embed for Spotlight posts; share the clean link instead.",
+      });
+    }
+    const prof = path.match(/^\/(?:add\/|@)([^/]+)/);
+    if (prof && host === "snapchat.com") {
+      return result({
+        platform: "snapchat", platformLabel: "Snapchat", kind: "Profile", id: prof[1],
+        username: `@${prof[1]}`, cleanUrl: `https://www.snapchat.com/add/${prof[1]}`,
+        note: "This is a profile link, not a single Snap or Spotlight post, so no post ID can be read from it.",
+      });
+    }
+    if (host === "t.snapchat.com" && segments[0]) {
+      return result({
+        platform: "snapchat", platformLabel: "Snapchat", kind: "Short link", id: segments[0],
+        cleanUrl: `https://t.snapchat.com/${segments[0]}`,
+        note: "Short links hide the post until Snapchat resolves them; this tool does not follow them. Open the link, then paste the full address.",
+      });
+    }
+    return { ok: false, error: "This Snapchat link does not contain a Spotlight or profile ID this tool can read." };
+  }
+
+  // Reddit
+  if (["reddit.com", "old.reddit.com", "redd.it", "v.redd.it"].includes(host)) {
+    if (host === "redd.it" && segments[0]) {
+      return result({
+        platform: "reddit", platformLabel: "Reddit", kind: "Post (short link)", id: segments[0],
+        cleanUrl: `https://redd.it/${segments[0]}`,
+        embedNote: "Use the post share menu on Reddit for official embed options.",
+      });
+    }
+    if (host === "v.redd.it" && segments[0]) {
+      return result({
+        platform: "reddit", platformLabel: "Reddit", kind: "Video host link", id: segments[0],
+        cleanUrl: `https://v.redd.it/${segments[0]}`,
+        note: "v.redd.it is Reddit's video host address; it does not carry the subreddit or post title. Paste the reddit.com post link for those.",
+      });
+    }
+    const m = path.match(/^\/r\/([^/]+)\/comments\/([A-Za-z0-9]+)/);
+    if (m) {
+      return result({
+        platform: "reddit", platformLabel: "Reddit", kind: "Post", id: m[2],
+        username: `r/${m[1]}`,
+        cleanUrl: `https://www.reddit.com/r/${m[1]}/comments/${m[2]}/`,
+        embedNote: "Use the post share menu on Reddit for official embed options.",
+      });
+    }
+    return { ok: false, error: "This Reddit link does not contain a post ID this tool can read. Paste a /r/<subreddit>/comments/ link." };
+  }
+
+  // LinkedIn
+  if (["linkedin.com", "lnkd.in"].includes(host)) {
+    if (host === "lnkd.in" && segments[0]) {
+      return result({
+        platform: "linkedin", platformLabel: "LinkedIn", kind: "Short link", id: segments[0],
+        cleanUrl: `https://lnkd.in/${segments[0]}`,
+        note: "Short links hide the post until LinkedIn resolves them; this tool does not follow them. Open the link, then paste the full address.",
+      });
+    }
+    const act = path.match(/activity[-:](\d+)/) || path.match(/ugcPost[-:](\d+)/) || path.match(/share[-:](\d+)/);
+    if (act) {
+      return result({
+        platform: "linkedin", platformLabel: "LinkedIn", kind: "Post", id: act[1],
+        cleanUrl: `https://www.linkedin.com/feed/update/urn:li:activity:${act[1]}/`,
+        embedNote: "Use the post menu on LinkedIn (Embed this post, where offered) for the official embed code.",
+      });
+    }
+    return { ok: false, error: "This LinkedIn link does not contain a post activity ID this tool can read. Paste a /posts/ or /feed/update/ link." };
+  }
+
+  // Dailymotion
+  if (["dailymotion.com", "dai.ly"].includes(host)) {
+    const m = path.match(/^\/(?:video|embed\/video)\/([A-Za-z0-9]+)/) || (host === "dai.ly" ? path.match(/^\/([A-Za-z0-9]+)/) : null);
+    if (m) {
+      return result({
+        platform: "dailymotion", platformLabel: "Dailymotion", kind: "Video", id: m[1],
+        cleanUrl: `https://www.dailymotion.com/video/${m[1]}`,
+        embedNote: "Use the Share options on Dailymotion for the official embed code; this tool does not invent one.",
+      });
+    }
+    return { ok: false, error: "This Dailymotion link does not contain a video ID this tool can read. Paste a /video/ or dai.ly link." };
+  }
+
+  // Twitch
+  if (["twitch.tv", "clips.twitch.tv"].includes(host)) {
+    if (host === "clips.twitch.tv" && segments[0]) {
+      return result({
+        platform: "twitch", platformLabel: "Twitch", kind: "Clip", id: segments[0],
+        cleanUrl: `https://clips.twitch.tv/${segments[0]}`,
+        embedNote: "Twitch embeds need your own site domain as the parent parameter, so use the clip share options on Twitch for official embed code.",
+      });
+    }
+    const vod = path.match(/^\/videos\/(\d+)/);
+    if (vod) {
+      return result({
+        platform: "twitch", platformLabel: "Twitch", kind: "VOD", id: vod[1],
+        cleanUrl: `https://www.twitch.tv/videos/${vod[1]}`,
+        embedNote: "Twitch embeds need your own site domain as the parent parameter, so use the share options on Twitch for official embed code.",
+      });
+    }
+    const clip = path.match(/^\/([^/]+)\/clip\/([A-Za-z0-9_-]+)/);
+    if (clip) {
+      return result({
+        platform: "twitch", platformLabel: "Twitch", kind: "Clip", id: clip[2],
+        username: clip[1], cleanUrl: `https://www.twitch.tv/${clip[1]}/clip/${clip[2]}`,
+        embedNote: "Twitch embeds need your own site domain as the parent parameter, so use the clip share options on Twitch for official embed code.",
+      });
+    }
+    if (segments.length === 1 && !["directory", "settings", "subscriptions", "wallet", "drops"].includes(segments[0])) {
+      return result({
+        platform: "twitch", platformLabel: "Twitch", kind: "Channel", id: segments[0],
+        username: segments[0], cleanUrl: `https://www.twitch.tv/${segments[0]}`,
+        note: "This is a channel link, not a single VOD or clip, so no video ID can be read from it.",
+      });
+    }
+    return { ok: false, error: "This Twitch link does not contain a VOD, clip or channel this tool can read." };
+  }
+
+  // Threads
+  if (["threads.net", "threads.com"].includes(host)) {
+    const m = path.match(/^\/@([^/]+)\/post\/([A-Za-z0-9_-]+)/);
+    if (m) {
+      return result({
+        platform: "threads", platformLabel: "Threads", kind: "Post", id: m[2],
+        username: `@${m[1]}`, cleanUrl: `https://www.threads.net/@${m[1]}/post/${m[2]}`,
+        embedNote: "Use the post share menu on Threads for official sharing options; this tool does not invent embed code.",
+      });
+    }
+    const prof = path.match(/^\/@([^/]+)/);
+    if (prof) {
+      return result({
+        platform: "threads", platformLabel: "Threads", kind: "Profile", id: prof[1],
+        username: `@${prof[1]}`, cleanUrl: `https://www.threads.net/@${prof[1]}`,
+        note: "This is a profile link, not a single post, so no post code can be read from it.",
+      });
+    }
+    return { ok: false, error: "This Threads link does not contain a post code this tool can read. Paste an @user/post link." };
+  }
+
+  // Likee
+  if (["likee.video", "l.likee.video", "likee.com"].includes(host)) {
+    const m = path.match(/^\/@([^/]+)\/video\/([A-Za-z0-9_-]+)/) || path.match(/^\/video\/([A-Za-z0-9_-]+)/);
+    if (m) {
+      const user = m.length === 3 ? m[1] : "";
+      const id = m.length === 3 ? m[2] : m[1];
+      return result({
+        platform: "likee", platformLabel: "Likee", kind: "Video", id,
+        username: user ? `@${user}` : "",
+        cleanUrl: user ? `https://likee.video/@${user}/video/${id}` : `https://likee.video/video/${id}`,
+        embedNote: "Use the share options on Likee for official sharing; this tool does not invent embed code.",
+      });
+    }
+    if (host === "l.likee.video" && segments[0]) {
+      return result({
+        platform: "likee", platformLabel: "Likee", kind: "Short link", id: segments[0],
+        cleanUrl: `https://l.likee.video/${segments[0]}`,
+        note: "Short links hide the video until Likee resolves them; this tool does not follow them. Open the link, then paste the full address.",
+      });
+    }
+    return { ok: false, error: "This Likee link does not contain a video ID this tool can read. Paste a full @user/video link." };
+  }
+
+  // Rumble
+  if (["rumble.com"].includes(host)) {
+    const m = path.match(/^\/(v[A-Za-z0-9]+)(-[^/]*)?\.html/) || path.match(/^\/embed\/(v[A-Za-z0-9]+)/) || path.match(/^\/(v[A-Za-z0-9]+)\/?$/);
+    if (m) {
+      return result({
+        platform: "rumble", platformLabel: "Rumble", kind: "Video", id: m[1],
+        cleanUrl: `https://rumble.com/${m[1]}${m[2] && m[2].startsWith("-") ? m[2] : ""}.html`,
+        embedNote: "Use the share or embed options on Rumble for the official embed code; this tool does not invent one.",
+      });
+    }
+    return { ok: false, error: "This Rumble link does not contain a video code this tool can read. Paste a rumble.com/v... link." };
+  }
+
 
   // Anything else: a plain web link, tracking parameters removed.
   return result({

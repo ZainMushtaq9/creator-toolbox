@@ -44,6 +44,7 @@ import {
   toolsByCategory,
 } from "../frontend/src/config/tools.js";
 import { COLLECTIONS, getCollection } from "../frontend/src/config/collections.js";
+import { SOCIAL_VIDEO_PLATFORMS, SOCIAL_VIDEO_FAQS, getSocialPlatform } from "../frontend/src/config/socialVideoDirectory.js";
 import { ARTICLES, getArticle } from "../frontend/src/config/blog.js";
 import { GUIDES, getGuide, guidesForTool } from "../frontend/src/config/guides.js";
 import {
@@ -70,14 +71,14 @@ const STATIC_PAGES = {
     description:
       "Free online tools for everyone — no sign-up. Create, optimize, convert and grow with free YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools.",
     h1: "Create. Optimize. Convert. Grow.",
-    lede: "CreatorToolbox is a free collection of 71 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
+    lede: "CreatorToolbox is a free collection of 81 online tools for YouTube, Instagram, TikTok, images, text, PDFs, calculators and SEO — free with no sign-up, running in your browser so nothing is uploaded.",
   },
   "/tools": {
     title: "All Free Tools",
     description:
-      "Browse all 71 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+      "Browse all 81 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
     h1: "All Tools",
-    lede: "Browse all 71 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
+    lede: "Browse all 81 free CreatorToolbox tools — YouTube, Instagram, TikTok, image, text, PDF, calculator and SEO tools that run in your browser, free with no sign-up.",
   },
   "/workflows": {
     title: "Workflows — Connected Tool Sequences",
@@ -182,6 +183,7 @@ function crumbsFor(names) {
 // React app replaces this static body on mount, so users never see it.
 const NAV_LINKS = [
   { href: "/tools", label: "All Tools" },
+  { href: "/social-video-tools", label: "Social Video Tools" },
   { href: "/workflows", label: "Workflows" },
   { href: "/collections", label: "Collections" },
   { href: "/blog", label: "Blog" },
@@ -247,6 +249,12 @@ function routeMeta(path, base) {
             `<p>${esc(l.before)}<a href="${esc(withBase(base, `/tools/${l.slug}`))}">${esc(l.anchor)}</a>${esc(l.after)}</p>`,
         )
         .join("") +
+      (tool.category === "social-video-tools"
+        ? `<h2>Official download/export — your own content</h2>` +
+          (tool.slug === "video-link-toolkit" ? SOCIAL_VIDEO_PLATFORMS : [getSocialPlatform(tool.slug.replace("-link-toolkit", ""))].filter(Boolean))
+            .map((pl) => `<h3>${esc(pl.name)} — ${esc(pl.route)}</h3><ol>${pl.ownSteps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol><p>${esc(pl.officialOption)} ${esc(pl.exportOption)} <a href="${esc(pl.officialUrl)}" rel="noopener noreferrer">Official ${esc(pl.name)} page</a> (verified ${esc(pl.verified)}).</p>`)
+            .join("")
+        : "") +
       `<h2>Tool facts</h2><table><tbody>` +
       `<tr><th scope="row">What it does</th><td>${esc(tool.description)}</td></tr>` +
       `<tr><th scope="row">Cost</th><td>Free — no subscription and no sign-up.</td></tr>` +
@@ -297,11 +305,23 @@ function routeMeta(path, base) {
   // Category pages: /youtube-tools etc.
   const cat = CATEGORIES.find((c) => c.path === path);
   if (cat) {
+    const isSocialVideo = cat.slug === "social-video-tools";
     return {
       title: cat.name,
       description: cat.description,
       h1: cat.name,
       lede: cat.description,
+      // Social Video Tools mirrors SocialVideoDirectory.jsx: official
+      // own-content download/export links only, no third-party
+      // downloaders, same platform data and FAQs as the React page.
+      body: isSocialVideo
+        ? `<h2>Official download and export routes — for your own content only</h2>` +
+          `<p>Official links and steps to download or export videos you uploaded, videos a creator has given you written permission for, or a direct file you own. This directory never downloads another creator's video and lists no third-party downloader sites.</p>` +
+          `<ul>${SOCIAL_VIDEO_PLATFORMS.map((pl) => `<li><a href="${esc(withBase(base, `/tools/${pl.toolSlug}`))}">${esc(pl.name)} Link Toolkit</a> — ${esc(pl.toolDoes)} Own-content route: ${esc(pl.route)}. <a href="${esc(pl.officialUrl)}" rel="noopener noreferrer">Official ${esc(pl.name)} page</a> (verified ${esc(pl.verified)}).</li>`).join("")}</ul>` +
+          `<h2>Directory table</h2><table><thead><tr><th scope="col">Platform</th><th scope="col">Own-content route</th><th scope="col">Official link</th></tr></thead><tbody>${SOCIAL_VIDEO_PLATFORMS.map((pl) => `<tr><th scope="row">${esc(pl.name)}</th><td>${esc(pl.route)}</td><td><a href="${esc(pl.officialUrl)}" rel="noopener noreferrer">Official ${esc(pl.name)} page</a></td></tr>`).join("")}</tbody></table>` +
+          `<p>Have a direct link to a media file you own? The <a href="${esc(withBase(base, "/tools/video-link-toolkit"))}">Video Link Toolkit hub</a> shows the file name and a download button for your own file.</p>` +
+          `<h2>Frequently asked questions</h2>${faqHtml(SOCIAL_VIDEO_FAQS)}`
+        : undefined,
       jsonLd: [
         breadcrumbJsonLd(
           crumbsFor([
@@ -318,6 +338,7 @@ function routeMeta(path, base) {
           })),
           path,
         ),
+        ...(isSocialVideo ? [faqJsonLd(SOCIAL_VIDEO_FAQS, path)] : []),
       ],
       links: toolsByCategory(cat.slug).map((t) => ({
         href: `/tools/${t.slug}`,
@@ -480,7 +501,7 @@ function routeMeta(path, base) {
   if (!page) throw new Error(`no metadata for route: ${path}`);
   let links;
   if (path === "/") links = [
-    { href: "/tools", label: "Browse all 71 free tools" },
+    { href: "/tools", label: "Browse all 81 free tools" },
     { href: "/workflows", label: "See workflows" },
     ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
     ...TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
@@ -493,7 +514,7 @@ function routeMeta(path, base) {
   else if (path === "/workflows") links = [{ href: "/workflows/youtube-creator", label: "YouTube Creator Workflow" }];
   else if (path === "/collections") links = COLLECTIONS.map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
   else if (path === "/blog") links = [...ARTICLES.map((a) => ({ href: `/blog/${a.slug}`, label: a.title })), ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 }))];
-  else links = [{ href: "/tools", label: "Browse all 71 free tools" }];
+  else links = [{ href: "/tools", label: "Browse all 81 free tools" }];
   // Homepage keeps the WebSite + Organization JSON-LD already in the
   // shell. FAQPage is prerendered too (patch 067 audit: it was
   // client-only, so no-JS crawlers/AI answers never saw it) using the

@@ -7,6 +7,7 @@ export const CATEGORIES = [
   { slug: "youtube-tools", path: "/youtube-tools", name: "YouTube Tools", icon: "Youtube", description: "Titles, descriptions, hashtags, tags, thumbnails and earnings estimates for YouTube creators." },
   { slug: "instagram-tools", path: "/instagram-tools", name: "Instagram Tools", icon: "Instagram", description: "Captions, hashtags, bios and calculators for Instagram posts and profiles." },
   { slug: "tiktok-tools", path: "/tiktok-tools", name: "TikTok Tools", icon: "Music2", description: "Free TikTok tools in your browser: hook ideas, captions and hashtags for your videos — copy-ready, no sign-up, nothing uploaded." },
+  { slug: "social-video-tools", path: "/social-video-tools", name: "Social Video Tools", icon: "Clapperboard", description: "Official links to download your own social videos, plus clean share links, IDs, YouTube thumbnails and embed codes. Free, in your browser." },
   { slug: "image-tools", path: "/image-tools", name: "Image Tools", icon: "Image", description: "Compress, resize and convert images, make QR codes and convert to WebP right in your browser — no upload needed." },
   { slug: "text-tools", path: "/text-tools", name: "Text Tools", icon: "Type", description: "Free text tools in your browser: count words, convert case, format JSON, generate passwords, clean CSV data and check a CV. No sign-up." },
   { slug: "calculator-tools", path: "/calculator-tools", name: "Calculator Tools", icon: "Calculator", description: "Free everyday calculators — percentages, age, BMI, loan EMI and unit conversion — that run in your browser with the formula shown." },
@@ -1317,11 +1318,11 @@ export const TOOLS = [
     related: ["json-formatter", "text-case-converter", "word-counter", "privacy-policy-terms-generator"]
   },
   {
-    slug: "video-link-toolkit", name: "Video Link Toolkit", category: "youtube-tools",
+    slug: "video-link-toolkit", name: "Video Link Toolkit", category: "social-video-tools",
     title: "Free Video Link Toolkit Online",
-    description: "Paste a YouTube, TikTok, Facebook, Pinterest or Instagram link to get its ID, a clean share link, YouTube thumbnail and embed code. Free, in your browser.",
+    description: "Paste a link from YouTube, TikTok, Facebook, Instagram, Pinterest, X, Snapchat, Reddit, LinkedIn, Vimeo, Dailymotion, Twitch, Threads, Likee or Rumble to get its ID and clean share link. Free.",
     keywords: "video link toolkit, youtube thumbnail download, youtube embed code generator, clean share link, remove tracking parameters, youtube timestamp link, playlist link extractor, video id finder",
-    howTo: ["Paste a video link — YouTube, TikTok, Facebook, Pinterest, Instagram, X or Vimeo — or up to 1000 links, one per line.", "Click Analyze Link to see the platform, ID and clean share link with tracking parameters removed.", "For YouTube, download the thumbnail image, copy the embed code, or build a link that starts at a set second.", "Copy the clean links, or download the whole batch as CSV or TXT."],
+    howTo: ["Paste a video link from any of the 15 Social Video Tools platforms — or up to 1000 links, one per line.", "Click Analyze Link to see the platform, ID and clean share link with tracking parameters removed.", "For YouTube, download the thumbnail image, copy the embed code, or build a link that starts at a set second.", "Copy the clean links, or download the whole batch as CSV or TXT."],
     formats: "Link input: YouTube (watch, Shorts, live, youtu.be, playlist), TikTok, Facebook, Pinterest, Instagram, X and Vimeo links, up to 1000 at once; or a direct .mp4, .webm, .mov or .mp3 file link for a file you own. Output: platform, ID, clean share link, YouTube thumbnail images, embed code, playlist and timestamp links, CSV/TXT export. This tool does not download videos from any platform.",
     examples: ["A youtu.be link with a si tracking code → the video ID, a clean youtube.com/watch link, thumbnail downloads and responsive embed code.", "A batch of TikTok, Instagram Reel and Facebook links → one clean link each, exported as a CSV for your content calendar."],
     faqs: [
@@ -1336,10 +1337,10 @@ export const TOOLS = [
     contextLinks: [
       { slug: "youtube-thumbnail-resizer", anchor: "YouTube thumbnail resizer", before: "Downloaded a thumbnail that needs resizing for a new upload? Fit it to 1280 × 720 with the ", after: "." },
     ],
-    related: ["youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
+    related: ["youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit", "x-link-toolkit", "vimeo-link-toolkit", "twitch-link-toolkit"]
   },
   {
-    slug: "youtube-link-toolkit", name: "YouTube Link Toolkit", category: "youtube-tools",
+    slug: "youtube-link-toolkit", name: "YouTube Link Toolkit", category: "social-video-tools",
     title: "Free YouTube Link Toolkit Online",
     description: "Paste a YouTube watch, Shorts, live or playlist link to get the video ID, clean share link, thumbnail images, embed code and timestamp links. Free.",
     keywords: "youtube link toolkit, youtube thumbnail download, youtube video id finder, youtube embed code generator, youtube timestamp link, youtube playlist link, clean youtube link",
@@ -1353,6 +1354,7 @@ export const TOOLS = [
       { q: "How do I make a YouTube link that starts at a set time?", a: "Paste the link, type the start second in the Start at box, and copy the timestamp link. It adds a t parameter, for example t=90s for 1 minute 30 seconds." },
       { q: "Can it clean a whole playlist of links?", a: "Paste up to 1000 links, one per line. Duplicates are removed, you can select rows with the checkboxes, and then export CSV or TXT, copy the clean links, or download the thumbnails one by one as separate image files. No zip file is created, and your browser may ask permission for multiple downloads. A single playlist link gives you the clean playlist address; the tool does not list the videos inside it." },
       { q: "What embed code does it generate?", a: "A privacy-enhanced youtube-nocookie iframe, responsive by default so it keeps 16:9 and fills its container. Untick the responsive box for a fixed 560 × 315 player." },
+      { q: "Does it work for Shorts, live streams and Watch links?", a: "Yes. Shorts, live, embed, youtu.be and normal Watch links all carry the same 11-character video ID, so the tool reads each form, labels Shorts and live streams, and returns the clean Watch link, thumbnails and embed code." },
       { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI. The only network request is the thumbnail preview, which your browser loads from YouTube's image server." }
     ],
     contextLinks: [
@@ -1361,7 +1363,7 @@ export const TOOLS = [
     related: ["video-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
   },
   {
-    slug: "tiktok-link-toolkit", name: "TikTok Link Toolkit", category: "tiktok-tools",
+    slug: "tiktok-link-toolkit", name: "TikTok Link Toolkit", category: "social-video-tools",
     title: "Free TikTok Link Toolkit Online",
     description: "Paste a TikTok video link to get the video ID, creator username and a clean share link with tracking parameters removed. Free, in your browser.",
     keywords: "tiktok link toolkit, tiktok video id finder, clean tiktok link, remove tracking parameters tiktok, tiktok embed code, tiktok share link",
@@ -1383,7 +1385,7 @@ export const TOOLS = [
     related: ["video-link-toolkit", "youtube-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
   },
   {
-    slug: "facebook-link-toolkit", name: "Facebook Link Toolkit", category: "seo-tools",
+    slug: "facebook-link-toolkit", name: "Facebook Link Toolkit", category: "social-video-tools",
     title: "Free Facebook Link Toolkit Online",
     description: "Paste a Facebook watch, reel or share link to get the video ID and a clean share link with tracking parameters removed. Free, in your browser.",
     keywords: "facebook link toolkit, facebook video id finder, clean facebook link, facebook reel link, remove fbclid, facebook embed guidance",
@@ -1396,6 +1398,7 @@ export const TOOLS = [
       { q: "Where is the Facebook video ID in a link?", a: "In a watch link it is the number after v=; in a reel or videos link it is the number at the end of the path. The tool shows it next to the clean share link, plus the page name when the link carries one." },
       { q: "What does the clean share link remove?", a: "Tracking parameters such as fbclid and utm codes. The clean link opens the same video or Reel and is safe to share in documents, descriptions and messages." },
       { q: "How do I embed a Facebook video on my website?", a: "Use Facebook's official route: open the video, choose Share → Embed, and copy the code Facebook gives you. This tool does not invent embed code, because the official snippet handles permissions and attribution correctly." },
+      { q: "Does it work for Facebook Watch and Reels links?", a: "Yes. Watch links (?v=), /reel/ links, /videos/ links and /share/v or /share/r links are all read and labelled Video or Reel. fb.watch short links hide the ID until Facebook resolves them, so open those first and paste the full address." },
       { q: "Can I clean many Facebook links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link Facebook view." },
       { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
     ],
@@ -1405,7 +1408,7 @@ export const TOOLS = [
     related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "instagram-link-toolkit", "pinterest-link-toolkit"]
   },
   {
-    slug: "instagram-link-toolkit", name: "Instagram Link Toolkit", category: "instagram-tools",
+    slug: "instagram-link-toolkit", name: "Instagram Link Toolkit", category: "social-video-tools",
     title: "Free Instagram Link Toolkit Online",
     description: "Paste an Instagram Reel or post link to get its shortcode, username where present, and a clean share link with tracking removed. Free, in your browser.",
     keywords: "instagram link toolkit, instagram reel link, instagram shortcode finder, clean instagram link, remove igsh, instagram embed guidance",
@@ -1418,6 +1421,7 @@ export const TOOLS = [
       { q: "Why is no username shown for my link?", a: "Most shared Reel and post links contain only the shortcode, not the account name. When the link carries the username in its path, the tool shows it; otherwise open the link on Instagram to see the account." },
       { q: "What does the clean share link remove?", a: "Tracking parameters such as igsh and utm codes. The clean link opens the same Reel or post and is safe to share in documents, descriptions and messages." },
       { q: "How do I embed an Instagram post on my website?", a: "Use Instagram's official route: open the post, tap the ••• menu, choose Embed, and copy the code Instagram gives you. Private accounts cannot be embedded. This tool does not invent embed code." },
+      { q: "Does it work for Reels, posts and Stories links?", a: "Reel, /reels/, /p/ post and /tv/ links are read and return the shortcode. Story links do not carry a lasting post code this tool can read, because Stories disappear; for your own Stories, export your information from Accounts Centre." },
       { q: "Can I clean many Instagram links at once?", a: "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link Instagram view." },
       { q: "Is my link uploaded to a server? Does it use AI?", a: "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded." }
     ],
@@ -1427,7 +1431,7 @@ export const TOOLS = [
     related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "pinterest-link-toolkit"]
   },
   {
-    slug: "pinterest-link-toolkit", name: "Pinterest Link Toolkit", category: "image-tools",
+    slug: "pinterest-link-toolkit", name: "Pinterest Link Toolkit", category: "social-video-tools",
     title: "Free Pinterest Link Toolkit Online",
     description: "Paste a Pinterest Pin link to get the Pin ID and a clean share link with tracking parameters removed, plus embed and save-button guidance. Free.",
     keywords: "pinterest link toolkit, pinterest pin id finder, clean pinterest link, pin.it link, pinterest embed, pinterest save button",
@@ -1447,6 +1451,648 @@ export const TOOLS = [
       { slug: "video-link-toolkit", anchor: "Video Link Toolkit hub", before: "Cleaning links from several platforms together? The ", after: " handles up to 1000 mixed links in one batch." },
     ],
     related: ["video-link-toolkit", "youtube-link-toolkit", "tiktok-link-toolkit", "facebook-link-toolkit", "instagram-link-toolkit"]
+  }
+,
+
+  {
+    "slug": "x-link-toolkit",
+    "name": "X Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free X Link Toolkit Online",
+    "description": "Paste an X (Twitter) post link to get the post ID, @username and a clean x.com share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "x link toolkit, twitter post id finder, clean x link, remove tracking parameters x, x embed guidance, twitter share link",
+    "howTo": [
+      "Copy an X post link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the post ID and @username, then copy the clean x.com link with s and t tracking removed.",
+      "For an embed, use the post share menu on X for the official code."
+    ],
+    "formats": "Link input: x.com and twitter.com /user/status/ links. Output: post ID, @username, clean share link, embed guidance. A post link does not say whether the post contains video, so this tool does not claim it does. This tool does not download X videos.",
+    "examples": [
+      "A twitter.com status link with an s tracking code → the numeric post ID, @username and a clean x.com link.",
+      "A status link copied from the mobile app → the same clean link, ready for a document or content calendar."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download X videos?",
+        "a": "No. It never downloads X posts or videos. It reads the structure of a link you paste — post ID, @username and clean share link. For your own content, keep your original file or download an archive of your data from X settings."
+      },
+      {
+        "q": "Where is the post ID in an X link?",
+        "a": "It is the long number after /status/ — for example x.com/user/status/1700000000000000000. The tool shows it next to the @username."
+      },
+      {
+        "q": "Why does my twitter.com link become x.com?",
+        "a": "X moved its addresses to x.com, so the clean link uses the current domain. It opens the same post."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters such as s and t codes added by share menus. The clean link opens the same post and is safe to share anywhere."
+      },
+      {
+        "q": "How do I embed an X post on my website?",
+        "a": "Use X's official route: open the post, use its share menu and choose Embed post where offered, then copy the code X gives you. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many X links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT. This page is the single-link X view."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "threads-link-toolkit",
+      "linkedin-link-toolkit",
+      "reddit-link-toolkit",
+      "snapchat-link-toolkit"
+    ]
+  },
+  {
+    "slug": "snapchat-link-toolkit",
+    "name": "Snapchat Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Snapchat Link Toolkit Online",
+    "description": "Paste a Snapchat Spotlight or profile link to get the post or profile ID, @username and a clean share link. Free, in your browser, nothing uploaded.",
+    "keywords": "snapchat link toolkit, spotlight link, snapchat username finder, clean snapchat link, snapchat share link",
+    "howTo": [
+      "Copy a Snapchat Spotlight or profile link from the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the Spotlight or profile ID and @username, then copy the clean share link.",
+      "For your own Snaps, use Memories or Download My Data on Snapchat."
+    ],
+    "formats": "Link input: snapchat.com/@user/spotlight/ and profile/add links; t.snapchat.com short links are recognised but their post cannot be read without following them, which this tool does not do. Output: Spotlight/profile ID, @username, clean share link. This tool does not download Snaps or Spotlight videos.",
+    "examples": [
+      "A Spotlight link with tracking codes → the Spotlight ID, @username and a clean snapchat.com link.",
+      "A t.snapchat.com short link → an honest note that the post is hidden until Snapchat resolves it."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Snapchat videos?",
+        "a": "No. It never downloads Snaps, Stories or Spotlight videos. It reads the structure of a link you paste. For your own content, use Memories save/export or Download My Data on Snapchat."
+      },
+      {
+        "q": "Why can it not read my t.snapchat.com link?",
+        "a": "t.snapchat.com links are short redirects: the post only appears after Snapchat resolves them. This tool does not follow redirects, so open the link first, then paste the full address it lands on."
+      },
+      {
+        "q": "What is a Spotlight link?",
+        "a": "Spotlight is Snapchat's public short-video feed. A Spotlight link carries the creator @username and a post ID, which this tool reads and shows."
+      },
+      {
+        "q": "Why is my link shown as a profile?",
+        "a": "Profile and add links point at an account, not a single post, so there is no post ID to read. The tool shows the @username and a clean profile link instead."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters added by share menus. The clean link opens the same Spotlight post or profile."
+      },
+      {
+        "q": "Can I clean many Snapchat links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "tiktok-link-toolkit",
+      "instagram-link-toolkit",
+      "likee-link-toolkit",
+      "threads-link-toolkit"
+    ]
+  },
+  {
+    "slug": "reddit-link-toolkit",
+    "name": "Reddit Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Reddit Link Toolkit Online",
+    "description": "Paste a Reddit post link to get the post ID, subreddit and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "reddit link toolkit, reddit post id finder, clean reddit link, redd.it link, reddit share link, v.redd.it",
+    "howTo": [
+      "Copy a Reddit post link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the post ID and subreddit, then copy the clean share link with tracking removed.",
+      "For your own account data, use Reddit's official data-request page."
+    ],
+    "formats": "Link input: reddit.com/r/<subreddit>/comments/ links, redd.it short links and v.redd.it video-host links. Output: post ID, subreddit where the link carries one, clean share link, embed guidance. This tool does not download Reddit videos.",
+    "examples": [
+      "A post link with utm tracking codes → the post ID, r/subreddit and a clean reddit.com link.",
+      "A v.redd.it link → the video-host ID, with a note that it carries no subreddit or title."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Reddit videos?",
+        "a": "No. It never downloads Reddit posts or videos. It reads the structure of a link you paste — post ID, subreddit and clean share link. Keep originals of your own uploads, or request your Reddit data officially."
+      },
+      {
+        "q": "Where is the post ID in a Reddit link?",
+        "a": "In a full link it is the code after /comments/ — for example reddit.com/r/videos/comments/abc123/. The tool shows it next to the subreddit."
+      },
+      {
+        "q": "What is a v.redd.it link?",
+        "a": "v.redd.it is Reddit's video-host address. It identifies the hosted video but carries no subreddit or post title, so paste the reddit.com post link for those."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters such as utm codes and share identifiers, plus the post title slug the link does not need. The clean link opens the same post."
+      },
+      {
+        "q": "How do I embed a Reddit post on my website?",
+        "a": "Use the post share menu on Reddit for the official embed options, so attribution and voting links stay correct. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many Reddit links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "x-link-toolkit",
+      "facebook-link-toolkit",
+      "rumble-link-toolkit",
+      "dailymotion-link-toolkit"
+    ]
+  },
+  {
+    "slug": "linkedin-link-toolkit",
+    "name": "LinkedIn Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free LinkedIn Link Toolkit Online",
+    "description": "Paste a LinkedIn post link to get the activity ID and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "linkedin link toolkit, linkedin post id finder, clean linkedin link, linkedin activity link, linkedin embed guidance",
+    "howTo": [
+      "Copy a LinkedIn post link from the address bar or the post menu (Copy link to post).",
+      "Paste it here and click Analyze Link.",
+      "Read the activity ID and copy the clean feed/update share link.",
+      "For an embed, use Embed this post in the post menu where LinkedIn offers it."
+    ],
+    "formats": "Link input: linkedin.com/posts/ and /feed/update/urn:li:activity: links; lnkd.in short links are recognised but their post cannot be read without following them, which this tool does not do. Output: activity ID, clean share link, embed guidance. This tool does not download LinkedIn videos.",
+    "examples": [
+      "A /posts/ link with tracking codes → the activity ID and a clean linkedin.com/feed/update link.",
+      "A lnkd.in short link → an honest note that the post is hidden until LinkedIn resolves it."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download LinkedIn videos?",
+        "a": "No. It never downloads LinkedIn posts or videos. It reads the structure of a link you paste. For your own content, keep your original file or get a copy of your LinkedIn data from settings."
+      },
+      {
+        "q": "Where is the activity ID in a LinkedIn link?",
+        "a": "In a /posts/ link it is the long number after activity-; in a feed link it follows urn:li:activity:. The tool shows it next to the clean link."
+      },
+      {
+        "q": "Why can it not read my lnkd.in link?",
+        "a": "lnkd.in links are short redirects: the post only appears after LinkedIn resolves them. This tool does not follow redirects, so open the link first, then paste the full address."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters and the author/title slug a /posts/ link carries. The clean feed/update link opens the same post."
+      },
+      {
+        "q": "How do I embed a LinkedIn post on my website?",
+        "a": "Use LinkedIn's official route: open the post menu and choose Embed this post where offered, then copy the code LinkedIn gives you. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many LinkedIn links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "x-link-toolkit",
+      "facebook-link-toolkit",
+      "youtube-link-toolkit",
+      "vimeo-link-toolkit"
+    ]
+  },
+  {
+    "slug": "vimeo-link-toolkit",
+    "name": "Vimeo Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Vimeo Link Toolkit Online",
+    "description": "Paste a Vimeo link to get the video ID, clean share link and player.vimeo.com embed code. Free, in your browser, nothing uploaded.",
+    "keywords": "vimeo link toolkit, vimeo video id finder, vimeo embed code generator, clean vimeo link, player.vimeo.com embed",
+    "howTo": [
+      "Copy a Vimeo video link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the video ID, copy the clean share link, or copy the player.vimeo.com embed code.",
+      "For your own video file, use Download in your Vimeo library."
+    ],
+    "formats": "Link input: vimeo.com/<id> links, unlisted vimeo.com/<id>/<hash> links and player.vimeo.com/video/<id> links. Output: video ID, clean share link (privacy hash kept for unlisted videos), embed code. This tool does not download Vimeo videos.",
+    "examples": [
+      "A vimeo.com link with tracking codes → the video ID, clean link and ready embed code.",
+      "An unlisted link with a privacy hash → the hash kept in both the clean link and the embed, with a sharing warning."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Vimeo videos?",
+        "a": "No. It never downloads Vimeo videos. It reads the structure of a link you paste — video ID, clean share link and embed code. For your own video, use Download in your Vimeo library; other creators' videos only where the owner enabled downloads."
+      },
+      {
+        "q": "Where is the video ID in a Vimeo link?",
+        "a": "It is the number after vimeo.com/ — for example vimeo.com/123456789. The tool shows it next to the clean link."
+      },
+      {
+        "q": "What embed code does it generate?",
+        "a": "An iframe pointing at player.vimeo.com/video/<id>, Vimeo's official player address, with lazy loading and fullscreen allowed. Unlisted videos keep their privacy hash as the h parameter."
+      },
+      {
+        "q": "What is the privacy hash on my link?",
+        "a": "Unlisted Vimeo videos carry a hash so only people with the full link can watch. The clean link and embed keep it — share them only with people who may watch."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters added by share menus. The video ID and any privacy hash stay, so the clean link opens the same video."
+      },
+      {
+        "q": "Can I clean many Vimeo links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "youtube-link-toolkit",
+      "dailymotion-link-toolkit",
+      "rumble-link-toolkit",
+      "twitch-link-toolkit"
+    ]
+  },
+  {
+    "slug": "dailymotion-link-toolkit",
+    "name": "Dailymotion Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Dailymotion Link Toolkit Online",
+    "description": "Paste a Dailymotion video link to get the video ID and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "dailymotion link toolkit, dailymotion video id finder, clean dailymotion link, dai.ly link, dailymotion share link",
+    "howTo": [
+      "Copy a Dailymotion video link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the video ID and copy the clean dailymotion.com/video share link.",
+      "For your own upload, use Dailymotion Studio Media Videos Download."
+    ],
+    "formats": "Link input: dailymotion.com/video/ and dai.ly links. Output: video ID, clean share link, embed guidance (official Share options on Dailymotion; no embed code is invented here). This tool does not download Dailymotion videos.",
+    "examples": [
+      "A /video/ link with playlist and tracking codes → the video ID and a clean share link.",
+      "A dai.ly short link → the same video ID and the full clean dailymotion.com link."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Dailymotion videos?",
+        "a": "No. It never downloads Dailymotion videos. It reads the structure of a link you paste — video ID and clean share link. For your own upload, use Dailymotion Studio, Media, Videos, then Download."
+      },
+      {
+        "q": "Where is the video ID in a Dailymotion link?",
+        "a": "It is the code after /video/ — for example dailymotion.com/video/x7abc12. The tool shows it next to the clean link."
+      },
+      {
+        "q": "What is a dai.ly link?",
+        "a": "dai.ly is Dailymotion's short domain. Unlike some short links it carries the video ID itself, so this tool can read it and expand it to the full clean link."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking and playlist parameters the single video does not need. The clean link opens the same video."
+      },
+      {
+        "q": "How do I embed a Dailymotion video on my website?",
+        "a": "Use the Share options on Dailymotion for the official embed code. This tool does not invent embed code, so the player and attribution stay as Dailymotion provides them."
+      },
+      {
+        "q": "Can I clean many Dailymotion links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "youtube-link-toolkit",
+      "vimeo-link-toolkit",
+      "rumble-link-toolkit",
+      "twitch-link-toolkit"
+    ]
+  },
+  {
+    "slug": "twitch-link-toolkit",
+    "name": "Twitch Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Twitch Link Toolkit Online",
+    "description": "Paste a Twitch VOD, clip or channel link to get its ID and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "twitch link toolkit, twitch vod id, twitch clip link, clean twitch link, twitch channel link",
+    "howTo": [
+      "Copy a Twitch VOD, clip or channel link from the address bar or share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the VOD, clip or channel ID and copy the clean share link.",
+      "For your own VOD, use Creator Dashboard Content Video Producer Download where offered."
+    ],
+    "formats": "Link input: twitch.tv/videos/ VOD links, twitch.tv/<channel>/clip/ and clips.twitch.tv clip links, and channel links. Output: VOD/clip/channel ID, clean share link, embed guidance (Twitch embeds need your site domain as parent). This tool does not download Twitch streams, VODs or clips.",
+    "examples": [
+      "A VOD link with a t timestamp code → the VOD ID and a clean twitch.tv/videos link.",
+      "A clips.twitch.tv link → the clip slug and a clean clip link."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Twitch VODs or clips?",
+        "a": "No. It never downloads Twitch streams, VODs or clips. It reads the structure of a link you paste. For your own VOD, use Creator Dashboard, Content, Video Producer, then Download where Twitch offers it."
+      },
+      {
+        "q": "Where is the VOD ID in a Twitch link?",
+        "a": "It is the number after /videos/ — for example twitch.tv/videos/123456789. Clip links carry a word slug instead, which the tool shows as the clip ID."
+      },
+      {
+        "q": "Why is my link shown as a channel?",
+        "a": "A twitch.tv/<channel> link points at a channel, not a single VOD or clip, so there is no video ID to read. The tool shows the channel name and a clean channel link."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking and timestamp parameters such as t codes added by share menus. The clean link opens the same VOD, clip or channel."
+      },
+      {
+        "q": "How do I embed a Twitch video or clip?",
+        "a": "Twitch embeds need your own site domain as the parent parameter, so use the share options on Twitch for official embed code with your domain filled in. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many Twitch links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "youtube-link-toolkit",
+      "rumble-link-toolkit",
+      "dailymotion-link-toolkit",
+      "vimeo-link-toolkit"
+    ]
+  },
+  {
+    "slug": "threads-link-toolkit",
+    "name": "Threads Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Threads Link Toolkit Online",
+    "description": "Paste a Threads post link to get the post code, @username and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "threads link toolkit, threads post code, clean threads link, threads share link, threads.net post",
+    "howTo": [
+      "Copy a Threads post link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the post code and @username, then copy the clean share link.",
+      "For your own media, export your Threads information from Accounts Centre."
+    ],
+    "formats": "Link input: threads.net and threads.com @user/post links and profile links. Output: post code, @username, clean share link, sharing guidance. This tool does not download Threads posts, photos or videos.",
+    "examples": [
+      "A post link with an igsh tracking code → the post code, @username and a clean threads.net link.",
+      "A profile link → the @username, with a note that it is not a single post."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Threads videos or photos?",
+        "a": "No. It never downloads Threads content. It reads the structure of a link you paste — post code, @username and clean share link. For your own media, export your Threads information from Accounts Centre or keep your originals."
+      },
+      {
+        "q": "What is a Threads post code?",
+        "a": "It is the letter-and-number code after /post/ in a Threads link. It identifies the post; the tool shows it next to the @username."
+      },
+      {
+        "q": "Why is my link shown as a profile?",
+        "a": "A threads.net/@user link points at an account, not a single post, so there is no post code to read. The tool shows the @username and a clean profile link."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters such as igsh codes added when sharing from Instagram or Threads. The clean link opens the same post."
+      },
+      {
+        "q": "How do I share a Threads post on my website?",
+        "a": "Use the post share menu on Threads for official sharing options. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many Threads links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "instagram-link-toolkit",
+      "x-link-toolkit",
+      "facebook-link-toolkit",
+      "snapchat-link-toolkit"
+    ]
+  },
+  {
+    "slug": "likee-link-toolkit",
+    "name": "Likee Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Likee Link Toolkit Online",
+    "description": "Paste a Likee video link to get the video ID, @username where present, and a clean share link. Free, in your browser, nothing uploaded.",
+    "keywords": "likee link toolkit, likee video id, clean likee link, likee share link, likee.video",
+    "howTo": [
+      "Copy a Likee video link from the share menu — the full @user/video form works best.",
+      "Paste it here and click Analyze Link.",
+      "Read the video ID and @username where present, then copy the clean share link.",
+      "For your own video, check the save options Likee offers in the app."
+    ],
+    "formats": "Link input: likee.video/@user/video/ and /video/ links; l.likee.video short links are recognised but their video cannot be read without following them, which this tool does not do. Output: video ID, @username where present, clean share link. This tool does not download Likee videos or remove watermarks.",
+    "examples": [
+      "An @user/video link with tracking codes → the video ID, @username and a clean likee.video link.",
+      "An l.likee.video short link → an honest note that the video is hidden until Likee resolves it."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Likee videos or remove the watermark?",
+        "a": "No. It never downloads Likee videos and it does not remove watermarks. It reads the structure of a link you paste. For your own video, use save options Likee offers in the app where available, or your original file."
+      },
+      {
+        "q": "Why can it not read my l.likee.video link?",
+        "a": "l.likee.video links are short redirects: the video only appears after Likee resolves them. This tool does not follow redirects, so open the link first, then paste the full @user/video address."
+      },
+      {
+        "q": "Where is the video ID in a Likee link?",
+        "a": "In a full link it is the code after /video/ — for example likee.video/@creator/video/123456. The tool shows it next to the @username."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters added by share menus. The clean link opens the same video and is safe to share anywhere."
+      },
+      {
+        "q": "How do I share a Likee video on my website?",
+        "a": "Use the share options on Likee for official sharing. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many Likee links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "tiktok-link-toolkit",
+      "snapchat-link-toolkit",
+      "instagram-link-toolkit",
+      "facebook-link-toolkit"
+    ]
+  },
+  {
+    "slug": "rumble-link-toolkit",
+    "name": "Rumble Link Toolkit",
+    "category": "social-video-tools",
+    "title": "Free Rumble Link Toolkit Online",
+    "description": "Paste a Rumble video link to get the video code and a clean share link with tracking parameters removed. Free, in your browser.",
+    "keywords": "rumble link toolkit, rumble video code, clean rumble link, rumble share link, rumble embed guidance",
+    "howTo": [
+      "Copy a Rumble video link from the address bar or the share menu.",
+      "Paste it here and click Analyze Link.",
+      "Read the video code and copy the clean rumble.com share link.",
+      "For your own channel video, use download options Rumble offers where available."
+    ],
+    "formats": "Link input: rumble.com/v<code>-title.html and rumble.com/embed/v<code> links. Output: video code, clean share link with the title slug kept, embed guidance. This tool does not download Rumble videos.",
+    "examples": [
+      "A video link with an e9s tracking code → the v-code and a clean rumble.com link with its title slug kept.",
+      "An embed link → the same v-code and the normal watch-page clean link."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool download Rumble videos?",
+        "a": "No. It never downloads Rumble videos. It reads the structure of a link you paste — video code and clean share link. For your own channel video, use download options Rumble offers where available, or your original file."
+      },
+      {
+        "q": "Where is the video code in a Rumble link?",
+        "a": "It is the v-code at the start of the address — for example the vabc12 in rumble.com/vabc12-my-title.html. The tool shows it next to the clean link."
+      },
+      {
+        "q": "Why does the clean link keep the title words?",
+        "a": "Rumble watch addresses include a title slug after the v-code, so the clean link keeps it and only removes tracking parameters. It opens the same video."
+      },
+      {
+        "q": "What does the clean share link remove?",
+        "a": "Tracking parameters such as e9s codes added by share menus. The clean link is safe to share in documents and messages."
+      },
+      {
+        "q": "How do I embed a Rumble video on my website?",
+        "a": "Use the share or embed options on Rumble for the official embed code. This tool does not invent embed code."
+      },
+      {
+        "q": "Can I clean many Rumble links at once?",
+        "a": "Yes — the Video Link Toolkit hub accepts up to 1000 mixed-platform links, removes duplicates, and exports the clean links as CSV or TXT."
+      },
+      {
+        "q": "Is my link uploaded to a server? Does it use AI?",
+        "a": "No to both. Parsing runs in your browser with plain link rules, not AI, and pasted links are never uploaded."
+      }
+    ],
+    "contextLinks": [
+      {
+        "slug": "video-link-toolkit",
+        "anchor": "Video Link Toolkit hub",
+        "before": "Cleaning links from several platforms together? The ",
+        "after": " handles up to 1000 mixed links in one batch."
+      }
+    ],
+    "related": [
+      "video-link-toolkit",
+      "youtube-link-toolkit",
+      "dailymotion-link-toolkit",
+      "vimeo-link-toolkit",
+      "twitch-link-toolkit"
+    ]
   }
 
 ];

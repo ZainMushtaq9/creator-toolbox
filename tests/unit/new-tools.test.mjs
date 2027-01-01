@@ -400,3 +400,60 @@ test("selection modes filter bulk export rows", () => {
   assert.doesNotMatch(csv, /TikTok/);
   assert.equal(linksToTxt(picked).split("\n").length, 2);
 });
+
+test("patch 121 platforms: X, Snapchat, Reddit, LinkedIn, Vimeo hash", () => {
+  const x = parseVideoLink("https://twitter.com/user/status/1700000000000000000?s=20&t=abc");
+  assert.equal(x.platform, "x"); assert.equal(x.username, "@user");
+  assert.equal(x.cleanUrl, "https://x.com/user/status/1700000000000000000");
+  const snap = parseVideoLink("https://www.snapchat.com/@creator/spotlight/abc123?utm_source=share");
+  assert.equal(snap.platform, "snapchat"); assert.equal(snap.kind, "Spotlight"); assert.equal(snap.username, "@creator");
+  assert.equal(parseVideoLink("https://t.snapchat.com/abc123").kind, "Short link");
+  const rd = parseVideoLink("https://www.reddit.com/r/videos/comments/abc123/some-title/?utm_source=share");
+  assert.equal(rd.platform, "reddit"); assert.equal(rd.id, "abc123"); assert.equal(rd.username, "r/videos");
+  assert.equal(rd.cleanUrl, "https://www.reddit.com/r/videos/comments/abc123/");
+  assert.equal(parseVideoLink("https://v.redd.it/xyz789").kind, "Video host link");
+  const li = parseVideoLink("https://www.linkedin.com/posts/user_activity-1234567890-abcd?utm_source=share");
+  assert.equal(li.platform, "linkedin"); assert.equal(li.id, "1234567890");
+  assert.equal(li.cleanUrl, "https://www.linkedin.com/feed/update/urn:li:activity:1234567890/");
+  assert.equal(parseVideoLink("https://lnkd.in/abc123").kind, "Short link");
+  const vm = parseVideoLink("https://vimeo.com/123456789/hashabc");
+  assert.equal(vm.cleanUrl, "https://vimeo.com/123456789/hashabc");
+  assert.match(vm.embedCode, /player\.vimeo\.com\/video\/123456789\?h=hashabc/);
+});
+
+test("patch 121 platforms: Dailymotion, Twitch, Threads, Likee, Rumble", () => {
+  const dm = parseVideoLink("https://www.dailymotion.com/video/x7abc12?playlist=x123");
+  assert.equal(dm.platform, "dailymotion"); assert.equal(dm.id, "x7abc12");
+  assert.equal(dm.cleanUrl, "https://www.dailymotion.com/video/x7abc12");
+  assert.equal(parseVideoLink("https://dai.ly/x7abc12").id, "x7abc12");
+  assert.equal(dm.embedCode, "");
+  const vod = parseVideoLink("https://www.twitch.tv/videos/123456789?t=1h2m");
+  assert.equal(vod.platform, "twitch"); assert.equal(vod.kind, "VOD"); assert.equal(vod.id, "123456789");
+  assert.equal(parseVideoLink("https://clips.twitch.tv/SomeClipSlug").kind, "Clip");
+  assert.equal(parseVideoLink("https://www.twitch.tv/somechannel").kind, "Channel");
+  const th = parseVideoLink("https://www.threads.net/@creator/post/Cabc123XYZ_/?igsh=tracking");
+  assert.equal(th.platform, "threads"); assert.equal(th.id, "Cabc123XYZ_"); assert.equal(th.username, "@creator");
+  const lk = parseVideoLink("https://likee.video/@creator/video/123456?utm_source=share");
+  assert.equal(lk.platform, "likee"); assert.equal(lk.id, "123456"); assert.equal(lk.username, "@creator");
+  assert.equal(parseVideoLink("https://l.likee.video/abc123").kind, "Short link");
+  const rb = parseVideoLink("https://rumble.com/vabc12-my-title.html?e9s=src");
+  assert.equal(rb.platform, "rumble"); assert.equal(rb.id, "vabc12");
+  assert.equal(rb.cleanUrl, "https://rumble.com/vabc12-my-title.html");
+  assert.equal(rb.embedCode, "");
+});
+
+test("social video directory: 15 platforms, official domains, tool slugs exist", async () => {
+  const { SOCIAL_VIDEO_PLATFORMS, SOCIAL_VIDEO_FILTERS, SOCIAL_VIDEO_FAQS } =
+    await import("../../frontend/src/config/socialVideoDirectory.js");
+  const { getTool, toolsByCategory } = await import("../../frontend/src/config/tools.js");
+  assert.equal(SOCIAL_VIDEO_PLATFORMS.length, 15);
+  assert.equal(SOCIAL_VIDEO_FAQS.length, 7);
+  assert.equal(toolsByCategory("social-video-tools").length, 16);
+  for (const p of SOCIAL_VIDEO_PLATFORMS) {
+    assert.ok(getTool(p.toolSlug), p.slug);
+    assert.match(p.officialUrl, /^https:\/\//, p.slug);
+    assert.ok(p.ownSteps.length >= 3, p.slug);
+    assert.ok(p.verified.includes("2027"), p.slug);
+  }
+  for (const f of SOCIAL_VIDEO_FILTERS) for (const slug of f.tools) assert.ok(getTool(slug), slug);
+});

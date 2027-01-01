@@ -51,6 +51,7 @@ export default function Router() {
         <Route path="/youtube-tools" element={<Category slug="youtube-tools" />} />
         <Route path="/instagram-tools" element={<Category slug="instagram-tools" />} />
         <Route path="/tiktok-tools" element={<Category slug="tiktok-tools" />} />
+        <Route path="/social-video-tools" element={<Category slug="social-video-tools" />} />
         <Route path="/image-tools" element={<Category slug="image-tools" />} />
         <Route path="/text-tools" element={<Category slug="text-tools" />} />
         <Route path="/calculator-tools" element={<Category slug="calculator-tools" />} />
