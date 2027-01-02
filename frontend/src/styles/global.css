@@ -125,6 +125,22 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--border)}
   .nav.open{display:flex}
   .nav-toggle{display:block}
   .site-header .container{flex-wrap:wrap}
+  /* Patch 124 mobile UX audit: 44px minimum tap targets. Measured at
+     390px before: brand 29px, Menu 37px, Dark 32px, card title links
+     29px, breadcrumbs 33px, back links 22px, footer links 36px,
+     toolbar buttons 40-42px. */
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .nav-toggle,.theme-toggle{min-height:44px}
+  .nav a{display:flex;align-items:center;min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .card h3 a{padding:12px 0}
+  .breadcrumbs a{padding:12px 4px}
+  .site-footer a{padding:11px 2px}
+  .chip{min-height:44px}
+  .faq summary{padding:10px 0}
+  main p a,main table td a{display:inline-block;padding-top:10px;padding-bottom:10px}
+  .hero p a,.card p a,.notice a,.output a{padding-top:0;padding-bottom:0}
+  html{scroll-padding-top:76px}
 }
 
 /* Dark theme — Phase 2. Applied via data-theme="dark" on <html>,

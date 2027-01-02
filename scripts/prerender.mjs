@@ -183,6 +183,10 @@ function crumbsFor(names) {
 // React app replaces this static body on mount, so users never see it.
 const NAV_LINKS = [
   { href: "/tools", label: "All Tools" },
+  // Footer.jsx Categories column mirror (patch 124 internal audit:
+  // category pages had only 5-22 raw-HTML inbound links because the
+  // visible footer category links were missing from the prerender).
+  ...CATEGORIES.map((c) => ({ href: c.path, label: c.name })),
   { href: "/social-video-tools", label: "Social Video Tools" },
   { href: "/workflows", label: "Workflows" },
   { href: "/collections", label: "Collections" },
