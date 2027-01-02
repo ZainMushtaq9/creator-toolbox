@@ -515,13 +515,26 @@ export function webPageJsonLd({ title, description, path }) {
   // mainEntity (patch 087, schema.org WebPage/mainEntity): a tool
   // page's primary entity is its WebApplication, a blog article's
   // is its BlogPosting — both nodes already carry those @ids.
-  // Listing and static pages have no single primary entity, so
-  // they get none rather than an invented one.
+  // Listing pages (patch 125): the 20 pages that emit an ItemList
+  // node with a #itemlist @id (patch 098) — /tools, the 9 category
+  // pages, /collections and its 8 kits, /blog — now declare that
+  // list as the page's primary entity, completing the graph the
+  // same way tool/article pages do. /workflows is a CollectionPage
+  // but emits no ItemList, so it gets none rather than a dangling
+  // reference; static pages likewise get none.
   if (/^\/tools\/[^/]+$/.test(path))
     node.mainEntity = { "@id": `${url}#webapplication` };
   else if (/^\/blog\/[^/]+$/.test(path))
     node.mainEntity = { "@id": `${url}#blogposting` };
   else if (/^\/guides\/[^/]+$/.test(path))
     node.mainEntity = { "@id": `${url}#article` };
+  else if (
+    path === "/tools" ||
+    path === "/collections" ||
+    path === "/blog" ||
+    path.startsWith("/collections/") ||
+    /^\/[a-z-]+-tools$/.test(path)
+  )
+    node.mainEntity = { "@id": `${url}#itemlist` };
   return node;
 }
