@@ -494,6 +494,12 @@ export function webPageJsonLd({ title, description, path }) {
     url,
     name: `${title} | ${SITE_NAME}`,
     description,
+    // WebPage isAccessibleForFree (patch 123, schema.org
+    // CreativeWork): every page is readable by everyone — no
+    // paywall, subscription or registration. Tool WebApplication
+    // (patch 074) and article nodes (patch 095) already declare
+    // it; the page node itself did not.
+    isAccessibleForFree: true,
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORGANIZATION_ID },
